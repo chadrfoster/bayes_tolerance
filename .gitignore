@@ -1,0 +1,14 @@
+# Project-specific
+*.csv
+*.xlsx
+*.xls
+*.tmp
+previous_obsolete/
+
+# latex
+*.aux
+*.log
+*.fls
+*.blg
+*.bbl
+*.gz
