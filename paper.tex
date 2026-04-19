@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{natbib}
+
+\title{Bayesian Updating of Distribution Based Population Estimates}
+\author{Chad Foster}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+The use of sampling to estimate population ranges is done in many domains. Quality control does this by regularly taking samples to estimate batch properties. Voting, surveys, censuses all use different sampling techniques to estimate population properties. There are also many contexts that require confidence to be applied to these population estimates. For example, materials testing often uses a lower prediction bound for material properties to ensure that the population meets a certain minimum standard. The level of confidence selected is a business decision based on the effects of a failure which include legal, financial, and even reputational impacts. For these decisions most business have an internal procedure that has been validated through experience. This situation makes it difficult to apply a Bayesian approach that leverages additional information while maintaining the same confidence level as prior experience. The approach outlined here applies a factor to the Bayesian prior variance distribution so that the resulting posterior distribution matches at the desired confidence of the tolerance approach. This modification opens up Bayesian approaches that leverages multiple historic data sources while also maintaining the business required confidence level.
+
+\section{Tolerance Prediction Intervals}
+The tolerance interals for normal distributions use tables developed by \cite{natrella1963experimental} to determine the appropriate multiplier for the standard deviation. This multiplier is based on the sample size, confidence, and the percentage coverage. 
+These tables have been windly used in quality control and materials testing and now serve as the basis for many business decisions. Businesses have successful experience with the outcomes from these tables from many decades of application. 
+The multiplier is based on the non-central $t$ distribution. The non-central $t$ distribution is a generalization of the Student-$t$ distribution that includes a non-centrality parameter $\lambda$. The coverage proportion $p$ with the confidence level $\gamma=z_p\sqrt(n)$ is given by:
+\begin{equation}
+    p(T_{n-1,\lambda} > k\sqrt(n)) = \gamma
+\end{equation}
+The resqluting $k$ is the tolerance factor and applied to the sample standard deviation $s$ to give appropriate tolerance intervals.
+\begin{equation}
+    U = \bar{x} + k \cdot s
+\end{equation}
+
+The coverage probability and confidence level is often selected as $99\%$ and $95\%$ respectively, but can also vary for each area of application. The tolerance interval is significantly impacted by the sample size, which drives the data collection of a lange enough, representive sample.
+
+\section{Bayesian Prediction Intervals}
+
+A Bayesian approach to this problem would be to use the observed data to update a prior distribution on the population mean $\mu$ and variance $\sigma^2$. The resulting posterior distribution can then be used to construct prediction intervals for future observations.
+
+A useful vague prior distribution for $\mu$ and $\sigma^2$ is uniform on $(\mu, log(\sigma))$. This corresponds to a conditional posterior distribution on $\mu$ given a known $\sigma^2$.
+\begin{equation}
+    \mu \mid \sigma^2, y \sim \mathcal{N}(\bar{y}, \sigma^2/n)
+\end{equation}
+and a marginal posterior distribution on $\sigma^2$ that is Scaled-Inverse-$\chi^2$ distributed with $\nu=n-1$ degrees of freedom and scale parameter $s^2$.
+\begin{equation}
+    \sigma^2 \mid y \sim \mathrm{Inv}\text{-}\chi^2(n-1, s^2)
+\end{equation}
+
+The variance distribution for this vague prior does not match the tolerance approach, see Figure \ref{fig:cdf_comparison_n10} to compare the $95\%$ tolerance CDF for $n=10$ with the Bayesian Scaled-Inverse-$\chi^2$ CDF. The tolerance approach has a much heavier tail than the Bayesian approach, which results in wider intervals.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{cdf_comparison_n10.pdf}
+\caption{Comparison of 95\% tolerance CDF and Bayesian $\mathrm{Inv}\text{-}\chi^2$ CDF for $n=10$}
+\label{fig:cdf_comparison_n10}
+\end{figure}
+
+\section{Bayesian Updating with Modified Prior}
+
+To align the Bayesian approach with the tolerance approach, the prior $\sigma^2$ distribution can be modified by adjusting to $\tilde{\nu}$. To continue to use the conjugate prior, the modification will just be a linear transformation of $\nu$. This transformation will be unique for each confidence level.
+
+For the $95\%$ confidence level, the transformation is given by linear regression:
+
+% latex table generated in R 4.4.3 by xtable 1.8-4 package
+% Sat Apr 18 07:22:56 2026
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+  \hline
+ & Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
+  \hline
+(Intercept) & 6.2586 & 0.0542 & 115.58 & 0.0000 \\ 
+  $s$ & 0.0072 & 0.0008 & 8.97 & 0.0009 \\ 
+  1/$\sqrt{s}$ & -9.2988 & 0.2177 & -42.72 & 0.0000 \\ 
+  $1/s$ & 3.1077 & 0.2291 & 13.56 & 0.0002 \\ 
+   \hline
+\end{tabular}
+\end{table}
+
+The regression of $\nu \tilde s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wislon1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for the a range of sample sizes from $3$ to $30$. 
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{k_comparison_3_30.pdf}
+\caption{Comparison of k factors across sample sizes}
+\label{fig:k_comparison_3_30}
+\end{figure}
+
+The match is also shown good for the 95\% confidence level, showing a reasonable fit for the expected tail probability range, see Figure \ref{fig:bayes_probab_range_fit}.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{bayes_probab_range_fit.pdf}
+\caption{Regression comparison for different tail probabilities at 95\% confidence.}
+\label{fig:bayes_probab_range_fit}
+\end{figure}
+
+\section{Example Interval Comparison}
+
+This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} and is Simon Newcomb's speed of light experiment in 1882. The measurement is for the time it took light to reflect from mirrors $2.5-3.5km$ away, the data is reported in deviations in nanoseconds from 24800 ns. The accepted true value is currently $33.02$ ns.
+
+The data is shown in Figure \ref{fig:newcomb_data}. The two low values are not removed from the data, but are likely outliers. The Bayesian posterior 95\% interval is $23.70-28.66$ and modified $\nu$ interval is $23.62-28.85$. The intervals are similar, but the modified interval is wider as expected to match the tolerance value.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{hist_newcomb.pdf}
+\caption{Newcomb's speed of light data}
+\label{fig:newcomb_data}
+\end{figure}
+
+\section{Bayesian Posterior Distribution}
+
+Continuing with the conjugate prior, the posterior distribution is available in closed form. For this discussion, the focus is on the posterior of $\sigma^2$ which is the Scaled-Inverse-$\chi^2$ distribution and the modified $\nu$.
+
+\subsection{Posterior for $\sigma^2$ in Scaled Inverse-$\chi^2$ Form}
+
+Given data
+\[
+x_1,\dots,x_n \mid \mu,\sigma^2 \sim \mathcal{N}(\mu,\sigma^2),
+\]
+with prior
+\[
+\mu \mid \sigma^2 \sim \mathcal{N}\!\left(\mu_0,\frac{\sigma^2}{\kappa_0}\right),
+\qquad
+\sigma^2 \sim \mathrm{Scale\mbox{-}Inv\mbox{-}\chi^2}(\nu_0,s_0^2).
+\]
+
+The posterior is
+\[
+\sigma^2 \mid \mathbf{x}
+\sim
+\mathrm{Scale\mbox{-}Inv\mbox{-}\chi^2}(\nu_n,s_n^2),
+\]
+where
+\begin{align}
+\nu_n &= \nu_0 + n, \\
+\nu_n s_n^2
+&=
+\nu_0 s_0^2
++ (n-1)s^2
++ \frac{\kappa_0 n}{\kappa_0+n}(\bar{x}-\mu_0)^2.
+\end{align}
+
+With independent priors the correction can be used for each of the $\nu$ parameters.
+
+\section{Example Posterior Update}
+
+This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} for American football score differences between the favored team and the underdog for the football seasons between 1981 and 1992.
+
+Instead of using the full data set, the data is split into three groups the first two of 672 games and the final of 896 games. The first group is for the seasons 1981, 1983, and 1984, the second group is for the seasons 1985, 1986, and 1988, and the third group is for the seasons 1989-1992. The first two groups are used to construct a prediction interval and compared with the third group.
+
+
+
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{football_std_comp.pdf}
+\caption{Football Outcome Standard Deviation}
+\label{fig:football_std_comp}
+\end{figure}
+
+
+\section{Conclusion}
+
+
+
+\bibliographystyle{plainnat}
+\bibliography{bib}
+
+% Change to comparison of the nct distribution and the scaled inv chi^2.
+\section*{Appendix: Posterior for $\sigma^2$ in Scaled Inverse-$\chi^2$ Form}
+
+The scaled inverse-\(\chi^2\) prior is
+\begin{equation}
+p(\sigma^2)
+\propto
+(\sigma^2)^{-(\nu_0/2+1)}
+\exp\left(-\frac{\nu_0 s_0^2}{2\sigma^2}\right),
+\qquad \sigma^2>0.
+\end{equation}
+
+Equivalently,
+\begin{equation}
+\sigma^2 \sim \mathrm{Scale\mbox{-}Inv\mbox{-}\chi^2}(\nu_0,s_0^2)
+\quad \Longleftrightarrow \quad
+\sigma^2 \sim \mathrm{IG}\!\left(\frac{\nu_0}{2},\frac{\nu_0 s_0^2}{2}\right).
+\end{equation}
+
+
+\end{document}

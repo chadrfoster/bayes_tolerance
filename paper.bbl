@@ -1,0 +1,25 @@
+\begin{thebibliography}{3}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Gelman et~al.(2013)Gelman, Carlin, Stern, Dunson, Vehtari, and Rubin]{gelman2013bayesian}
+Andrew Gelman, John~B. Carlin, Hal~S. Stern, David~B. Dunson, Akti Vehtari, and Donald~B. Rubin.
+\newblock \emph{Bayesian Data Analysis}.
+\newblock Chapman \& Hall/CRC Texts in Statistical Science Series. CRC, Boca Raton, Florida, third edition, 2013.
+\newblock ISBN 9781439840955 1439840954.
+\newblock URL \url{https://stat.columbia.edu/~gelman/book/}.
+
+\bibitem[Natrella(1963)]{natrella1963experimental}
+Mary~Gibbons Natrella.
+\newblock \emph{Experimental Statistics}.
+\newblock NBS Handbook 91. National Bureau of Standards, Washington, DC, 1963.
+
+\bibitem[Wilson and Hilferty(1931)]{wislon1931chi}
+E~B Wilson and M~M Hilferty.
+\newblock The distribution of chi-square.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 17\penalty0 (12), 1931.
+
+\end{thebibliography}
