@@ -182,7 +182,7 @@ cat(sprintf("Standard nu used                : %d\n",   n1 + n2 - 1))
 cat(sprintf("Corrected nu used               : %.4f\n", nu_corrected(n1 + n2)))
 cat("\n")
 
-# ---- Summary ----------------------------------------------------------------
+# ---- Summary ---------------------------------------------------------
 
 # A well-calibrated 95% upper tolerance limit at the 99th percentile should
 # exceed the true 99th percentile 95% of the time, so only 5% of limits
@@ -213,9 +213,9 @@ cat(sprintf("(Target for a well-calibrated %.0f%% tolerance limit: %.0f%%)\n\n",
 print(summary_df, digits = 4, row.names = FALSE)
 cat("\n")
 
-# ---- Summary plot -----------------------------------------------------------
+# ---- Summary plot ----------------------------------------
 
-print(ggplot(summary_df, aes(x = Method, y = Pct_Below, fill = Method)) +
+p <- ggplot(summary_df, aes(x = Method, y = Pct_Below, fill = Method)) +
   geom_col(width = 0.65, colour = "grey30", linewidth = 0.3) +
   geom_hline(yintercept = target_pct, linetype = "dashed",
              colour = "black", linewidth = 0.8) +
@@ -246,5 +246,7 @@ print(ggplot(summary_df, aes(x = Method, y = Pct_Below, fill = Method)) +
     strip.text       = element_text(face = "bold"),
     plot.title       = element_text(face = "bold"),
     axis.text.x      = element_text(lineheight = 0.85)
-  ))
+  )
 
+ggsave("compare_probs.pdf", plot = p, width = 10, height = 6, device = cairo_pdf)
+print(p)

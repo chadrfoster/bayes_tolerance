@@ -290,6 +290,11 @@ INPUT /usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT /usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
 INPUT /usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm
 INPUT /usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm
+INPUT ./compare_probs.pdf
+INPUT ./compare_probs.pdf
+INPUT compare_probs.pdf
+INPUT ./compare_probs.pdf
+INPUT ./compare_probs.pdf
 INPUT ./football_histograms.pdf
 INPUT ./football_histograms.pdf
 INPUT football_histograms.pdf
