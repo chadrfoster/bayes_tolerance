@@ -61,7 +61,6 @@ s_eq_df <- do.call(rbind, lapply(prob_lin, function(res) {
 plot_prob <- function() {
   plot(p, s_eq_df$R, type = 'b',
        ylim = c(0, 1),
-       main = "Probability at 95% Confidence",
        xlab = "Tail Probability",
        ylab = "Regression Modified R-squared")
 }

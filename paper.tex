@@ -2,6 +2,7 @@
 
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{graphicx}
+\usepackage[section]{placeins}
 \usepackage{natbib}
 
 \title{Bayesian Updating of Distribution Based Population Estimates}
@@ -12,23 +13,27 @@
 
 \maketitle
 
+\begin{abstract}
+    Updating tolerance intervals approach with a Bayesian approach is possible by modifying the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ distribution. This modification allows for the same confidence level to be maintained while leveraging additional information from multiple data sources. A couple of examples are presented that demonstrate how this modified approach can provide accurate estimates of the upper limit of the variability in the data.
+\end{abstract}
+
 \section{Introduction}
 
-The use of sampling to estimate population ranges is done in many domains. Quality control does this by regularly taking samples to estimate batch properties. Voting, surveys, censuses all use different sampling techniques to estimate population properties. There are also many contexts that require confidence to be applied to these population estimates. For example, materials testing often uses a lower prediction bound for material properties to ensure that the population meets a certain minimum standard. The level of confidence selected is a business decision based on the effects of a failure which include legal, financial, and even reputational impacts. For these decisions most business have an internal procedure that has been validated through experience. This situation makes it difficult to apply a Bayesian approach that leverages additional information while maintaining the same confidence level as prior experience. The approach outlined here applies a factor to the Bayesian prior variance distribution so that the resulting posterior distribution matches at the desired confidence of the tolerance approach. This modification opens up Bayesian approaches that leverages multiple historic data sources while also maintaining the business required confidence level.
+Sampling is frequently used to estimate population ranges. Quality control does this by regularly taking samples to estimate batch properties. Voting, surveys, censuses all use different sampling techniques to estimate population properties. There are also many engineering contexts that require confidence to be applied to these population estimates. For example, materials testing often uses a lower prediction bound for material properties to ensure that the population meets a certain minimum standard. The level of confidence selected is a business decision based on the effects of a failure which include legal, financial, and even reputational impacts. For these decisions most business have an internal procedure that has been validated through historic precedence. These experienced based situations make it difficult to apply new techniques, including Bayesian approaches. The objective is to leverage additional information while maintaining the same confidence level as prior experience. The approach outlined here applies a factor to the Bayesian prior variance distribution so that the resulting posterior distribution matches at the desired confidence of the tolerance approach. This modification opens up Bayesian approaches that leverage multiple historic data sources while also maintaining the business required confidence level.
 
 \section{Tolerance Prediction Intervals}
-The tolerance interals for normal distributions use tables developed by \cite{natrella1963experimental} to determine the appropriate multiplier for the standard deviation. This multiplier is based on the sample size, confidence, and the percentage coverage. 
-These tables have been windly used in quality control and materials testing and now serve as the basis for many business decisions. Businesses have successful experience with the outcomes from these tables from many decades of application. 
-The multiplier is based on the non-central $t$ distribution. The non-central $t$ distribution is a generalization of the Student-$t$ distribution that includes a non-centrality parameter $\lambda$. The coverage proportion $p$ with the confidence level $\gamma=z_p\sqrt(n)$ is given by:
+The tolerance intervals for normal distributions use tables developed by Natrella \cite{natrella1963experimental} to give a standard deviation multiplier. This multiplier is based on the sample size, confidence, and the percentage coverage. These tables have been widely used in quality control and materials testing and now serve as a historical basis for future decisions. With decades of successful application, businesses have gained confidence in the outcomes from these tables. The multiplier is based on the non-central $t$ distribution. This distribution is a generalization of the Student-$t$ distribution that includes a non-centrality parameter $\lambda$. The coverage proportion $p$ with the confidence level $\gamma=z_p\sqrt(n)$ is given by:
+
 \begin{equation}
     p(T_{n-1,\lambda} > k\sqrt(n)) = \gamma
 \end{equation}
-The resqluting $k$ is the tolerance factor and applied to the sample standard deviation $s$ to give appropriate tolerance intervals.
+
+The resulting $k$ is the tolerance factor, or multiplier, and applied to the sample standard deviation $s$ to give appropriate tolerance intervals.
 \begin{equation}
     U = \bar{x} + k \cdot s
 \end{equation}
 
-The coverage probability and confidence level is often selected as $99\%$ and $95\%$ respectively, but can also vary for each area of application. The tolerance interval is significantly impacted by the sample size, which drives the data collection of a lange enough, representive sample.
+The coverage probability and confidence level is often selected as $99\%$ and $95\%$ respectively, but can also vary for each area of application. The tolerance interval is significantly impacted by the sample size, which drives the data collection of a large enough, representative sample.
 
 \section{Bayesian Prediction Intervals}
 
@@ -140,13 +145,26 @@ where
 
 With independent priors the correction can be used for each of the $\nu$ parameters.
 
+%% Demonstrate the posterior distribution reflects the 95% confidence level of the tolerance approach by a sampling simulation.
+
+
+
 \section{Example Posterior Update}
 
-This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} for American football score differences between the favored team and the underdog for the football seasons between 1981 and 1992.
+This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} for American football score differences between the favored team and the underdog for football seasons between 1981 and 1992.
 
-Instead of using the full data set, the data is split into three groups the first two of 672 games and the final of 896 games. The first group is for the seasons 1981, 1983, and 1984, the second group is for the seasons 1985, 1986, and 1988, and the third group is for the seasons 1989-1992. The first two groups are used to construct a prediction interval and compared with the third group.
+Instead of using the full data set, the data is split into three groups the first two of 672 games with a remaining 896 games not used. The first group is for the seasons 1981, 1983, and 1984, the second group is for the seasons 1985, 1986, and 1988, and the remaining group has the seasons 1989-1992. The first two groups are used to construct prediction intervals and compared with the standard deviation of a random drow of 672 games.
 
+The groups have different standard deviations, with the overall standard deviation decreasing over the course of the 11 years, the example groups are shown in Figure \ref{fig:football_histograms}. 
 
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{football_histograms.pdf}
+\caption{Football Outcome Standard Deviation}
+\label{fig:football_histograms}
+\end{figure}
+
+The standard deviation range of the score differences is shown in Figure \ref{fig:football_std_comp}. The 95\% estimate for the first group is $1.98-4.15$, and with the update from the second group it is $1.96-3.23$. This is a reasonable estimate but does not reflect the upper range of a bootstrapped sample of $1.93-3.50$. The modified $\nu$ approach gives a 95\% estimate of $1.62-7.36$ and an updated value of $1.52-6.03$ at the 95\% confidence level.
 
 
 \begin{figure}
@@ -156,32 +174,10 @@ Instead of using the full data set, the data is split into three groups the firs
 \label{fig:football_std_comp}
 \end{figure}
 
-
 \section{Conclusion}
 
-
+The modification of the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ distribution allows for a Bayesian approach to be used while maintaining the same confidence level as the traditional tolerance approach. This modification opens up the possibility of leveraging additional information from multiple data sources while still adhering to business requirements for confidence levels. The example with football score differences demonstrates how this modified approach can provide more accurate estimates that align with bootstrapped samples, which may be more reflective of the upper limit of the variability in the data.
 
 \bibliographystyle{plainnat}
 \bibliography{bib}
-
-% Change to comparison of the nct distribution and the scaled inv chi^2.
-\section*{Appendix: Posterior for $\sigma^2$ in Scaled Inverse-$\chi^2$ Form}
-
-The scaled inverse-\(\chi^2\) prior is
-\begin{equation}
-p(\sigma^2)
-\propto
-(\sigma^2)^{-(\nu_0/2+1)}
-\exp\left(-\frac{\nu_0 s_0^2}{2\sigma^2}\right),
-\qquad \sigma^2>0.
-\end{equation}
-
-Equivalently,
-\begin{equation}
-\sigma^2 \sim \mathrm{Scale\mbox{-}Inv\mbox{-}\chi^2}(\nu_0,s_0^2)
-\quad \Longleftrightarrow \quad
-\sigma^2 \sim \mathrm{IG}\!\left(\frac{\nu_0}{2},\frac{\nu_0 s_0^2}{2}\right).
-\end{equation}
-
-
 \end{document}

@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.17)  19 APR 2026 10:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.17)  20 APR 2026 20:33
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/Users/chadrfoster/Documents/Programming_Misc/bayes_natrella_match/paper.tex
-(/Users/chadrfoster/Documents/Programming_Misc/bayes_natrella_match/paper.tex
+**/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex
+(/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex
 LaTeX2e <2022-11-01> patch level 1
 L3 programming layer <2023-02-22> (/usr/local/texlive/2023/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2022/07/02 v1.4n Standard LaTeX document class
@@ -124,6 +124,8 @@ File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
 ))
 \Gin@req@height=\dimen150
 \Gin@req@width=\dimen151
+) (/usr/local/texlive/2023/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
 ) (/usr/local/texlive/2023/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip56
@@ -137,20 +139,20 @@ File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
 ) (./paper.aux)
 \openout1 = `paper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
  (/usr/local/texlive/2023/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count273
@@ -170,63 +172,64 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/local/texlive/2023/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 13.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 14.
  (/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 13.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 14.
  (/usr/local/texlive/2023/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-{/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-<cdf_comparison_n10.pdf, id=10, 578.16pt x 433.62pt>
+{/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2]
+<cdf_comparison_n10.pdf, id=21, 578.16pt x 433.62pt>
 File: cdf_comparison_n10.pdf Graphic file (type pdf)
 <use cdf_comparison_n10.pdf>
-Package pdftex.def Info: cdf_comparison_n10.pdf  used on input line 50.
+Package pdftex.def Info: cdf_comparison_n10.pdf  used on input line 55.
 (pdftex.def)             Requested size: 288.0011pt x 215.99564pt.
- [2]
-<k_comparison_3_30.pdf, id=20, 578.16pt x 433.62pt>
+<k_comparison_3_30.pdf, id=22, 578.16pt x 433.62pt>
 File: k_comparison_3_30.pdf Graphic file (type pdf)
 <use k_comparison_3_30.pdf>
-Package pdftex.def Info: k_comparison_3_30.pdf  used on input line 81.
+Package pdftex.def Info: k_comparison_3_30.pdf  used on input line 86.
 (pdftex.def)             Requested size: 288.0011pt x 215.99564pt.
-<bayes_probab_range_fit.pdf, id=21, 578.16pt x 433.62pt>
+<bayes_probab_range_fit.pdf, id=23, 578.16pt x 433.62pt>
 File: bayes_probab_range_fit.pdf Graphic file (type pdf)
 <use bayes_probab_range_fit.pdf>
-Package pdftex.def Info: bayes_probab_range_fit.pdf  used on input line 90.
+Package pdftex.def Info: bayes_probab_range_fit.pdf  used on input line 95.
 (pdftex.def)             Requested size: 288.0011pt x 215.99564pt.
- [3 <./cdf_comparison_n10.pdf>]
-<hist_newcomb.pdf, id=31, 578.16pt x 433.62pt>
+ [3 <./cdf_comparison_n10.pdf>] [4 <./k_comparison_3_30.pdf>]
+<hist_newcomb.pdf, id=40, 578.16pt x 433.62pt>
 File: hist_newcomb.pdf Graphic file (type pdf)
 <use hist_newcomb.pdf>
-Package pdftex.def Info: hist_newcomb.pdf  used on input line 103.
+Package pdftex.def Info: hist_newcomb.pdf  used on input line 108.
 (pdftex.def)             Requested size: 288.0011pt x 215.99564pt.
- [4 <./k_comparison_3_30.pdf>] [5 <./bayes_probab_range_fit.pdf> <./hist_newcomb.pdf>]
-<football_std_comp.pdf, id=55, 578.16pt x 578.16pt>
+ [5 <./bayes_probab_range_fit.pdf>] [6 <./hist_newcomb.pdf>]
+<football_histograms.pdf, id=58, 578.16pt x 433.62pt>
+File: football_histograms.pdf Graphic file (type pdf)
+<use football_histograms.pdf>
+Package pdftex.def Info: football_histograms.pdf  used on input line 162.
+(pdftex.def)             Requested size: 288.0011pt x 215.99564pt.
+<football_std_comp.pdf, id=59, 578.16pt x 578.16pt>
 File: football_std_comp.pdf Graphic file (type pdf)
 <use football_std_comp.pdf>
-Package pdftex.def Info: football_std_comp.pdf  used on input line 154.
+Package pdftex.def Info: football_std_comp.pdf  used on input line 172.
 (pdftex.def)             Requested size: 288.0011pt x 287.99417pt.
- (./paper.bbl [6] [7 <./football_std_comp.pdf>])
-Overfull \hbox (5.57703pt too wide) in paragraph at lines 168--168
-[]\OT1/cmr/bx/n/14.4 Appendix: Pos-te-rior for $\OML/cmm/m/it/14.4 ^^[[]$ \OT1/cmr/bx/n/14.4 in Scaled Inverse-$\OML/cmm/m/it/14.4 ^^_[]$ \OT1/cmr/bx/n/14.4 Form 
- []
+ [7] [8 <./football_histograms.pdf>] [9 <./football_std_comp.pdf>] (./paper.bbl) [10
 
-[8] (./paper.aux) ) 
+] (./paper.aux) ) 
 Here is how much of TeX's memory you used:
- 3067 strings out of 476025
- 45202 string characters out of 5790017
+ 3106 strings out of 476025
+ 46240 string characters out of 5790017
  1857388 words of memory out of 5000000
- 23500 multiletter control sequences out of 15000+600000
- 524053 words of font info for 77 fonts, out of 8000000 for 9000
+ 23533 multiletter control sequences out of 15000+600000
+ 523141 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,10n,62p,1382b,232s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on paper.pdf (8 pages, 207797 bytes).
+ 57i,10n,62p,1441b,232s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on paper.pdf (10 pages, 223888 bytes).
 PDF statistics:
- 139 PDF objects out of 1000 (max. 8388607)
- 88 compressed objects within 1 object stream
+ 149 PDF objects out of 1000 (max. 8388607)
+ 94 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 26 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

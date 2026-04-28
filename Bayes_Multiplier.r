@@ -115,24 +115,18 @@ bayes_k_factor_mod <- function(n, prob, mod) {
   sqrt(bayes_var)
 }
 
-bayes_k_factor <- function(n, prob, mod) {
-  bayes_var <- qinvchisq(prob, v = 5 * (1 + sqrt(n)/25 - 1/sqrt(n)), s = 1)
-  sqrt(bayes_var)
-}
-
 nat_k_vals <- lapply(sample_sizes, nat_k_factor, nat_tail_prob, confidence)
 bay_k_vals_mod <- lapply(sample_sizes, bayes_k_factor_mod,
                          prob = nat_tail_prob, mod = mod)
+
 
 # Plot #2 - Comparison of k factors across sample sizes
 pdf("k_comparison_3_30.pdf", width = 8, height = 6)
 plot(sample_sizes, nat_k_vals, type = "b", xlab = "Sample Size (n)",
      ylab = "k Factor", col = "Red", pch = 16)
-points(sample_sizes, bay_k_vals, type = "b", col = "Blue", pch = 17)
 points(sample_sizes, bay_k_vals_mod, type = "b", col = "Green", pch = 18)
-legend("topright", legend = c("Tolerance k factor", "Bayes k factor (model)",
-                              "Bayes k factor (approximate)"),
-       col = c("Red", "Green", "Blue"), pch = c(16, 18, 17), lwd = 2)
+legend("topright", legend = c("Tolerance k factor", "Bayes k factor (model)"),
+       col = c("Red", "Green"), pch = c(16, 18), lwd = 2)
 dev.off()
 
 # Plot the distribution of the SD for 
@@ -156,19 +150,7 @@ nat_sd <- unlist(nat_sd)
 # Plot 1 - CDF Comparison
 pdf("cdf_comparison_n10.pdf", width = 8, height = 6)
 plot(nat_sd, p, type = "l", col = "Red", lwd = 2,
-     xlab = "Z", ylab = "Cumulative Probability",
-     main="CDF Comparison for N=10")
-points(bayes_sd, p, type = "l", col = "Blue", lwd = 2)
-abline(h = 0.99, lty = 2)
-legend("bottomright", legend = c("Tolerance SD at 95% Confidence",
-                                 "Bayes Uninformed Prior SD"),
-       col = c("Red", "Blue"), lwd = 2)
-dev.off()
-
-
-plot(nat_sd, p, type = "l", col = "Red", lwd = 2,
-     xlab = "Z", ylab = "Cumulative Probability",
-     main="CDF Comparison for N=10")
+     xlab = "Z", ylab = "Cumulative Probability")
 points(bayes_sd, p, type = "l", col = "Blue", lwd = 2)
 points(bayes_sd_mod, p, type = "l", lty = "dashed", col = "Blue", lwd = 2)
 
@@ -178,6 +160,7 @@ legend("bottomright", legend = c("Tolerance SD at 95% Confidence",
                                  "Bayes Uninformed Modified Prior SD"),
        col = c("Red", "Blue", "Blue"),
        lty = c("solid", "solid", "dashed"), lwd = 2)
+dev.off()
 
 #Newocmb experiment
 library(BayesDA)
@@ -185,7 +168,7 @@ library(BayesDA)
 data(light)
 
 pdf("hist_newcomb.pdf", width = 8, height = 6)
-hist(light, freq = FALSE, main = "Newcomb's Light Speed Experiment", xlab = "Deviations from 24800 nanoseconds")
+hist(light, freq = FALSE, main="", xlab = "Deviations from 24800 nanoseconds")
 dev.off()
 
 
@@ -203,7 +186,9 @@ q2 <- quantile(mu_samp, probs = c(0.025, 0.975))
 cat("Light Data - Matched Prior:\n")
 cat("Bounds (95%):", sprintf("%.2f-%.2f", q2[1], q2[2]), "\n")
 
+#### Example Number 2 - Football Data
 # What about updateing the model with the new data?
+
 data(football)
 football$score_diff <- football$favorite - football$underdog
 fb1 <- football[1:672, ]
@@ -230,26 +215,37 @@ fb3_score_diff <- unlist(fb3_wk_score_diff$score_diff)
 xmin <- min(c(fb1_score_diff, fb2_score_diff, fb3_score_diff)) - 1
 xmax <- max(c(fb1_score_diff, fb2_score_diff, fb3_score_diff)) + 1
 
+
+ylims <- c(0, max(density(fb1_score_diff)$y,
+                  density(fb2_score_diff)$y,
+                  density(fb3_score_diff)$y) * 1.1)
+
+
+pdf("football_histograms.pdf", width = 8, height = 6)
 par(mfrow = c(1, 3))
 
-hist(fb1_score_diff, xlim = c(xmin, xmax), freq = FALSE, 
+hist(fb1_score_diff, xlim = c(xmin, xmax), freq = FALSE,
+     ylim = ylims,
      main = "1981, 1983, 1984 Seasons",
      xlab = "Outcome", ylab = "Density", breaks = 5)
 lines(density(fb1_score_diff), col = "black", lwd = 2)
 
-hist(fb2_score_diff, xlim = c(xmin, xmax), freq = FALSE, 
+hist(fb2_score_diff, xlim = c(xmin, xmax), freq = FALSE,
+     ylim = ylims,
      main = "1985, 1986, 1988 Seasons",
      xlab = "Outcome", ylab = "Density", breaks = 5)
 lines(density(fb2_score_diff), col = "black", lwd = 2)
 
-hist(fb3_score_diff, xlim = c(xmin, xmax), freq = FALSE, 
+hist(fb3_score_diff, xlim = c(xmin, xmax), freq = FALSE,
+     ylim = ylims,
      main = "1989-1992 Seasons",
      xlab = "Outcome", ylab = "Density", breaks = 5)
 lines(density(fb3_score_diff), col = "black", lwd = 2)
+dev.off()
 
 par(mfrow = c(1, 1))
 
-# First lets do the normal method.
+# First the normal bayesian method.
 
 mu_0 <- mean(fb1_score_diff)
 s_0 <- sd(fb1_score_diff)
@@ -271,39 +267,8 @@ lb2 <- sqrt(qinvchisq(.025, v = v_n, s = s_n))
 cat("Score Diff Updated:\n")
 cat("95% Bounds:", sprintf("%.2f-%.2f", lb2, ub2), "\n")
 
-# Find some other comparison
-std_samp <- vector(mode = "numeric", length = 5000)
-for (i in 1:length(std_samp)) {
-  f_samp <- football[sample(seq_len(nrow(football)), size = nrow(fb1), replace = TRUE),]
-  s_samp <- aggregate(score_diff ~ week, data = f_samp, mean)
-  s_samp <- unlist(s_samp$score_diff)
-  std_samp[i] <- sd(s_samp)
-}
-
-ub3 <- quantile(std_samp, probs = 0.975)
-lb3 <- quantile(std_samp, probs = 0.025)
-cat("Score Diff Actual:\n")
-cat("95% Bounds:", sprintf("%.2f-%.2f", lb3, ub3), "\n")
-
-# Create a horizontal bar chart of the three
-score_diff_bounds <- data.frame(
-  Group = c("Group 1 Initial Bayes Estimate",
-            "Group 2 Updated Bayes Estimate",
-            "Group 3 Bootstrapped Estimate"),
-  Lower = c(lb1, lb2, lb3),
-  Upper = c(ub1, ub2, ub3)
-)
-
-ggplot(score_diff_bounds, aes(x = Group)) +
-  geom_errorbar(aes(ymin = Lower, ymax = Upper), width = 0.2) +
-  geom_point(aes(y = Lower), color = "blue", size = 3) +
-  geom_point(aes(y = Upper), color = "red", size = 3) +
-  labs(title = "Football Score Difference Standard Deviation ",
-       y = "Standard Deviation 95% Range") +
-  theme_minimal(base_size = 14)
-
-
 # Compare with corrected value
+
 ub1_c <- sqrt(qinvchisq(.975, v = predict(mod, data.frame(s = v_0)), s = s_0))
 lb1_c <- sqrt(qinvchisq(.025, v = predict(mod, data.frame(s = v_0)), s = s_0))
 
@@ -318,45 +283,18 @@ cat("95% Bounds:", sprintf("%.2f-%.2f", lb2, ub2), "\n")
 cat("95% Corrected Bounds:", sprintf("%.2f-%.2f", lb2_c, ub2_c), "\n")
 
 
-# Create a horizontal bar chart of the three
-score_diff_bounds2 <- data.frame(
-  Group = c("Group 1 Initial Corrected Bayes Estimate",
-            "Group 2 Updated Corrected Bayes Estimate",
-            "Group 3 Bootstrapped Estimate"),
-  Lower = c(lb1_c, lb2_c, lb3),
-  Upper = c(ub1_c, ub2_c, ub3)
-)
 
-ggplot(score_diff_bounds2, aes(x = Group)) +
-  geom_errorbar(aes(ymin = Lower, ymax = Upper), width = 0.2) +
-  geom_point(aes(y = Lower), color = "blue", size = 3) +
-  geom_point(aes(y = Upper), color = "red", size = 3) +
-  labs(title = "Football Score Difference Standard Deviation ",
-       y = "Standard Deviation 95% Range") +
-  theme_minimal(base_size = 14)
+# Create a bootstrapped sample comparison
+std_samp <- vector(mode = "numeric", length = 5000)
+for (i in seq_along(std_samp)) {
+  f_samp <- football[sample(seq_len(nrow(football)), size = nrow(fb1), replace = TRUE),]
+  s_samp <- aggregate(score_diff ~ week, data = f_samp, mean)
+  s_samp <- unlist(s_samp$score_diff)
+  std_samp[i] <- sd(s_samp)
+}
 
-
-# Add everything to one graph 
-score_diff_bounds_all <- rbind(
-  data.frame(Group = "Initial Bayes Estimate", Lower = lb1, Upper = ub1, Type = "Uncorrected"),
-  
-  data.frame(Group = "Updated Bayes Estimate", Lower = lb2, Upper = ub2, Type = "Uncorrected"),
-  
-  data.frame(Group = "Bootstrapped Estimate", Lower = lb3, Upper = ub3, Type = "Uncorrected"),
-  
-  data.frame(Group = "Initial Corrected Bayes Estimate", Lower = lb1_c, Upper = ub1_c, Type = "Corrected"),
-  
-  data.frame(Group = "Updated Corrected Bayes Estimate", Lower = lb2_c, Upper = ub2_c, Type = "Corrected"),
-)
-ggplot(score_diff_bounds_all, aes(x = Group, color = Type)) +
-  geom_errorbar(aes(ymin = Lower, ymax = Upper), width = 0.2, position = position_dodge(width = 0.5)) +
-  geom_point(aes(y = Lower), size = 3, position = position_dodge(width = 0.5)) +
-  geom_point(aes(y = Upper), size = 3, position = position_dodge(width = 0.5)) +
-  labs(title = "Football Score Difference Standard Deviation ",
-       y = "Standard Deviation 95% Range") +
-  theme_minimal(base_size = 14) +
-  scale_color_manual(values = c("Uncorrected" = "blue", "Corrected" = "red")) +
-  theme(legend.title=element_blank())
+cat("Bootstrapped SD Bounds:\n")
+cat("95% Bounds:", sprintf("%.2f-%.2f", quantile(std_samp, probs = 0.05), quantile(std_samp, probs = 0.95)), "\n")
 
 
 # create a histogram of the std_samp and then create error bars underneath showing the ub and lb for ub_1 and lb_1, ub_2 and lb_2, and ub_1c and lb_1c, ub_2c and lb_2c.
@@ -388,19 +326,15 @@ std_samp_plot <- ggplot() +
   geom_point(data = score_diff_error_bounds,
              aes(x = Upper, y = y), color = "red", size = 3) +
   scale_y_continuous(
-    name = "",
     breaks = c(0, score_diff_error_bounds$y),
     labels = c("Bootstrap SD Count", score_diff_error_bounds$Group),
     limits = c(min(score_diff_error_bounds$y) - 1, NA),
     expand = expansion(add = c(0.2, 0.2))
     ) +
-  labs(
-       x = "Standard Deviation",
-       y = "Bootstrapped SD") +
+  labs(x = "Standard Deviation", y = "") +
   theme_minimal(base_size = 14) +
   theme(axis.text.y = element_text(hjust = 1))
 
 std_samp_plot
-
 
 ggsave("football_std_comp.pdf", std_samp_plot, width = 8, height = 8, dpi = 300)
