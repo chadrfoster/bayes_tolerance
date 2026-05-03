@@ -3,44 +3,46 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: paper.aux
 The style file: plainnat.bst
 Database file #1: bib.bib
-You've used 3 entries,
+Warning--I didn't find a database entry for "wilson1931chi"
+You've used 2 entries,
             2773 wiz_defined-function locations,
-            616 strings with 5380 characters,
-and the built_in function-call counts, 1321 in all, are:
-= -- 112
-> -- 88
-< -- 2
-+ -- 30
-- -- 27
-* -- 105
-:= -- 225
-add.period$ -- 13
-call.type$ -- 3
-change.case$ -- 17
-chr.to.int$ -- 3
-cite$ -- 6
-duplicate$ -- 60
-empty$ -- 97
-format.name$ -- 32
-if$ -- 268
+            610 strings with 5268 characters,
+and the built_in function-call counts, 949 in all, are:
+= -- 79
+> -- 67
+< -- 1
++ -- 23
+- -- 21
+* -- 78
+:= -- 166
+add.period$ -- 10
+call.type$ -- 2
+change.case$ -- 12
+chr.to.int$ -- 2
+cite$ -- 4
+duplicate$ -- 41
+empty$ -- 66
+format.name$ -- 23
+if$ -- 190
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 5
-newline$ -- 25
-num.names$ -- 12
-pop$ -- 32
+missing$ -- 4
+newline$ -- 20
+num.names$ -- 8
+pop$ -- 24
 preamble$ -- 1
-purify$ -- 15
+purify$ -- 11
 quote$ -- 0
-skip$ -- 47
+skip$ -- 30
 stack$ -- 0
-substring$ -- 6
-swap$ -- 3
+substring$ -- 4
+swap$ -- 2
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 23
+type$ -- 12
 warning$ -- 0
-while$ -- 9
+while$ -- 6
 width$ -- 0
-write$ -- 53
+write$ -- 40
+(There was 1 warning)

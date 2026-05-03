@@ -37,7 +37,7 @@ The coverage probability and confidence level is often selected as $99\%$ and $9
 
 \section{Bayesian Prediction Intervals}
 
-A Bayesian approach to this problem would be to use the observed data to update a prior distribution on the population mean $\mu$ and variance $\sigma^2$. The resulting posterior distribution can then be used to construct prediction intervals for future observations.
+A Bayesian approach to this scenario uses the observed data to update a prior distribution on the population mean $\mu$ and variance $\sigma^2$. The resulting posterior distribution is used to construct prediction intervals for future observations.
 
 A useful vague prior distribution for $\mu$ and $\sigma^2$ is uniform on $(\mu, log(\sigma))$. This corresponds to a conditional posterior distribution on $\mu$ given a known $\sigma^2$.
 \begin{equation}
@@ -48,20 +48,17 @@ and a marginal posterior distribution on $\sigma^2$ that is Scaled-Inverse-$\chi
     \sigma^2 \mid y \sim \mathrm{Inv}\text{-}\chi^2(n-1, s^2)
 \end{equation}
 
-The variance distribution for this vague prior does not match the tolerance approach, see Figure \ref{fig:cdf_comparison_n10} to compare the $95\%$ tolerance CDF for $n=10$ with the Bayesian Scaled-Inverse-$\chi^2$ CDF. The tolerance approach has a much heavier tail than the Bayesian approach, which results in wider intervals.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.8\textwidth]{cdf_comparison_n10.pdf}
-\caption{Comparison of 95\% tolerance CDF and Bayesian $\mathrm{Inv}\text{-}\chi^2$ CDF for $n=10$}
-\label{fig:cdf_comparison_n10}
-\end{figure}
+The variance distribution for this vague prior does not match the tolerance approach. The tolerance approach has a much heavier tail than the Bayesian approach, which results in wider intervals.
 
 \section{Bayesian Updating with Modified Prior}
 
-To align the Bayesian approach with the tolerance approach, the prior $\sigma^2$ distribution can be modified by adjusting to $\tilde{\nu}$. To continue to use the conjugate prior, the modification will just be a linear transformation of $\nu$. This transformation will be unique for each confidence level.
+To align the Bayesian approach with the tolerance approach, the prior $\sigma^2$ distribution can be modified by adjusting to $\tilde{\nu}$. To continue to use the conjugate prior, the modification is a linear transformation of $\nu$ for each confidence level.
 
-For the $95\%$ confidence level, the transformation is given by linear regression:
+For each tail probability $p$ the equivalent $\nu$ parameter was found that gave the same tolerance multiplier. The tolerance analysis is applied as a multiplier $k$ to the standard deviation, the resulting limit is $\mu \pm k*s$. The Bayesian approach adjusts the standard deviation to $\hat{s}$, the result is $\mu \pm z*\hat{s}$. To be equivalent to the tolerance analysis approach the Bayes modification will be applied to a unit variance so the resulting $\hat{s'}$ is used as a multiplier $\mu \pm \hat{s'}*s$
+
+This implementation solves the $\nu$ equivalent for the tail probability at a defined level of confidence. The probability and variance could have been included giving a $\bar{s}$ and the result would look like the Bayesian result with $\mu \pm z*\bar{s}$. The practitioners using the tolerance approach were more comfortable with the former.
+
+For the $99\%$ probability and $95\%$ confidence level, the transformation is given by the linear regression:
 
 % latex table generated in R 4.4.3 by xtable 1.8-4 package
 % Sat Apr 18 07:22:56 2026
@@ -79,7 +76,7 @@ For the $95\%$ confidence level, the transformation is given by linear regressio
 \end{tabular}
 \end{table}
 
-The regression of $\nu \tilde s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wislon1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for the a range of sample sizes from $3$ to $30$. 
+The regression of $\nu \tilde s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wilson1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for the a range of sample sizes from $3$ to $30$. 
 
 \begin{figure}
 \centering
@@ -88,7 +85,7 @@ The regression of $\nu \tilde s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilfe
 \label{fig:k_comparison_3_30}
 \end{figure}
 
-The match is also shown good for the 95\% confidence level, showing a reasonable fit for the expected tail probability range, see Figure \ref{fig:bayes_probab_range_fit}.
+This match is for a 99\% probability and 95\% confidence level and can be repeated for other values.  The regression has a reasonable fit for the expected tail probability range, see Figure \ref{fig:bayes_probab_range_fit}.
 
 \begin{figure}
 \centering
@@ -97,11 +94,30 @@ The match is also shown good for the 95\% confidence level, showing a reasonable
 \label{fig:bayes_probab_range_fit}
 \end{figure}
 
-\section{Example Interval Comparison}
+Figure \ref{fig:cdf_compison_n10} has an example comparsion between the tolerance approach and the standard Bayes for a sample size of ten. The degree of freedom adjusted Bayes curve overlays the tolerance analysis curve. The equivalence method is only applicable when the $\nu$ evivalent is less than the number of data points and hence a longer tail.
 
-This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} and is Simon Newcomb's speed of light experiment in 1882. The measurement is for the time it took light to reflect from mirrors $2.5-3.5km$ away, the data is reported in deviations in nanoseconds from 24800 ns. The accepted true value is currently $33.02$ ns.
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{cdf_comparison_n10.pdf}
+\caption{Comparison of 95\% tolerance CDF and Bayesian $\mathrm{Inv}\text{-}\chi^2$ CDF for $n=10$}
+\label{fig:cdf_comparison_n10}
+\end{figure}
 
-The data is shown in Figure \ref{fig:newcomb_data}. The two low values are not removed from the data, but are likely outliers. The Bayesian posterior 95\% interval is $23.70-28.66$ and modified $\nu$ interval is $23.62-28.85$. The intervals are similar, but the modified interval is wider as expected to match the tolerance value.
+The Bayes correction regression equation approach is only appropriate for the probability and confidence level selected. If additional confidence levels or probabilities are needed then the regression needs to be updated. The difference between the multipliers is shown in Figure \label{fig:compare_confidence}. Note that the lines match for 95\% as expected and is more conservative for increased confidence and less conservative for decreased confidence.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{compare_confidence.pdf}
+\caption{Comparison of Confidence Levels with Fixed Regression}
+\label{fig:compare_confidence}
+\end{figure}
+
+
+\section{Example Speed of Light Interval Comparison}
+
+This example is from Bayesian Data Analysis \cite{gelman2013bayesian} and is Simon Newcomb's speed of light experiment in 1882. The measurement is for the time it took light to reflect from mirrors $2.5-3.5km$ away, the data is reported in deviations in nanoseconds from 24800 ns. The accepted value is currently $33.02$ ns.
+
+The data is shown in Figure \ref{fig:newcomb_data}. The two low values are not removed from the data, but are likely outliers. The Bayesian posterior 95\% interval is $23.55-28.85$ and modified $\nu$ interval is $21.94-30.73$. The intervals are similar, but the modified interval is wider as expected to match the tolerance value.
 
 \begin{figure}
 \centering
@@ -145,12 +161,11 @@ where
 
 With independent priors the correction can be used for each of the $\nu$ parameters.
 
-%% Demonstrate the posterior distribution reflects the 95% confidence level of the tolerance approach by a sampling simulation.
 \section{Simulation Demonstration}
 
-A simulation demonstrates the posterior distribution reflects the 95\% confidence level of the tolerance approach. This involves generating random samples from the posterior distribution and comparing the resulting intervals with those obtained from the tolerance approach.
+This simulation demonstrates the posterior distribution reflects the 95\% confidence level of the tolerance approach. Random samples were generated from the posterior distribution and compared to the intervals obtained from the tolerance approach.
 
-The simulation used 10,000 runs and the results match expectaition. The coverage probability of the intervals from the tolerance interval and modified $\nu$ approach is approximately 95\%, while the standard Bayesian approach has a lower coverage probability due to its narrower intervals. The comparison of the two methods is shown in Figure \ref{fig:compare_probs}.
+A total of 10,000 runs were used to demonstrate the match. The coverage probability of the intervals from the tolerance interval and modified $\nu$ approach is approximately 95\%, while the standard Bayesian approach has a lower coverage probability due to its narrower intervals. The comparison of the two methods is shown in Figure \ref{fig:compare_probs}.
 
 \begin{figure}
 \centering
@@ -159,13 +174,13 @@ The simulation used 10,000 runs and the results match expectaition. The coverage
 \label{fig:compare_probs}
 \end{figure}
 
-\section{Example Posterior Update}
+\section{Example Posterior Update Football Scores}
 
-This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} for American football score differences between the favored team and the underdog for football seasons between 1981 and 1992.
+This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} using American football score differences between the favored team and the underdog team for football seasons between 1981 and 1992.
 
 Instead of using the full data set, the data is split into three groups the first two of 672 games with a remaining third  having 896 games. The first group is for the seasons 1981, 1983, and 1984, the second group is for the seasons 1985, 1986, and 1988, and the remaining group has the seasons 1989-1992. For each data set, the average weekly score difference is used to reduce the set to 16 data points for the first two groups and 17 for the third group.
 
-The first two groups are used to construct a 99\% upper limit estimate at 95\% confidence and compared with bootstrapped estimate of the 99\% upper limit from the third group. The mean trend is extended from the first two groups to predict the third. The histograms of the three groups are shown in Figure \ref{fig:football_histograms}. 
+The first two groups are used to construct a 99\% upper limit estimate at 95\% confidence and compared with 95\% confidence value of a bootstrapped estimate of the 99\% upper limit from the third group. The mean trend is extended from the first two groups to predict the third. The histograms of the three groups are shown in Figure \ref{fig:football_histograms}. 
 
 \begin{figure}
 \centering
@@ -174,9 +189,9 @@ The first two groups are used to construct a 99\% upper limit estimate at 95\% c
 \label{fig:football_histograms}
 \end{figure}
 
-The predicted upper limit from the first group is 
+For the first group, the tolerance approach estimates the limit at 14.03, the Bayes limit with standard $\nu$ is 13.71, and the Bayes limit with corrected $\nu$ is 14.03. Adding the second group to the first the tolerance approach estimates the limit at 13.98. The Bayesian approaches update the prior and with the standard $\nu$ the limit estimate is 13.80, and the corrected $\nu$'s estimate is 14.00. The bootstrapped 99\% samples gave a 95\% limit of the third group around 13.87, this is shown in the histogram of the third group in Figure \ref{fig:football_std_comp} along with the limits from the first two groups. This is a simple demonstration with two similar groups and does not show a difference to data aggregation.
 
-For the first group, the tolerance limit is 14.03, the Bayes limit with standard $\nu$ is 13.71, and the Bayes limit with corrected $\nu$ is14.03. For the second group the tolerance limit is 13.98, the Bayes update with standard $\nu$ is 13.80, and the Bayes limit with corrected $\nu$ is 14.00. The bootstrapped 99\% samples gave a 95\% limit of the third group around 13.87, this is shown in the histogram of the third group in Figure \ref{fig:football_std_comp} along with the limits from the first two groups. This is a simple demonstration with two similar groups.
+In this simple example the data could be aggregated but in many situations there is a benefit to Bayesian inference. The variance and mean priors could come from different sources and intermediate results stored as summary values that are continuously updated with additional data.
 
 \begin{figure}
 \centering
@@ -187,7 +202,7 @@ For the first group, the tolerance limit is 14.03, the Bayes limit with standard
 
 \section{Conclusion}
 
-The modification of the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ distribution allows for a Bayesian approach to be used while maintaining the same confidence level as the traditional tolerance approach. This modification opens up the possibility of leveraging additional information from multiple data sources while still adhering to business requirements for confidence levels. The example with football score differences demonstrates how this modified approach can provide more accurate estimates that align with bootstrapped samples, which may be more reflective of the upper limit of the variability in the data.
+The modification of the $\nu$ parameter in the variance prior Scaled-Inverse-$\chi^2$ distribution allows for a Bayesian approach to be used while maintaining the same probability and confidence level as a traditional tolerance approach. The modification is extended to different sample sizes by a regression equation. This process opens up the possibility of leveraging additional information from multiple data sources while still adhering to business requirements for probability and confidence levels. The method was demonstrated with speed of light data and football score differences matching the traditional tolerance approach. Future work can extend the regression to fit additional probability and confidence values as well as multivariate applications.
 
 \bibliographystyle{plainnat}
 \bibliography{bib}

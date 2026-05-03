@@ -29,7 +29,7 @@ fit_prob <- function(p, confidence, sample_sizes){
   s_eq_results <- lapply(sample_sizes, function(s) {
     s_eq <- nat_k_factor(s, p, confidence)
     opt_fun <- function(t) {
-      (sqrt(qinvchisq(p, v = t, s = 1)) - s_eq)^2
+      (sqrt(qinvchisq(confidence, v = t, s = 1)) - s_eq)^2
     }
     opt <- optimize(opt_fun, lower = 1e-6, upper = 5000)
     t_eq <- opt$minimum
@@ -40,7 +40,6 @@ fit_prob <- function(p, confidence, sample_sizes){
     data.frame(s = res$s, t_eq = res$t_eq)
   }))
 
-  #mod <- lm(t_eq ~ I(1 / sqrt(s)) + I(1 / s), data = s_eq_df)
   mod <- lm(t_eq ~ s +I(1/sqrt(s)) + I(1/s), data = s_eq_df)
   sum_mod <- summary(mod)
 
@@ -62,7 +61,7 @@ plot_prob <- function() {
   plot(p, s_eq_df$R, type = 'b',
        ylim = c(0, 1),
        xlab = "Tail Probability",
-       ylab = "Regression Modified R-squared")
+       ylab = "Regression Modified R²")
 }
 
 pdf("bayes_probab_range_fit.pdf", width = 8, height = 6)

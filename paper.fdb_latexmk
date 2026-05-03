@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex paper"] 1777755796 "paper.aux" "paper.bbl" "paper" 1777769794 0
+["bibtex paper"] 1777835759 "paper.aux" "paper.bbl" "paper" 1777835760 0
   "./bib.bib" 1776512209 1446 eae1b0528ee8a42f30e64579d3d5ebb8 ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "paper.aux" 1777769794 2933 57040294a49b8ad09b4aece92be44043 "pdflatex"
+  "paper.aux" 1777835760 3144 1b08dcfa5ea022300b8e6360f27bbc66 "pdflatex"
   (generated)
   "paper.bbl"
   "paper.blg"
   (rewritten before read)
-["pdflatex"] 1777769793 "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" "paper.pdf" "paper" 1777769794 0
-  "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" 1777769793 12223 2b3aed3fa71dbd5fa4363addfc90ec45 ""
+["pdflatex"] 1777835759 "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" "paper.pdf" "paper" 1777835760 0
+  "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" 1777835757 14396 243f9592a4d3a7d0a7b01b4a428f9ce9 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -80,16 +80,17 @@
   "/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1694994724 4623355 b8cad38412faebe1ce5b780a45db67bd ""
   "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1694994652 7883454 a3a11065dccbdf29f127f6b6d83b6828 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
-  "bayes_probab_range_fit.pdf" 1776638280 5068 e98fda0a0fca39ed794c7f426f7e3f65 ""
-  "cdf_comparison_n10.pdf" 1777768816 6455 a5e6bc8435ec95582faf5691fb77b2c9 ""
+  "bayes_probab_range_fit.pdf" 1777816419 5068 f9f7be4b4a7fd33d6f4f63346b380b0e ""
+  "cdf_comparison_n10.pdf" 1777825472 6583 0923f2b1a5980be5609f0648f5f59a5d ""
+  "compare_confidence.pdf" 1777825078 17445 43f80d26d336f51ab87e165dea1d903f ""
   "compare_probs.pdf" 1777337814 26697 083a0ca899d103b57f6a386dfe1b95ba ""
-  "football_histograms.pdf" 1777768816 14334 8ac38156a9669496952685c895373975 ""
-  "football_std_comp.pdf" 1777768819 5400 81148cca8d3a9612dccbe9d59c636a02 ""
-  "hist_newcomb.pdf" 1777768816 4470 7162d043f2eb18a7695af3d704dcd55c ""
-  "k_comparison_3_30.pdf" 1777768816 5585 cab14c378b0e9b5f60ea519a7b7ad157 ""
-  "paper.aux" 1777769794 2933 57040294a49b8ad09b4aece92be44043 "pdflatex"
-  "paper.bbl" 1777755796 1138 8b586ea718822ca475d24dc76b9e1a06 "bibtex paper"
-  "paper.tex" 1777769793 12223 2b3aed3fa71dbd5fa4363addfc90ec45 ""
+  "football_histograms.pdf" 1777825472 14334 719377ff0ebb6e7d862ced47f255568c ""
+  "football_std_comp.pdf" 1777825476 5427 81ec1e71e88bee9e34e834a6d0c8d3e2 ""
+  "hist_newcomb.pdf" 1777825472 4470 854f0b01a8f516671294b6e71706217d ""
+  "k_comparison_3_30.pdf" 1777825472 5502 7d0ad7aa586a7fd2be70a451e535e52f ""
+  "paper.aux" 1777835760 3144 1b08dcfa5ea022300b8e6360f27bbc66 "pdflatex"
+  "paper.bbl" 1777835759 925 8ba475d508adf97c76ee0d8cb5cb9d5c "bibtex paper"
+  "paper.tex" 1777835757 14396 243f9592a4d3a7d0a7b01b4a428f9ce9 ""
   (generated)
   "paper.aux"
   "paper.log"

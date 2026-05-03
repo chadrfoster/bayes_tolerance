@@ -1,16 +1,15 @@
-
-
+# Load library for plotting
 library(ggplot2)
 
 # Match the tail probability
 # of a posterior estimate with the noncentral t distribution k factor
-
 sample_sizes <- c(3, 4, 5, 10, 15, 20, 25, 30)
 
 # Tail/confidence levels of interest
 nat_tail_prob <- 0.99
 confidence <- 0.95
 
+# Different definitions of inv gamma or inv chisq
 qinvgamma <- function(p, shape, scale) {
   1 / qgamma(1 - p, shape = shape, rate = scale)
 }
@@ -18,12 +17,14 @@ qinvchisq <- function(p, v, s) {
   qinvgamma(p, shape = v / 2, scale = s^2 * v / 2)
 }
 
+# Use inverse chisq with a better parameterization
 rinvchisq <- function(n, v, s) {
   shape <- v / 2
   scale <- s^2 * v / 2
   1 / rgamma(n, shape = shape, rate = scale)
 }
 
+# Logical layout for solving tolerance factor
 nat_k_factor_opt <- function(n, p, gamma) {
   z_p <- qnorm(p)
   df <- n - 1
@@ -35,7 +36,7 @@ nat_k_factor_opt <- function(n, p, gamma) {
   uniroot(objective, lower = 0, upper = 50)$root
 }
 
-#Use the built in capability.
+#Use the built in capability for tolerance factor
 nat_k_factor <- function(n, p, gamma) {
   z_p <- qnorm(p)
   df <- n - 1
@@ -48,12 +49,13 @@ gamma <- confidence
 p <- nat_tail_prob
 n <- 10
 
-nat_k_factor(n, p, gamma)
-nat_k_factor_opt(n, p, gamma)
+message("Tolerance method check:")
+message("Tolerance k factor (built-in): ", nat_k_factor(n, p, gamma))
+message("Tolerance k factor (optimized): ", nat_k_factor_opt(n, p, gamma))
 
 
 # At 99% probability with 95% Confidence equivalent.
-# Show the ratio of the NCT k factor to the prior size can be matched.
+# Show the ratio of the tol k factor to the prior size can be matched.
 s_eq_results <- lapply(sample_sizes, function(s) {
   s_eq <- nat_k_factor(s, nat_tail_prob, confidence)
   opt_fun <- function(t) {
@@ -72,7 +74,7 @@ s_eq_df <- do.call(rbind, lapply(s_eq_results, function(res) {
 plot(s_eq_df$t_eq, s_eq_df$s, type = "b", 
      ylab = "Sample Size (s)", xlab = "Equivalent T Sample Size (t_eq)")
 
-
+# Model leveraging the chisq distribution properties
 mod <- lm(t_eq ~ s + I(1/sqrt(s)) + I(1/s), data = s_eq_df)
 mod_summary <- summary(mod)
 print(mod_summary)
@@ -81,29 +83,7 @@ print(mod_summary)
 library(xtable)
 print(xtable(mod_summary), file = "model_summary.tex")
 
-
-# mod1 <- lm(t_eq ~ I(-s^-.5 + (s^.5)/25), data = s_eq_df)
-# summary(mod1)
-
-# mod2 <- lm(I(t_eq^2) ~ s+I(1/s), data = s_eq_df)
-# summary(mod2)
-
-# mod3 <- lm(t_eq~log(s)+I(1/s), data = s_eq_df)
-# summary(mod3)
-# mod4 <- lm(t)
-# 1.832*(1+log(s)/2-2*s)
-
-# mod4 <- lm(t_eq~I(qnorm(.99)^2/(s^2-1)^2), data=s_eq_df)
-# summary(mod4)
-
-# mod4 <- lm(t_eq~I(s^-4), data=s_eq_df)
-# summary(mod4)
-
-
-
 pred_val <- predict(mod, data.frame(s = s_eq_df$s))
-
-
 
 plot(s_eq_df$s, s_eq_df$t_eq, type = "b",
      xlab = "Sample Size (s)", ylab = "Equivalent T Sample Size (t_eq)")
@@ -112,17 +92,18 @@ points(s_eq_df$s, pred_val, type = "b", col = "Red", lwd = 2)
 plot(s_eq_df$s, pred_val-s_eq_df$t_eq, type = "b",
      xlab = "Sample Size (s)", ylab = "Error in T Sample Size Prediction", lwd = 2, col = "Blue")
 
+
 # Generic function
 nu_corrected <- function(n) as.numeric(predict(mod, data.frame(s = n)))
 
-bayes_k_factor_mod <- function(n, prob, mod) {
-  bayes_var <- qinvchisq(prob, v = predict(mod, data.frame(s = n)), s = 1)
+bayes_k_factor_mod <- function(n, conf, mod) {
+  bayes_var <- qinvchisq(conf, v = predict(mod, data.frame(s = n)), s = 1)
   sqrt(bayes_var)
 }
 
 nat_k_vals <- lapply(sample_sizes, nat_k_factor, nat_tail_prob, confidence)
 bay_k_vals_mod <- lapply(sample_sizes, bayes_k_factor_mod,
-                         prob = nat_tail_prob, mod = mod)
+                         conf = confidence, mod = mod)
 
 
 # Plot #2 - Comparison of k factors across sample sizes
@@ -138,33 +119,58 @@ dev.off()
 # Bayes and NCT approaches for a sample size of 10.
 n <- 10
 
-print(nat_k_factor(n, nat_tail_prob, confidence))
-print(sqrt(qinvchisq(nat_tail_prob, v = predict(mod, data.frame(s = n)), s = 1)))
+message("Tolerance k factor: ", nat_k_factor(n, nat_tail_prob, confidence))
+message("Bayes k factor (model): ", sqrt(qinvchisq(confidence, v = nu_corrected(n), s = 1)))
 
+# list probabilities
 p <- seq(0.5, 0.999, length.out = 100)
-bayes_sd <- sqrt(qinvchisq(p, v = n-1, s = 1))
-bayes_sd <- unlist(bayes_sd)
 
-bayes_sd_mod <- sqrt(qinvchisq(p, v = predict(mod, data.frame(s = n)), s = 1))
-bayes_sd_mod <- unlist(bayes_sd_mod)
-
+# Tolerance method
 nat_sd <- lapply(p, function(prob) {
   nat_k_factor(n, prob, confidence)})
 nat_sd <- unlist(nat_sd)
 
-# Plot 1 - CDF Comparison
-pdf("cdf_comparison_n10.pdf", width = 8, height = 6)
-plot(nat_sd, p, type = "l", col = "Red", lwd = 2,
-     xlab = "Z", ylab = "Cumulative Probability")
-points(bayes_sd, p, type = "l", col = "Blue", lwd = 2)
-points(bayes_sd_mod, p, type = "l", lty = "dashed", col = "Blue", lwd = 2)
+# Bayes method
+bayes_sd <- sqrt(qinvchisq(p, v = n-1, s = 1))
+bayes_sd <- unlist(bayes_sd)
 
-abline(h = 0.99, lty = 2)
-legend("bottomright", legend = c("Tolerance SD at 95% Confidence",
-                                 "Bayes Uninformed Prior SD",
-                                 "Bayes Uninformed Modified Prior SD"),
-       col = c("Red", "Blue", "Blue"),
-       lty = c("solid", "solid", "dashed"), lwd = 2)
+# Corrected bayes
+s_eq_prob_res <- lapply(p, function(prob) {
+  s_eq <- nat_k_factor(n, prob, confidence)
+  opt_fun <- function(t) {
+    (sqrt(qinvchisq(confidence, v = t, s = 1)) - s_eq)^2
+  }
+  opt <- optimize(opt_fun, lower = 1e-6, upper = 100)
+  opt$minimum
+})
+s_eq_prob_res <- unlist(s_eq_prob_res)
+s_eq_prob_res[s_eq_prob_res > 99] <- NA
+
+bayes_sd_mod <- sqrt(qinvchisq(confidence, v = s_eq_prob_res, s = 1))
+
+# Plot 1 - CDF Comparison
+
+pdf("cdf_comparison_n10.pdf", width = 8, height = 6)
+par(mar = c(5, 4, 4, 5))
+plot(nat_sd, p, type = "l", col = "black", lwd = 4,
+     lty = "twodash",
+     xlab = "Z", ylab = "Cumulative Probability")
+points(bayes_sd, p, type = "l", col = "black", lwd = 2)
+points(bayes_sd_mod, p, type = "l", lty = "solid", col = "grey60", lwd = 2)
+par(new = TRUE)
+plot(bayes_sd_mod, s_eq_prob_res, type = "l", col = "grey60", lwd = 3,
+     xaxt = "n", yaxt = "n", xlab = "", ylab = "", lty = "dotted")
+axis(4)
+mtext("Equivalent Sample Size", side = 4, line = 3)
+
+abline(h = 10, lty = 2)
+legend("right", legend = c("Tolerance SD at 95% Confidence",
+                                 "Bayes",
+                                 "Bayes Modified",
+                                 "Equivalent Sample Size"),
+       col = c("black", "black", "grey60", "grey60"),
+       lty = c("twodash", "solid", "solid", "dotted"),
+       lwd = c(4, 2, 2, 3))
 dev.off()
 
 #Newocmb experiment
