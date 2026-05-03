@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.17)  27 APR 2026 21:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.17)  2 MAY 2026 20:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -209,7 +209,7 @@ pdfTeX warning: pdflatex (file ./compare_probs.pdf): PDF inclusion: found PDF ve
 <compare_probs.pdf, id=58, 722.7pt x 433.62pt>
 File: compare_probs.pdf Graphic file (type pdf)
 <use compare_probs.pdf>
-Package pdftex.def Info: compare_probs.pdf  used on input line 155.
+Package pdftex.def Info: compare_probs.pdf  used on input line 157.
 (pdftex.def)             Requested size: 288.0011pt x 172.80312pt.
 [7]
 <football_histograms.pdf, id=63, 578.16pt x 433.62pt>
@@ -220,11 +220,9 @@ Package pdftex.def Info: football_histograms.pdf  used on input line 172.
 <football_std_comp.pdf, id=64, 578.16pt x 578.16pt>
 File: football_std_comp.pdf Graphic file (type pdf)
 <use football_std_comp.pdf>
-Package pdftex.def Info: football_std_comp.pdf  used on input line 182.
+Package pdftex.def Info: football_std_comp.pdf  used on input line 183.
 (pdftex.def)             Requested size: 288.0011pt x 287.99417pt.
- [8 <./compare_probs.pdf>] [9 <./football_histograms.pdf>] [10 <./football_std_comp.pdf>] (./paper.bbl) [11
-
-] (./paper.aux) ) 
+ [8 <./compare_probs.pdf>] [9 <./football_histograms.pdf>] [10 <./football_std_comp.pdf>] (./paper.bbl) [11] (./paper.aux) ) 
 Here is how much of TeX's memory you used:
  3114 strings out of 476025
  46433 string characters out of 5790017
@@ -234,10 +232,10 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  57i,10n,62p,1441b,232s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on paper.pdf (11 pages, 248836 bytes).
+Output written on paper.pdf (11 pages, 248854 bytes).
 PDF statistics:
- 175 PDF objects out of 1000 (max. 8388607)
- 111 compressed objects within 2 object streams
+ 178 PDF objects out of 1000 (max. 8388607)
+ 114 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  36 words of extra memory for PDF output out of 10000 (max. 10000000)
 

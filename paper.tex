@@ -150,6 +150,8 @@ With independent priors the correction can be used for each of the $\nu$ paramet
 
 A simulation demonstrates the posterior distribution reflects the 95\% confidence level of the tolerance approach. This involves generating random samples from the posterior distribution and comparing the resulting intervals with those obtained from the tolerance approach.
 
+The simulation used 10,000 runs and the results match expectaition. The coverage probability of the intervals from the tolerance interval and modified $\nu$ approach is approximately 95\%, while the standard Bayesian approach has a lower coverage probability due to its narrower intervals. The comparison of the two methods is shown in Figure \ref{fig:compare_probs}.
+
 \begin{figure}
 \centering
 \includegraphics[width=0.8\textwidth]{compare_probs.pdf}
@@ -157,15 +159,13 @@ A simulation demonstrates the posterior distribution reflects the 95\% confidenc
 \label{fig:compare_probs}
 \end{figure}
 
-
-
 \section{Example Posterior Update}
 
 This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} for American football score differences between the favored team and the underdog for football seasons between 1981 and 1992.
 
-Instead of using the full data set, the data is split into three groups the first two of 672 games with a remaining 896 games not used. The first group is for the seasons 1981, 1983, and 1984, the second group is for the seasons 1985, 1986, and 1988, and the remaining group has the seasons 1989-1992. The first two groups are used to construct prediction intervals and compared with the standard deviation of a random drow of 672 games.
+Instead of using the full data set, the data is split into three groups the first two of 672 games with a remaining third  having 896 games. The first group is for the seasons 1981, 1983, and 1984, the second group is for the seasons 1985, 1986, and 1988, and the remaining group has the seasons 1989-1992. For each data set, the average weekly score difference is used to reduce the set to 16 data points for the first two groups and 17 for the third group.
 
-The groups have different standard deviations, with the overall standard deviation decreasing over the course of the 11 years, the example groups are shown in Figure \ref{fig:football_histograms}. 
+The first two groups are used to construct a 99\% upper limit estimate at 95\% confidence and compared with bootstrapped estimate of the 99\% upper limit from the third group. The mean trend is extended from the first two groups to predict the third. The histograms of the three groups are shown in Figure \ref{fig:football_histograms}. 
 
 \begin{figure}
 \centering
@@ -174,13 +174,14 @@ The groups have different standard deviations, with the overall standard deviati
 \label{fig:football_histograms}
 \end{figure}
 
-The standard deviation range of the score differences is shown in Figure \ref{fig:football_std_comp}. The 95\% estimate for the first group is $1.98-4.15$, and with the update from the second group it is $1.96-3.23$. This is a reasonable estimate but does not reflect the upper range of a bootstrapped sample of $1.93-3.50$. The modified $\nu$ approach gives a 95\% estimate of $1.62-7.36$ and an updated value of $1.52-6.03$ at the 95\% confidence level.
+The predicted upper limit from the first group is 
 
+For the first group, the tolerance limit is 14.03, the Bayes limit with standard $\nu$ is 13.71, and the Bayes limit with corrected $\nu$ is14.03. For the second group the tolerance limit is 13.98, the Bayes update with standard $\nu$ is 13.80, and the Bayes limit with corrected $\nu$ is 14.00. The bootstrapped 99\% samples gave a 95\% limit of the third group around 13.87, this is shown in the histogram of the third group in Figure \ref{fig:football_std_comp} along with the limits from the first two groups. This is a simple demonstration with two similar groups.
 
 \begin{figure}
 \centering
 \includegraphics[width=0.8\textwidth]{football_std_comp.pdf}
-\caption{Football Outcome Standard Deviation}
+\caption{Football Group Three 99\% Distribution}
 \label{fig:football_std_comp}
 \end{figure}
 

@@ -57,7 +57,7 @@ nat_k_factor_opt(n, p, gamma)
 s_eq_results <- lapply(sample_sizes, function(s) {
   s_eq <- nat_k_factor(s, nat_tail_prob, confidence)
   opt_fun <- function(t) {
-    (sqrt(qinvchisq(nat_tail_prob, v = t, s = 1)) - s_eq)^2
+    (sqrt(qinvchisq(confidence, v = t, s = 1)) - s_eq)^2
   }
   opt <- optimize(opt_fun, lower = 1e-6, upper = 5000)
   t_eq <- opt$minimum
@@ -103,12 +103,17 @@ print(xtable(mod_summary), file = "model_summary.tex")
 
 pred_val <- predict(mod, data.frame(s = s_eq_df$s))
 
+
+
 plot(s_eq_df$s, s_eq_df$t_eq, type = "b",
      xlab = "Sample Size (s)", ylab = "Equivalent T Sample Size (t_eq)")
 points(s_eq_df$s, pred_val, type = "b", col = "Red", lwd = 2)
 
 plot(s_eq_df$s, pred_val-s_eq_df$t_eq, type = "b",
      xlab = "Sample Size (s)", ylab = "Error in T Sample Size Prediction", lwd = 2, col = "Blue")
+
+# Generic function
+nu_corrected <- function(n) as.numeric(predict(mod, data.frame(s = n)))
 
 bayes_k_factor_mod <- function(n, prob, mod) {
   bayes_var <- qinvchisq(prob, v = predict(mod, data.frame(s = n)), s = 1)
@@ -180,7 +185,7 @@ q1 <- quantile(mu_samp, probs = c(0.025, 0.975))
 cat("Light Data - Uninformative Prior:\n")
 cat("Bounds(95%):", sprintf("%.2f-%.2f", q1[1], q1[2]), "\n")
 
-s_samp <- sqrt(rinvchisq(1000, v= predict(mod, data.frame(s = )), s=sd_light))
+s_samp <- sqrt(rinvchisq(1000, v= predict(mod, data.frame(s = n_light)), s=sd_light))
 mu_samp <- rnorm(1000, mean = mean(light), sd = s_samp/sqrt(n_light))
 q2 <- quantile(mu_samp, probs = c(0.025, 0.975))
 cat("Light Data - Matched Prior:\n")
@@ -188,6 +193,8 @@ cat("Bounds (95%):", sprintf("%.2f-%.2f", q2[1], q2[2]), "\n")
 
 #### Example Number 2 - Football Data
 # What about updateing the model with the new data?
+
+tail_prob <- nat_tail_prob
 
 data(football)
 football$score_diff <- football$favorite - football$underdog
@@ -249,92 +256,98 @@ par(mfrow = c(1, 1))
 
 mu_0 <- mean(fb1_score_diff)
 s_0 <- sd(fb1_score_diff)
-v_0 <- length(fb2_score_diff)
+v_0 <- length(fb1_score_diff)
 
-ub1 <- sqrt(qinvchisq(.975, v=v_0-1, s=s_0))
-lb1 <- sqrt(qinvchisq(.025, v=v_0-1, s=s_0))
+# First upper limit estimate
+samp_lim <- s_0 * qnorm(tail_prob) + mu_0
 
-cat("Score Diff Initial:\n")
-cat("95% Bounds:", sprintf("%.2f-%.2f", lb1, ub1), "\n")
+# Include natrellas method
+samp_k_fact <- nat_k_factor(v_0, tail_prob, confidence)
+lim1_nat <- s_0 * samp_k_fact + mu_0
+
+# Bayesian approach
+s_bayes1  <- sqrt(qinvchisq(confidence, v = v_0 - 1, s = s_0))
+lim1_bayes_std <- s_bayes1 * qnorm(tail_prob) + mu_0
+
+s_bayes2  <- sqrt(qinvchisq(confidence, v = nu_corrected(v_0), s = 1))
+lim1_bayes_corr <- s_bayes2 * s_0 + mu_0
+
+s_bayes2
+samp_k_fact
+
+cat("First Group Upper Limit Estimate:\n")
+cat(sprintf("Sample-based Limit: %.2f\n", samp_lim))
+cat(sprintf("Natrella Limit: %.2f\n", lim1_nat))
+cat(sprintf("Bayes Limit (std nu): %.2f\n", lim1_bayes_std))
+cat(sprintf("Bayes Limit (corr nu): %.2f\n", lim1_bayes_corr))
 
 mu_1 <- mean(fb2_score_diff)
 s_1 <- sd(fb2_score_diff)
 v_1 <- length(fb2_score_diff)
 v_n <- v_0 + v_1
 s_n <- sqrt((v_0 * s_0^2 + (v_1 - 1) * s_1^2 + (v_1 * v_0 * (mu_1 - mu_0)^2) / v_n) / v_n)
-ub2 <- sqrt(qinvchisq(.975, v = v_n, s = s_n))
-lb2 <- sqrt(qinvchisq(.025, v = v_n, s = s_n))
-cat("Score Diff Updated:\n")
-cat("95% Bounds:", sprintf("%.2f-%.2f", lb2, ub2), "\n")
 
-# Compare with corrected value
+mu_n <- (v_0 * mu_0 + v_1 * mu_1) / (v_0 + v_1)
 
-ub1_c <- sqrt(qinvchisq(.975, v = predict(mod, data.frame(s = v_0)), s = s_0))
-lb1_c <- sqrt(qinvchisq(.025, v = predict(mod, data.frame(s = v_0)), s = s_0))
+mu_del <- 2*(mu_1 - mu_0)
 
-cat("Score Diff Initial:\n")
-cat("95% Bounds:", sprintf("%.2f-%.2f", lb1, ub1), "\n")
-cat("95% Corrected Bounds:", sprintf("%.2f-%.2f", lb1_c, ub1_c), "\n")
+# Combine both groups
+x_all    <- c(fb1_score_diff, fb2_score_diff)
+s_all    <- sd(x_all)
 
-ub2_c <- sqrt(qinvchisq(.975, v = predict(mod, data.frame(s = v_n)), s = s_n))
-lb2_c <- sqrt(qinvchisq(.025, v = predict(mod, data.frame(s = v_n)), s = s_n))
-cat("Score Diff Updated:\n")
-cat("95% Bounds:", sprintf("%.2f-%.2f", lb2, ub2), "\n")
-cat("95% Corrected Bounds:", sprintf("%.2f-%.2f", lb2_c, ub2_c), "\n")
+ 
+samp_lim2 <- s_all * qnorm(tail_prob) + mean(x_all) + mu_del
 
+# Include natrellas method
+samp2_k_fact <- nat_k_factor(v_n, tail_prob, confidence)
+lim2_nat <- s_all * samp2_k_fact + mean(x_all) + mu_del
 
+# Bayesian approach
+s_bayes1  <- sqrt(qinvchisq(confidence, v = v_n - 1, s = s_n))
+lim2_bayes_std <- s_bayes1 * qnorm(tail_prob) + mean(mu_n) + mu_del
+
+s_bayes2  <- sqrt(qinvchisq(confidence, v = nu_corrected(v_n), s = 1))
+lim2_bayes_corr <- s_bayes2 * s_n + mean(mu_n) + mu_del
+
+cat("Second Group Upper Limit Estimate:\n")
+cat(sprintf("Sample-based Limit: %.2f\n", samp_lim2))
+cat(sprintf("Natrella Limit: %.2f\n", lim2_nat))
+cat(sprintf("Bayes Limit (std nu): %.2f\n", lim2_bayes_std))
+cat(sprintf("Bayes Limit (corr nu): %.2f\n", lim2_bayes_corr))
 
 # Create a bootstrapped sample comparison
-std_samp <- vector(mode = "numeric", length = 5000)
-for (i in seq_along(std_samp)) {
-  f_samp <- football[sample(seq_len(nrow(football)), size = nrow(fb1), replace = TRUE),]
+upper_samp <- vector(mode = "numeric", length = 5000)
+for (i in seq_along(upper_samp)) {
+  f_samp <- fb3[sample(seq_len(nrow(fb3)), size = nrow(fb3), replace = TRUE),]
   s_samp <- aggregate(score_diff ~ week, data = f_samp, mean)
   s_samp <- unlist(s_samp$score_diff)
-  std_samp[i] <- sd(s_samp)
+  upper_samp[i] <- sd(s_samp)*qnorm(tail_prob) + mean(s_samp)
 }
 
+samp2_lim_true <- quantile(upper_samp, probs = confidence)
 cat("Bootstrapped SD Bounds:\n")
-cat("95% Bounds:", sprintf("%.2f-%.2f", quantile(std_samp, probs = 0.05), quantile(std_samp, probs = 0.95)), "\n")
+cat("Upper Bounds:", sprintf("%.2f", samp2_lim_true), "\n")
 
+# create a histogram of the upper_samp with the vertical lines for the sample, Natrella and two Bayes Limits
+upper_samp_plot <- ggplot(data.frame(upper_samp), aes(x = upper_samp)) +
+  geom_histogram(bins = 50, fill = "lightblue", color = "black", alpha = 0.7) +
+  geom_vline(aes(xintercept = samp2_lim_true, color = "Sample-based"),
+             linetype = "solid", linewidth = 1) +
+  geom_vline(aes(xintercept = lim2_nat, color = "Natrella"),
+             linetype = "dashed", linewidth = 1) +
+  geom_vline(aes(xintercept = lim2_bayes_std, color = "Bayes (std nu)"),
+             linetype = "dotdash", linewidth = 1) +
+  geom_vline(aes(xintercept = lim2_bayes_corr, color = "Bayes (corr nu)"),
+             linetype = "dotted", linewidth = 1) +
+  scale_color_manual(values = c("Sample-based" = "red", "Natrella" = "blue",
+                                "Bayes (std nu)" = "green",
+                                "Bayes (corr nu)" = "purple")) +
+  labs(
+       x = "Value",
+       y = "Frequency",
+       color = "Method") +
+  theme_minimal() +
+  theme(legend.position = "top")
 
-# create a histogram of the std_samp and then create error bars underneath showing the ub and lb for ub_1 and lb_1, ub_2 and lb_2, and ub_1c and lb_1c, ub_2c and lb_2c.
-std_samp_df <- data.frame(std_samp = std_samp)
-
-score_diff_error_bounds <- data.frame(
-  Group = c("Group 1 Bayes Estimate",
-            "Group 1+2 Bayes Estimate",
-            "Group 1 Corrected Bayes Estimate",
-            "Group 1+2 Corrected Bayes Estimate"),
-  Lower = c(lb1, lb2, lb1_c, lb2_c),
-  Upper = c(ub1, ub2, ub1_c, ub2_c)
-)
-
-# Histogram of the bootstrap standard deviations
-score_diff_error_bounds$y <- - (seq_len(nrow(score_diff_error_bounds)) * 4 - 1)
-
-# Combine the histogram with horizontal error bars placed below it
-
-# Create the plot object
-std_samp_plot <- ggplot() +
-  geom_histogram(data = std_samp_df, aes(x = std_samp, y = (..count..)^0.5),
-                 binwidth = diff(range(std_samp)) / 30, fill = "lightblue", color = "black") +
-  geom_errorbarh(data = score_diff_error_bounds,
-                 aes(y = y, xmin = Lower, xmax = Upper),
-                 height = 1.5, size = 1, color = "black") +
-  geom_point(data = score_diff_error_bounds,
-             aes(x = Lower, y = y), color = "blue", size = 3) +
-  geom_point(data = score_diff_error_bounds,
-             aes(x = Upper, y = y), color = "red", size = 3) +
-  scale_y_continuous(
-    breaks = c(0, score_diff_error_bounds$y),
-    labels = c("Bootstrap SD Count", score_diff_error_bounds$Group),
-    limits = c(min(score_diff_error_bounds$y) - 1, NA),
-    expand = expansion(add = c(0.2, 0.2))
-    ) +
-  labs(x = "Standard Deviation", y = "") +
-  theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(hjust = 1))
-
-std_samp_plot
-
-ggsave("football_std_comp.pdf", std_samp_plot, width = 8, height = 8, dpi = 300)
+ggsave("football_std_comp.pdf", upper_samp_plot, width = 8,
+       height = 8, dpi = 300)
