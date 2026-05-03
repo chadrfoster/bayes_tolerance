@@ -5,7 +5,7 @@
 \usepackage[section]{placeins}
 \usepackage{natbib}
 
-\title{Bayesian Updating of Distribution Based Population Estimates}
+\title{Bayesian Matching of Tolerance Based Estimates}
 \author{Chad Foster}
 \date{\today}
 
@@ -25,7 +25,7 @@ Sampling is frequently used to estimate population ranges. Quality control does 
 The tolerance intervals for normal distributions use tables developed by Natrella \cite{natrella1963experimental} to give a standard deviation multiplier. This multiplier is based on the sample size, confidence, and the percentage coverage. These tables have been widely used in quality control and materials testing and now serve as a historical basis for future decisions. With decades of successful application, businesses have gained confidence in the outcomes from these tables. The multiplier is based on the non-central $t$ distribution. This distribution is a generalization of the Student-$t$ distribution that includes a non-centrality parameter $\lambda$. The coverage proportion $p$ with the confidence level $\gamma=z_p\sqrt(n)$ is given by:
 
 \begin{equation}
-    p(T_{n-1,\lambda} > k\sqrt(n)) = \gamma
+    p(T_{n-1,\lambda} > k\sqrt{n}) = \gamma
 \end{equation}
 
 The resulting $k$ is the tolerance factor, or multiplier, and applied to the sample standard deviation $s$ to give appropriate tolerance intervals.
@@ -54,7 +54,7 @@ The variance distribution for this vague prior does not match the tolerance appr
 
 To align the Bayesian approach with the tolerance approach, the prior $\sigma^2$ distribution can be modified by adjusting to $\tilde{\nu}$. To continue to use the conjugate prior, the modification is a linear transformation of $\nu$ for each confidence level.
 
-For each tail probability $p$ the equivalent $\nu$ parameter was found that gave the same tolerance multiplier. The tolerance analysis is applied as a multiplier $k$ to the standard deviation, the resulting limit is $\mu \pm k*s$. The Bayesian approach adjusts the standard deviation to $\hat{s}$, the result is $\mu \pm z*\hat{s}$. To be equivalent to the tolerance analysis approach the Bayes modification will be applied to a unit variance so the resulting $\hat{s'}$ is used as a multiplier $\mu \pm \hat{s'}*s$
+For each tail probability $p$ the equivalent $\nu$ parameter was found that gave the same tolerance multiplier. The tolerance analysis is applied as a multiplier $k$ to the standard deviation, the resulting limit is $\mu \pm k*s$. The Bayesian approach adjusts the standard deviation to $\hat{s}$, the result is $\mu \pm z*\hat{s}$. To be equivalent to the tolerance analysis approach the Bayes modification will be applied to a unit variance so the resulting $\hat{s}'$ is used as a multiplier $\mu \pm \hat{s}'*s$
 
 This implementation solves the $\nu$ equivalent for the tail probability at a defined level of confidence. The probability and variance could have been included giving a $\bar{s}$ and the result would look like the Bayesian result with $\mu \pm z*\bar{s}$. The practitioners using the tolerance approach were more comfortable with the former.
 
@@ -76,7 +76,7 @@ For the $99\%$ probability and $95\%$ confidence level, the transformation is gi
 \end{tabular}
 \end{table}
 
-The regression of $\nu \tilde s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wilson1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for the a range of sample sizes from $3$ to $30$. 
+The regression of $\nu ~ s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wilson1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for the a range of sample sizes from $3$ to $30$. 
 
 \begin{figure}
 \centering
@@ -94,7 +94,7 @@ This match is for a 99\% probability and 95\% confidence level and can be repeat
 \label{fig:bayes_probab_range_fit}
 \end{figure}
 
-Figure \ref{fig:cdf_compison_n10} has an example comparsion between the tolerance approach and the standard Bayes for a sample size of ten. The degree of freedom adjusted Bayes curve overlays the tolerance analysis curve. The equivalence method is only applicable when the $\nu$ evivalent is less than the number of data points and hence a longer tail.
+Figure \ref{fig:cdf_comparison_n10} has an example comparsion between the tolerance approach and the standard Bayes for a sample size of ten. The degree of freedom adjusted Bayes curve overlays the tolerance analysis curve. The equivalence method is only applicable when the $\nu$ evivalent is less than the number of data points and hence a longer tail.
 
 \begin{figure}
 \centering
@@ -103,7 +103,7 @@ Figure \ref{fig:cdf_compison_n10} has an example comparsion between the toleranc
 \label{fig:cdf_comparison_n10}
 \end{figure}
 
-The Bayes correction regression equation approach is only appropriate for the probability and confidence level selected. If additional confidence levels or probabilities are needed then the regression needs to be updated. The difference between the multipliers is shown in Figure \label{fig:compare_confidence}. Note that the lines match for 95\% as expected and is more conservative for increased confidence and less conservative for decreased confidence.
+The Bayes correction regression equation approach is only appropriate for the probability and confidence level selected. If additional confidence levels or probabilities are needed then the regression needs to be updated. The difference between the multipliers is shown in Figure \ref{fig:compare_confidence}. Note that the lines match for 95\% as expected and is more conservative for increased confidence and less conservative for decreased confidence.
 
 \begin{figure}
 \centering
@@ -174,7 +174,7 @@ A total of 10,000 runs were used to demonstrate the match. The coverage probabil
 \label{fig:compare_probs}
 \end{figure}
 
-\section{Example Posterior Update Football Scores}
+\section{Example Football Scores Posterior Update}
 
 This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} using American football score differences between the favored team and the underdog team for football seasons between 1981 and 1992.
 
