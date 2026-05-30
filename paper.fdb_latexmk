@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex paper"] 1777838536 "paper.aux" "paper.bbl" "paper" 1777838809 0
+["bibtex paper"] 1780141142 "paper.aux" "paper.bbl" "paper" 1780141143 0
   "./bib.bib" 1777838536 1446 0a5c534ba290e2ee0cbcc00890a08e2e ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "paper.aux" 1777838808 3164 c61f88830fca1f705372a85841f4005f "pdflatex"
+  "paper.aux" 1780141143 3166 314b5db1f41578e1e9bd0137ab40e025 "pdflatex"
   (generated)
   "paper.bbl"
   "paper.blg"
   (rewritten before read)
-["pdflatex"] 1777838808 "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" "paper.pdf" "paper" 1777838809 0
-  "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" 1777838808 14377 2e137ccae467f0b39b1c5ccb907a8f33 ""
+["pdflatex"] 1780141142 "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" "paper.pdf" "paper" 1780141143 0
+  "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" 1780141141 13829 a2a9c493003695d2e28144c26e8bcd98 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -88,9 +88,9 @@
   "football_std_comp.pdf" 1777825476 5427 81ec1e71e88bee9e34e834a6d0c8d3e2 ""
   "hist_newcomb.pdf" 1777825472 4470 854f0b01a8f516671294b6e71706217d ""
   "k_comparison_3_30.pdf" 1777825472 5502 7d0ad7aa586a7fd2be70a451e535e52f ""
-  "paper.aux" 1777838808 3164 c61f88830fca1f705372a85841f4005f "pdflatex"
-  "paper.bbl" 1777838537 1138 afed2bce2fa0a8edee7f8318bec4106b "bibtex paper"
-  "paper.tex" 1777838808 14377 2e137ccae467f0b39b1c5ccb907a8f33 ""
+  "paper.aux" 1780141143 3166 314b5db1f41578e1e9bd0137ab40e025 "pdflatex"
+  "paper.bbl" 1780141142 1138 afed2bce2fa0a8edee7f8318bec4106b "bibtex paper"
+  "paper.tex" 1780141141 13829 a2a9c493003695d2e28144c26e8bcd98 ""
   (generated)
   "paper.aux"
   "paper.log"
