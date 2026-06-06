@@ -1,27 +1,35 @@
 \documentclass[11pt]{article}
 
 \usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
 \usepackage{graphicx}
 \usepackage[section]{placeins}
 \usepackage{natbib}
+\usepackage{setspace}
 
 \title{Bayesian Calibration for Tolerance-Interval Confidence Requirements}
-\author{Chad Foster}
-\date{\today}
+\author{Chad Foster\thanks{Corresponding author: crfoster@alum.mit.edu}}
+\date{}
 
 \begin{document}
+
+\doublespacing
 
 \maketitle
 
 \begin{abstract}
-    This paper presents a Bayesian extension of the tolerance interval method by modifying the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ variance model. The modification calibrates Bayesian predictive limits to match tolerance confidences while still allowing information updating from multiple sources. A regression model mapping over sample size provides a practical implementation for fixed probability and confidence targets. Simulation and two examples show that the modified approach reproduces the tolerance upper limits and nominal coverage more closely than the standard Bayesian formulation.
+    This article develops a Bayesian calibration strategy for normal-theory tolerance-interval practice in quality engineering. The method modifies the degrees-of-freedom parameter, $\nu$, in the Scaled-Inverse-$\chi^2$ variance model so that Bayesian predictive limits match selected tolerance confidence requirements. A regression mapping over sample size implements the $\nu$ adjustment for fixed probability and confidence targets, while preserving a familiar tolerance-factor interpretation for practitioners. The approach is motivated by industrial settings where decisions depend on legacy tolerance procedures and where Bayesian updating is desirable for combining evidence from multiple data sources. Performance is evaluated through analytic comparisons, Monte Carlo simulation, and two worked examples: Newcomb's speed-of-light data and grouped football score-difference data. The method is demonstrated for 99\% coverage at 95\% confidence. Across these cases, the calibrated Bayesian method reproduces tolerance-based upper-variability limits and nominal coverage more closely than the standard vague-prior Bayesian formulation, while retaining the Bayesian advantage of sequential updating. The calibration can be implemented with summary statistics, supporting practical deployment when raw observations are unavailable. It also preserves interpretability for engineers using legacy procedures. This framework provides a practical bridge between established tolerance-interval workflows and modern Bayesian inference, and it supports future extension to additional probability-confidence combinations and multivariate quality applications.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Bayesian updating; tolerance intervals; predictive limits; quality engineering; scaled-inverse-$\chi^2$; uncertainty quantification
 
 \section{Introduction}
 
 Sampling based interval estimation is central to quality control, materials qualification, surveys, and many other engineering and policy applications. In these settings, confidence levels are often tied to long-standing procedures because failure has legal, financial, and reputational consequences. That institutional reliance on historical methods can make it difficult to adopt Bayesian updating, even when additional data sources are available. The objective of this paper is to retain the established tolerance-interval confidence requirement while enabling Bayesian information sharing across studies. To do this, we introduce a calibration factor for the Bayesian prior variance distribution so that posterior predictive limits match the desired tolerance confidence level.
 
-\section{Tolerance Intervals}
+\section{Materials and Methods}
+
+\subsection{Tolerance intervals}
 Tolerance intervals for normal distributions use tables developed by Natrella \cite{natrella1963experimental} to provide a standard-deviation multiplier. This multiplier is based on sample size, confidence, and coverage percentage. These tables have been widely used in quality control and materials testing and now serve as a historical basis for future decisions. With decades of successful application, businesses have gained confidence in the outcomes from these tables. The multiplier is based on the non-central $t$ distribution. This distribution is a generalization of the Student-$t$ distribution that includes a non-centrality parameter $\lambda$. The coverage proportion $p$ with confidence level $\gamma=z_p\sqrt(n)$ is given by:
 
 \begin{equation}
@@ -35,7 +43,7 @@ The resulting $k$ is the tolerance factor (or multiplier) and is applied to the 
 
 The coverage probability and confidence level are often selected as $99\%$ and $95\%$, respectively, but they can vary by application. The tolerance interval is significantly impacted by sample size, which drives collection of a sufficiently large, representative sample.
 
-\section{Bayesian Prediction Intervals}
+\subsection{Bayesian prediction intervals}
 
 A Bayesian approach to this scenario uses the observed data to update a prior distribution on the population mean $\mu$ and variance $\sigma^2$. The resulting posterior distribution is used to construct prediction intervals for future observations.
 
@@ -50,7 +58,7 @@ and a marginal posterior distribution on $\sigma^2$ that is Scaled-Inverse-$\chi
 
 The variance distribution for this vague prior does not match the tolerance approach. The tolerance approach has a much heavier tail than the Bayesian approach, which results in wider intervals.
 
-\section{Bayesian Updating with a Modified Prior}
+\subsection{Bayesian updating with a modified prior}
 
 To align the Bayesian approach with the tolerance approach, the prior $\sigma^2$ distribution can be modified by adjusting to $\tilde{\nu}$. To continue using a conjugate prior, the modification is a linear transformation of $\nu$ for each confidence level.
 
@@ -75,6 +83,8 @@ For the $99\%$ probability and $95\%$ confidence level, the transformation is gi
    \hline
 \end{tabular}
 \end{table}
+
+\section{Results}
 
 The regression of $\nu ~ s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wilson1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for a range of sample sizes from $3$ to $30$.
 
@@ -113,7 +123,7 @@ The Bayesian correction regression-equation approach is only appropriate for the
 \end{figure}
 
 
-\section{Example: Speed-of-Light Interval Comparison}
+\subsection{Example: speed-of-light interval comparison}
 
 This example is from Bayesian Data Analysis \cite{gelman2013bayesian} and uses Simon Newcomb's 1882 speed-of-light experiment. The measurement is the time it took light to reflect from mirrors $2.5$--$3.5\,\mathrm{km}$ away; the data are reported as deviations in nanoseconds from 24800 ns. The accepted value is currently $33.02$ ns.
 
@@ -126,7 +136,7 @@ The data are shown in Figure \ref{fig:newcomb_data}. The two low values are not 
 \label{fig:newcomb_data}
 \end{figure}
 
-\section{Posterior Distribution Under the Conjugate Model}
+\subsection{Posterior distribution under the conjugate model}
 
 Continuing with the conjugate prior, the posterior distribution is available in closed form. For this discussion, the focus is on the posterior of $\sigma^2$, which is Scaled-Inverse-$\chi^2$, and on the modified $\nu$.
 
@@ -161,7 +171,7 @@ where
 
 With independent priors, the correction can be used for each of the $\nu$ parameters.
 
-\section{Simulation Study}
+\subsection{Simulation study}
 
 This simulation demonstrates that the posterior distribution reflects the 95\% confidence level of the tolerance approach. Random samples were generated from the posterior distribution and compared to the intervals obtained from the tolerance approach.
 
@@ -174,7 +184,7 @@ A total of 10,000 runs were used to demonstrate the match. The coverage probabil
 \label{fig:compare_probs}
 \end{figure}
 
-\section{Example: Football Score Posterior Updating}
+\subsection{Example: football score posterior updating}
 
 This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} and uses American football score differences between the favored team and the underdog team for seasons between 1981 and 1992.
 
@@ -200,10 +210,44 @@ In this simple example, the data could be aggregated, but in many situations the
 \label{fig:football_std_comp}
 \end{figure}
 
-\section{Conclusion}
+\section{Discussion}
 
-Modifying the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ variance model provides a practical way to match Bayesian intervals with traditional tolerance interval confidence ranges. The proposed regression mapping extends this calibration across sample sizes for fixed probability and confidence levels. Results from simulations and two worked examples show that the adjusted Bayesian method matches the tolerance limits while retaining the Bayesian advantage of sequential updating across additional data sources. Future work includes extending the calibration to multivariate situations and a broader model generalization.
+Modifying the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ variance model provides a practical way to match Bayesian intervals with traditional tolerance interval confidence ranges. The proposed regression mapping extends this calibration across sample sizes for fixed probability and confidence levels. Results from simulations and two worked examples show that the adjusted Bayesian method matches the tolerance limits while retaining the Bayesian advantage of sequential updating across additional data sources. These findings support adoption in settings where organizations must preserve established confidence-based decision criteria while integrating new evidence over time. Future work includes extending the calibration to multivariate situations and broader model generalization.
+
+\section{Acknowledgments}
+The author has no acknowledgments to report.
+
+\section{Declaration of Interest Statement}
+The author declares no conflict of interest.
+
+\subsection{Funding}
+This research received no external funding.
+
+\subsection{Data Availability Statement}
+Data and code used in this study are available from the corresponding author upon reasonable request. Public-source example data are cited in the manuscript.
+
+\subsection{AI Use Statement}
+Generative AI tools (ChatGPT GPT-5.4 mini) was used for language editing and drafting support. All scientific content, analyses, interpretations, and final wording were reviewed and approved by the author.
+
+\subsection{Author Contributions}
+Conceptualization, methodology, software, analysis, investigation, visualization, and writing---original draft preparation and review/editing: C.F.
 
 \bibliographystyle{plainnat}
 \bibliography{bib}
+
+\appendix
+\section{Figure captions list}
+\begin{enumerate}
+    \item Comparison of $k$ factors across sample sizes.
+    \item Regression comparison for different tail probabilities at 95\% confidence.
+    \item Comparison of 95\% tolerance CDF and Bayesian $\mathrm{Inv}\text{-}\chi^2$ CDF for $n=10$.
+    \item Comparison of confidence levels with fixed regression.
+    \item Newcomb's speed-of-light data.
+    \item Comparison of methods.
+    \item Football outcome standard deviation.
+    \item Football group-three 99\% distribution.
+\end{enumerate}
+
+\section*{Notes on contributor}
+Chad Foster, ScD, has worked in applied statistics at GE Aerospace since 2015, with a focus on uncertainty quantification, robust design, and decision support for industrial applications.
 \end{document}
