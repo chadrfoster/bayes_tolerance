@@ -1,9 +1,19 @@
-\begin{thebibliography}{3}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chao et~al.(2008)Chao, Fong, and Lam]{chao2008new}
+Yuh~J. Chao, Jeffrey~T. Fong, and Poh-Sang Lam.
+\newblock A new approach to assessing the reliability of applying laboratory fracture toughness test data to full-scale structures.
+\newblock In \emph{Proceedings of the ASME Pressure Vessels and Piping Conference}, volume Volume 6: Materials and Fabrication, Parts A and B of \emph{Pressure Vessels and Piping Conference}, pages 1511--1532, 07 2008.
+
+\bibitem[Fong et~al.(2018)Fong, Heckert, Filliben, and Cohn]{fong2018uncertainty}
+Jeffrey~T Fong, N~Alan Heckert, James~J Filliben, and Marvin~J Cohn.
+\newblock Uncertainty in multi-scale creep rupture life modeling and a new approach to estimating frequency of in-service inspection of components at elevated temperatures.
+\newblock In \emph{Pressure Technology}, volume 40764, page V001T04A002. American Society of Mechanical Engineers, 2018.
 
 \bibitem[Gelman et~al.(2013)Gelman, Carlin, Stern, Dunson, Vehtari, and Rubin]{gelman2013bayesian}
 Andrew Gelman, John~B. Carlin, Hal~S. Stern, David~B. Dunson, Akti Vehtari, and Donald~B. Rubin.
@@ -12,10 +22,30 @@ Andrew Gelman, John~B. Carlin, Hal~S. Stern, David~B. Dunson, Akti Vehtari, and 
 \newblock ISBN 9781439840955 1439840954.
 \newblock URL \url{https://stat.columbia.edu/~gelman/book/}.
 
+\bibitem[Natrella et~al.(1968)Natrella, Eisenhart, and Wilson~Jr]{natrella19685}
+Mary~G Natrella, Churchill Eisenhart, and E~Bright Wilson~Jr.
+\newblock 5. statistical treatment of measurement data.
+\newblock \emph{Statistical Concepts and Procedures}, 1:\penalty0 275, 1968.
+
 \bibitem[Natrella(1963)]{natrella1963experimental}
 Mary~Gibbons Natrella.
 \newblock \emph{Experimental Statistics}.
 \newblock NBS Handbook 91. National Bureau of Standards, Washington, DC, 1963.
+
+\bibitem[Pourmohamad et~al.(2026)Pourmohamad, Richardson, and Sansó]{pourmohamad26}
+Tony Pourmohamad, Robert Richardson, and Bruno Sansó.
+\newblock Calibrated bayesian nonparametric tolerance intervals, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.10924}.
+
+\bibitem[Ramírez and Chen(2026)]{ramirez2026tolerance}
+J.~G. Ramírez and F.~Chen.
+\newblock Tolerance and prediction intervals: The bayesian way.
+\newblock \emph{Journal of Biopharmaceutical Statistics}, 36\penalty0 (4):\penalty0 600--616, 2026.
+
+\bibitem[Rucker(2014)]{rucker2014improving}
+A.~Rucker.
+\newblock Improving statistical rigor in defense test and evaluation: Use of tolerance intervals in designed experiments.
+\newblock \emph{Defense AR Journal}, pages 803--824, 2014.
 
 \bibitem[Wilson and Hilferty(1931)]{wilson1931chi}
 E~B Wilson and M~M Hilferty.

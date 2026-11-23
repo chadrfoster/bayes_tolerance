@@ -173,7 +173,7 @@ legend("right", legend = c("Tolerance SD at 95% Confidence",
        lwd = c(4, 2, 2, 3))
 dev.off()
 
-#Newocmb experiment
+#Newcomb experiment
 library(BayesDA)
 
 data(light)
