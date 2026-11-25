@@ -1,55 +1,46 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{5}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Chao et~al.(2008)Chao, Fong, and Lam]{chao2008new}
-Yuh~J. Chao, Jeffrey~T. Fong, and Poh-Sang Lam.
-\newblock A new approach to assessing the reliability of applying laboratory fracture toughness test data to full-scale structures.
-\newblock In \emph{Proceedings of the ASME Pressure Vessels and Piping Conference}, volume Volume 6: Materials and Fabrication, Parts A and B of \emph{Pressure Vessels and Piping Conference}, pages 1511--1532, 07 2008.
+\bibitem[Dhada et~al.(2025)Dhada, Bull, Girolami, and
+  Parlikad]{dhada2025prognosis}
+Maharshi Dhada, Lawrence Bull, Mark Girolami, and Ajith Parlikad.
+\newblock Collaborative prognosis using a weibull statistical hierarchical
+  model.
+\newblock \emph{Reliability Engineering \& System Safety}, page 111110, 2025.
+\newblock \doi{10.1016/j.ress.2025.111110}.
 
-\bibitem[Fong et~al.(2018)Fong, Heckert, Filliben, and Cohn]{fong2018uncertainty}
-Jeffrey~T Fong, N~Alan Heckert, James~J Filliben, and Marvin~J Cohn.
-\newblock Uncertainty in multi-scale creep rupture life modeling and a new approach to estimating frequency of in-service inspection of components at elevated temperatures.
-\newblock In \emph{Pressure Technology}, volume 40764, page V001T04A002. American Society of Mechanical Engineers, 2018.
+\bibitem[Di~Francesco et~al.(2021)Di~Francesco, Chryssanthopoulos, Faber, and
+  Bharadwaj]{difrancesco2021inspection}
+Domenic Di~Francesco, Marios Chryssanthopoulos, Michael~Havbro Faber, and
+  Ujjwal Bharadwaj.
+\newblock Decision-theoretic inspection planning using imperfect and incomplete
+  data.
+\newblock \emph{Data-Centric Engineering}, 2:\penalty0 e18, 2021.
+\newblock \doi{10.1017/dce.2021.18}.
 
-\bibitem[Gelman et~al.(2013)Gelman, Carlin, Stern, Dunson, Vehtari, and Rubin]{gelman2013bayesian}
-Andrew Gelman, John~B. Carlin, Hal~S. Stern, David~B. Dunson, Akti Vehtari, and Donald~B. Rubin.
-\newblock \emph{Bayesian Data Analysis}.
-\newblock Chapman \& Hall/CRC Texts in Statistical Science Series. CRC, Boca Raton, Florida, third edition, 2013.
-\newblock ISBN 9781439840955 1439840954.
-\newblock URL \url{https://stat.columbia.edu/~gelman/book/}.
+\bibitem[K{\i}z{\i}laslan et~al.(2024)K{\i}z{\i}laslan, Swanson, and
+  Vitelli]{kizilaslan2024weibull}
+Fatih K{\i}z{\i}laslan, David~Michael Swanson, and Valeria Vitelli.
+\newblock A weibull mixture cure frailty model for high-dimensional covariates,
+  2024.
+\newblock arXiv:2401.06575; published 2025, doi:10.1177/09622802251327687.
 
-\bibitem[Natrella et~al.(1968)Natrella, Eisenhart, and Wilson~Jr]{natrella19685}
-Mary~G Natrella, Churchill Eisenhart, and E~Bright Wilson~Jr.
-\newblock 5. statistical treatment of measurement data.
-\newblock \emph{Statistical Concepts and Procedures}, 1:\penalty0 275, 1968.
+\bibitem[Koshti(2017)]{koshti2017detection}
+Ajay~M. Koshti.
+\newblock Optimizing probability of detection point estimate demonstration,
+  2017.
+\newblock NASA Technical Reports Server, document 20170002582.
 
-\bibitem[Natrella(1963)]{natrella1963experimental}
-Mary~Gibbons Natrella.
-\newblock \emph{Experimental Statistics}.
-\newblock NBS Handbook 91. National Bureau of Standards, Washington, DC, 1963.
-
-\bibitem[Pourmohamad et~al.(2026)Pourmohamad, Richardson, and Sansó]{pourmohamad26}
-Tony Pourmohamad, Robert Richardson, and Bruno Sansó.
-\newblock Calibrated bayesian nonparametric tolerance intervals, 2026.
-\newblock URL \url{https://arxiv.org/abs/2603.10924}.
-
-\bibitem[Ramírez and Chen(2026)]{ramirez2026tolerance}
-J.~G. Ramírez and F.~Chen.
-\newblock Tolerance and prediction intervals: The bayesian way.
-\newblock \emph{Journal of Biopharmaceutical Statistics}, 36\penalty0 (4):\penalty0 600--616, 2026.
-
-\bibitem[Rucker(2014)]{rucker2014improving}
-A.~Rucker.
-\newblock Improving statistical rigor in defense test and evaluation: Use of tolerance intervals in designed experiments.
-\newblock \emph{Defense AR Journal}, pages 803--824, 2014.
-
-\bibitem[Wilson and Hilferty(1931)]{wilson1931chi}
-E~B Wilson and M~M Hilferty.
-\newblock The distribution of chi-square.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 17\penalty0 (12), 1931.
+\bibitem[Koutsellis and Mourelatos(2020)]{koutsellis2020population}
+Themistoklis Koutsellis and Zissimos~P. Mourelatos.
+\newblock Parameter estimation of limited failure population model with a
+  weibull underlying distribution.
+\newblock \emph{ASME Journal of Risk and Uncertainty in Engineering Systems,
+  Part B: Mechanical Engineering}, 6\penalty0 (2):\penalty0 021007, 2020.
+\newblock \doi{10.1115/1.4044715}.
 
 \end{thebibliography}

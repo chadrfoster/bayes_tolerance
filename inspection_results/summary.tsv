@@ -1,0 +1,81 @@
+scenario	policy	metric	mean	mc_se
+heterogeneous	Equal	detections	90.26	0.438933544675733
+heterogeneous	Equal	customer_detections	8.5375	0.149548977316936
+heterogeneous	Equal	customer_inspections	180	0
+heterogeneous	Equal	false_indications	12.05	0.172352875764987
+heterogeneous	Equal	mean_squared_error	0.00193376389607362	3.87156541113874e-05
+heterogeneous	Separate risk	detections	113.26	0.532543431342143
+heterogeneous	Separate risk	customer_detections	4.3475	0.108206427500315
+heterogeneous	Separate risk	customer_inspections	91.56	0.319642657621646
+heterogeneous	Separate risk	false_indications	11.72	0.166991663081865
+heterogeneous	Separate risk	mean_squared_error	0.00194353582202996	4.61367975577059e-05
+heterogeneous	Hierarchical risk	detections	113.3825	0.530985261324983
+heterogeneous	Hierarchical risk	customer_detections	4.36	0.109457536885097
+heterogeneous	Hierarchical risk	customer_inspections	91.62	0.356309403436738
+heterogeneous	Hierarchical risk	false_indications	11.72	0.165256692560665
+heterogeneous	Hierarchical risk	mean_squared_error	0.00225860029164021	4.81933566586956e-05
+heterogeneous	Customer priority	detections	100.85	0.672411028671227
+heterogeneous	Customer priority	customer_detections	8.0475	0.251163925891385
+heterogeneous	Customer priority	customer_inspections	171.18	3.01363966992578
+heterogeneous	Customer priority	false_indications	11.9125	0.169140861273617
+heterogeneous	Customer priority	mean_squared_error	0.00214285652888565	4.94526048202594e-05
+homogeneous	Equal	detections	82.415	0.431012025255429
+homogeneous	Equal	customer_detections	20.325	0.215149158494758
+homogeneous	Equal	customer_inspections	180	0
+homogeneous	Equal	false_indications	12.1675	0.181917134940507
+homogeneous	Equal	mean_squared_error	0.0011372480173157	2.43727166104031e-05
+homogeneous	Separate risk	detections	82.44	0.40983033349868
+homogeneous	Separate risk	customer_detections	19.0925	0.644815342901441
+homogeneous	Separate risk	customer_inspections	167.34	4.35418284763935
+homogeneous	Separate risk	false_indications	12.2675	0.178344824893844
+homogeneous	Separate risk	mean_squared_error	0.00112249884372777	2.53254021236564e-05
+homogeneous	Hierarchical risk	detections	82.2175	0.415459988301761
+homogeneous	Hierarchical risk	customer_detections	18.4775	0.648450038944805
+homogeneous	Hierarchical risk	customer_inspections	163.02	4.36291032066503
+homogeneous	Hierarchical risk	false_indications	12.3175	0.177363691528683
+homogeneous	Hierarchical risk	mean_squared_error	0.00108589669799832	2.57538029467322e-05
+homogeneous	Customer priority	detections	82.505	0.439283350646697
+homogeneous	Customer priority	customer_detections	49.2475	0.532775970706643
+homogeneous	Customer priority	customer_inspections	430.32	2.71805326177295
+homogeneous	Customer priority	false_indications	12.2225	0.176132168347571
+homogeneous	Customer priority	mean_squared_error	0.00117553202145745	2.69874311824955e-05
+lower_detection	Equal	detections	68.835	0.380731965526845
+lower_detection	Equal	customer_detections	6.47	0.123737737044615
+lower_detection	Equal	customer_inspections	180	0
+lower_detection	Equal	false_indications	12.4125	0.164388010267779
+lower_detection	Equal	mean_squared_error	0.00316724125590496	6.40984210111125e-05
+lower_detection	Separate risk	detections	85.895	0.507312381211346
+lower_detection	Separate risk	customer_detections	3.3	0.1
+lower_detection	Separate risk	customer_inspections	92.46	0.460653344456977
+lower_detection	Separate risk	false_indications	11.9975	0.167485410654047
+lower_detection	Separate risk	mean_squared_error	0.00295600235372278	6.63216040724238e-05
+lower_detection	Hierarchical risk	detections	85.9975	0.506010227417023
+lower_detection	Hierarchical risk	customer_detections	3.3	0.0998118530788684
+lower_detection	Hierarchical risk	customer_inspections	92.46	0.539999999999999
+lower_detection	Hierarchical risk	false_indications	12.045	0.167862688544875
+lower_detection	Hierarchical risk	mean_squared_error	0.00327513847242726	6.80324441848689e-05
+lower_detection	Customer priority	detections	76.48	0.578184436929748
+lower_detection	Customer priority	customer_detections	6.1775	0.199441537027093
+lower_detection	Customer priority	customer_inspections	171.78	3.15870583568508
+lower_detection	Customer priority	false_indications	12.3625	0.173790800910759
+lower_detection	Customer priority	mean_squared_error	0.00360326472709434	8.06565082128909e-05
+lower_defect	Equal	detections	54.3725	0.332525626992141
+lower_defect	Equal	customer_detections	4.98	0.119098535477487
+lower_defect	Equal	customer_inspections	180	0
+lower_defect	Equal	false_indications	13.565	0.177003568206674
+lower_defect	Equal	mean_squared_error	0.00136573565094796	3.14766263837391e-05
+lower_defect	Separate risk	detections	66.125	0.414748089137984
+lower_defect	Separate risk	customer_detections	2.655	0.0904039251038663
+lower_defect	Separate risk	customer_inspections	94.86	0.643105716353084
+lower_defect	Separate risk	false_indications	13.135	0.179471341461569
+lower_defect	Separate risk	mean_squared_error	0.00162215942646486	2.99015779254534e-05
+lower_defect	Hierarchical risk	detections	66.345	0.418392840429071
+lower_defect	Hierarchical risk	customer_detections	2.6275	0.0896769997586577
+lower_defect	Hierarchical risk	customer_inspections	94.2	0.651891406612356
+lower_defect	Hierarchical risk	false_indications	13.1125	0.177173885885022
+lower_defect	Hierarchical risk	mean_squared_error	0.00157277363648693	3.17003755025956e-05
+lower_defect	Customer priority	detections	58.9025	0.514788794684609
+lower_defect	Customer priority	customer_detections	5.0875	0.183087169550833
+lower_defect	Customer priority	customer_inspections	180.66	3.54453386226622
+lower_defect	Customer priority	false_indications	13.3025	0.17579745800381
+lower_defect	Customer priority	mean_squared_error	0.00125259772097109	2.40370098251069e-05

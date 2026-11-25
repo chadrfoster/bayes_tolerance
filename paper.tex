@@ -1,284 +1,302 @@
 \documentclass[11pt]{article}
-
-\usepackage{amsmath, amssymb, amsthm}
+\usepackage{amsmath,amssymb}
 \usepackage[margin=1in]{geometry}
-\usepackage{graphicx}
-\usepackage[section]{placeins}
 \usepackage{natbib}
 \usepackage{setspace}
 
-\title{A Bayesian take on Tolerance-Interval Confidence}
-\author{Chad Foster \thanks{Corresponding author: crfoster@alum.mit.edu}}
+\title{Customer-Prioritized Inspection with a Hierarchical Crack-Onset Model}
+\author{Chad Foster\thanks{Corresponding author: crfoster@alum.mit.edu}}
 \date{}
 
 \begin{document}
-
 \doublespacing
-
 \maketitle
 
 \begin{abstract}
-    This article presents a method to calibrate a Bayesian-like approach to match Gaussian tolerance-intervals that are used in quality engineering and industrial statistics. The approach modifies the degrees-of-freedom parameter, $\nu$, in the Scaled-Inverse-$\chi^2$ variance prior so the posterior predictive uncertainty matches tolerance interval estimates. This is not a true Bayesian implementation as tuning a prior is adding information. The intent is not to replace true Bayesian approaches but to facilitate Bayesian understanding by linking the results in one situation. The approach maps sample size to $\nu$ adjustments for fixed probability and confidence targets, while preserving a familiar tolerance-factor interpretation for practitioners. One motivation is for industrial settings where decisions depend on legacy tolerance procedures but could also benefit from Bayesian flexibility for updating or information aggregation. Performance of this approach is evaluated through analytic comparisons, Monte Carlo simulation, and two worked examples, Newcomb's speed-of-light data and grouped football score-difference data. The method is demonstrated for 99\% coverage at 95\% confidence. Across these cases, the calibrated Bayesian-like posterior predictive uncertainty reproduces tolerance-based upper-variability limits and nominal coverage. This framework provides a bridge between established tolerance-interval workflows and an introduction to modern Bayesian inference.
+An occasional defect can reduce component life, but the operating environment
+also affects when damage becomes detectable. Inspection information from one
+customer may therefore be useful for other customers without assuming that
+their environments are identical. This paper investigates a simple
+customer-prioritized inspection rule using a hierarchical model for crack
+onset. A fixed fraction of parts is susceptible to a particular damage
+mechanism, with a customer-specific Weibull onset distribution. Crack
+inspections are imperfect, and customer results update a shared distribution
+of onset scales. A simulation compares equal allocation, independent customer
+estimates, hierarchical risk allocation, and a weighted customer-priority
+rule. In an illustrative scenario with different customer environments, the
+hierarchical risk rule detects an average of 113.38 cracks per simulated
+study compared with 90.26 for equal allocation. Weighting the lowest-risk
+customer more heavily detects 100.85 cracks overall and 8.05 at that customer,
+compared with 4.36 at that customer for the unweighted hierarchical rule.
+These results show the tradeoff between finding more cracks overall and
+providing greater attention to a selected customer. The simulation assumes
+known defect prevalence, Weibull shape, and inspection performance and does
+not model component failure or calculate an optimal inspection policy.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Bayesian updating; tolerance intervals; predictive limits; quality engineering; scaled-inverse-$\chi^2$; uncertainty quantification
+\noindent\textbf{Keywords:} Bayesian hierarchical model; inspection
+prioritization; Weibull distribution; crack detection; limited failure population
 
 \section{Introduction}
 
-Sampling based interval estimation is central to quality control, materials qualification, surveys, and many other engineering and policy applications. In these settings, confidence levels are often tied to long-standing procedures because failure has legal, financial, and reputational consequences. For example, \cite{natrella19685} estimates the worst case muzzle velocity in a lot from a sample of 10 rounds. This is critical to weapon designers minimum velocity. Another example is the creep life estimate of material properties. The creep life is the time at high stress and temperature before rupture. The life properties are stochastic and dependent on the individual microstructures. A number of experiments are run with the minimum tolerance interval used as the maximum design stress and temperature combination for the component. Both \cite{fong2018uncertainty} and \cite{chao2008new} us the tolerance interval approach. The historical knowledge, and institutional familiarity makes it difficult to adopt a  Bayesian approach, even when additional data sources are available. Additional data are either pooled together or discarded. \cite{rucker2014improving}  uses tolerance intervals to analyze design of experiments (DOE) results where the output range is important.
+An inspection program may need to address an occasional defect while
+supporting customers that use the same component in different environments.
+For example, a randomly scratched part may develop a crack earlier than an
+unscratched part, and the time to detectable damage may depend on how the
+component is operated. Inspections can identify some of this damage, but
+capacity is limited and a negative result does not guarantee that a part is
+free of a crack.
 
-The objective of this paper is to retain the established tolerance interval results while creating a pathway to enable Bayesian data flexibility. To approach is to select the prior distribution parameters so that the posterior predictive interval matches the tolerance intervals. The degrees of freedom of the variance prior distribution is selected for its flexibility and similarity to the tolerance approach. A matching technique that yields a specific predictive posterior range is not aligned with Bayesian approaches. This unusual prior is used match historic results and increase Bayesian familiarity.
+The defect considered here is assumed to occur independently across parts
+at a common rate. The customer environment affects crack development among
+susceptible parts rather than the rate at which the original defect occurs.
+The question is how inspection information can be combined across customers
+and used to choose where to inspect next. A simple rule may also need to
+express a customer priority, even when that customer does not have the highest
+estimated risk.
 
-As an example, FDA acceptance testing is based on reference, prediction and tolerance intervals.  Newer work by \cite{ramirez2026tolerance} has demonstrated a Bayesian approach. The method presented here could demonstrate the difference, showing how both tolerance intervals and posterior predictive distributions could match.
+The limited-failure-population model describes a population in which only
+some items experience an early failure mechanism
+\citep{koutsellis2020population}. Hierarchical Weibull models have also been
+used to share information across groups of assets
+\citep{dhada2025prognosis}. More generally, Weibull mixture and frailty
+models have been studied in other applications
+\citep{kizilaslan2024weibull}. These components are not new methods.
+\citet{difrancesco2021inspection} combine partial pooling and value of
+information to plan inspections with imperfect and incomplete data. Their
+approach considers the value of acquiring information across locations. The
+current paper instead evaluates simple allocation rules, including a
+specified customer weight, without calculating value of information. The
+approaches are complementary, but the present study does not demonstrate
+that a simple rule is optimal or that it replaces a decision-theoretic
+analysis.
 
-According to \cite{pourmohamad26}, the future of acceptance testing may leverage Bayesian tolerance approaches. The modifications here can be used to show equivalent tolerance intervals before more extensive Bayesian techniques are employed.
+This paper first defines a model for susceptible parts, crack onset, and
+imperfect inspection. The model is then used in a simulation comparing four
+inspection rules. The example is artificial and is intended to show the
+information and tradeoffs that a simple implementation can provide. It is
+not an estimate of actual engine reliability.
 
 \section{Materials and Methods}
 
-\subsection{Tolerance intervals}
-Tolerance intervals for normal distributions use tables previously developed by \cite{natrella1963experimental} to provide a standard-deviation multiplier. This multiplier is based on sample size, confidence, and coverage percentage. These tables have been widely used in quality control and materials testing and now serve as a historical basis for future decisions. With decades of successful application, businesses have gained experience in the outcomes from these tables. The multiplier is based on the non-central $t$ distribution. This distribution is a generalization of the Student-$t$ distribution that includes a non-centrality parameter $\lambda$. The coverage proportion $p$ with confidence level $\gamma=z_p\sqrt(n)$ is given by:
+\subsection{Susceptibility and crack onset}
 
+Let $r$ identify a customer and let $i$ identify a component. In the
+simulation, each customer represents a different operating environment.
+For simplicity there is one environment per customer. A component is
+susceptible to the specified damage mechanism with probability $\pi$:
+\[
+Z_{ir}\sim\mathrm{Bernoulli}(\pi).
+\]
+Conditional on $Z_{ir}=1$, the time $T_{ir}$ to the onset of a crack is
+Weibull distributed with shape $k$ and customer scale $\eta_r$. A component
+with $Z_{ir}=0$ is assumed not to develop a crack through this particular
+mechanism. It can still experience other damage mechanisms, which are not
+included in this study. At age $t$ the crack probability is
 \begin{equation}
-    p(T_{n-1,\lambda} > k\sqrt{n}) = \gamma
+q_r(t)=\pi\left[1-\exp\left\{-(t/\eta_r)^k\right\}\right].
+\label{eq:crack}
 \end{equation}
+This is the probability of crack onset, not a probability of component
+failure or a Weibull model of time to failure. The simulation assumes that a
+crack remains present once it occurs. There is no model for crack size or
+growth after onset.
 
-The resulting $k$ is the tolerance factor (or multiplier) and is applied to the sample standard deviation $s$ to give the tolerance interval.
-\begin{equation}
-    U = \bar{x} \pm k \cdot s
-\end{equation}
+Customer scales are linked through a hierarchical prior:
+\[
+\log\eta_r\mid\mu \sim N(\mu,\tau^2),\qquad
+\mu\sim N(\log 3500,0.45^2),\qquad \tau=0.45.
+\]
+Here $\pi$, $k$, $\tau$, and the inspection properties described below are
+fixed in the analysis. Only the regional scales and their common mean are
+updated. This restriction makes the example transparent but assumes
+information that may be uncertain in practice. The distributions are
+approximated on finite, equally spaced grids in log scale. The scale grid
+contains 81 values from 900 to 12000; the common-mean grid contains 31
+values from $\log 1800$ to $\log 7000$. Both prior distributions are
+normalized over their respective grids.
 
-The coverage probability and confidence level are often selected as $99\%$ and $95\%$, respectively, but they can vary by application and industry. The tolerance interval is significantly impacted by sample size, which drives collection of a sufficiently large, representative sample.
+\subsection{Inspection results and updating}
 
-\subsection{Bayesian prediction intervals}
+An inspection is positive with probability $s=0.85$ when a crack is present
+and with probability $f=0.02$ when it is absent. Thus
+\[
+P(Y_{ir}=1\mid\eta_r)=s\,q_r(t)+f[1-q_r(t)].
+\]
+For $n_r$ independent inspections at the common age, the positive count has
+a binomial likelihood with this probability. This simplified detection model
+does not depend on crack size. In practice, probability of detection can
+depend strongly on flaw size and the inspection procedure
+\citep{koshti2017detection}.
 
-A Bayesian approach uses the observed data and joint posterior distribution to integrate out uncertainty. Given parameters $\Theta = (\mu, \sigma^2)$
-\begin{equation}
-f(x_{n+1}|x_1,x_2,...,x_n) = \int{f(x_{n_1}|\Theta)p(\Theta|x_1,x_2,...,x_n)d\Theta}
-\end{equation}
-The posterior predictive distribution is used to construct an interval that covers a percentage of the population at a certain confidence.
+Inspection results update the customer-scale posterior and the posterior for
+the shared mean. Consequently, observations from one customer can change
+the estimated distribution for another customer. The posterior mean of
+$q_r(t)$ is used as the current score for that customer. The independent
+comparison uses the same marginal prior for each customer but does not
+update other customers when one customer is inspected. Posterior uncertainty
+is represented in the model, although the allocation rules below use only
+posterior mean scores. No value-of-information calculation is performed.
 
-A useful vague prior distribution is the Jeffrey's prior
-\begin{equation}
-    \pi(\mu,\sigma^2) \propto \frac{1}{\sigma^2}
-\end{equation}
+\subsection{Inspection rules}
 
-In the transformed space $(\mu, \log(\sigma))$ this is a uniform prior distribution. This corresponds to a conditional posterior distribution on $\mu$ given $\sigma^2$, so the prior is hierarchical with the conjugate prior of $p(\sigma^2)p(\mu|\sigma^2)$.
+At each decision round, four customers each have 60 new eligible components
+of age $t=3000$ in arbitrary cycle units. There is capacity to inspect 48
+components, and each customer receives at least six inspections. These
+cohorts are independent across rounds. Components are selected without
+knowledge of their true susceptibility or crack status; the study does not
+rank individual parts within a customer. Four rules are compared:
+\begin{enumerate}
+ \item \textbf{Equal:} inspect 12 components for each customer.
+ \item \textbf{Separate risk:} use independent customer posteriors, allocate
+ six inspections to each customer, and assign the remaining 24 to the
+ customer with the largest posterior mean crack probability.
+ \item \textbf{Hierarchical risk:} use the same allocation rule with the
+ partially pooled posterior.
+ \item \textbf{Customer priority:} use the hierarchical rule but multiply
+ the fourth customer's score by two before ranking. This weight is a
+ decision preference, not an estimate of physical risk.
+\end{enumerate}
+Ties are resolved by customer order. A positive result is counted as a
+detected crack only if a crack is truly present; a positive result on an
+uncracked component is a false indication. These labels are known in the
+simulation but would not necessarily be known at inspection. The rules
+allocate a fixed number of inspections; they do not model subsequent repair,
+replacement, repeat inspection, component failure, or failure consequence.
+The positive and negative observations are used to update the next round.
 
-\begin{equation}
-    \mu \mid \sigma^2, y \sim \mathcal{N}(\bar{y}, \sigma^2/n)
-\end{equation}
-and a marginal posterior distribution on $\sigma^2$ that is Scaled-Inverse-$\chi^2$ with $\nu=n-1$ degrees of freedom and scale parameter $s^2$.
-\begin{equation}
-    \sigma^2 \mid y \sim \mathrm{Inv}\text{-}\chi^2(n-1, s^2)
-\end{equation}
+\subsection{Simulation design}
 
-%Show the student-t distribution for \mu only.
-The marginal posterior density for $\mu$ is found by integrating the joint posterior with respect to $\sigma^2$ yielding
-\begin{align}
-    p(\mu|y) &\propto \left(1+\frac{\kappa_n(\mu-\mu_n)^2}{\nu_n \sigma_n^2}\right)^{-(\nu_n+1)/2} \\
-             &= t_{\nu_n}(\mu|\mu_n,\sigma_n^2/\kappa_n)
-\end{align}
+Each study has 15 rounds and 720 inspections. Four scenarios are evaluated.
+The primary scenario uses $\pi=0.25$, $k=2$, and customer Weibull scales of
+1800, 2600, 3800, and 6000. The fourth customer therefore has the lowest
+true crack probability at the inspection age. The same-regions scenario
+sets all four scales to 3400. Two additional scenarios use the primary
+scales but change one data-generating assumption: the true detection
+probability is reduced to 0.65, or the true susceptible fraction is reduced
+to 0.15. The analysis still assumes 0.85 and 0.25, respectively. All other
+assumptions remain unchanged.
 
-Where $\nu_n$ is the posterior degrees of freedom for the standard deviation and $ \kappa_n $ is the posterior degrees of freedom for the mean. The resulting marginal posterior predictive distribution of $\mu$ is a t-distribution. Both the k-factor and the posterior predictive distribution have a similar t-distribution but, the results are not identical. The tolerance approach has a heavier tail than the Bayesian approach. 
-
-\subsection{Prior Modication}
-
-To align the Bayesian approach with the tolerance approach, the prior $\sigma^2$ distribution assumptions could be modified. This change is non-Bayesian. To minimize the changes only the degrees of freedom $\tilde{\nu}$ is modified. For many practitioners determining the prior degrees of freedom from historic data is challenging, and this change also eliminates that difficulty.
-
-For each tail probability $p$ and confidence, an equivalent $\nu$ parameter is  needed. In tolerance analysis, the multiplier $k$ is applied to the sample standard deviation $s$, giving the limit $\mu \pm k s$. The Bayesian approach integrates out the joint posterior distribution with respect to $\sigma^2$ to give $p(\mu|y)$.
-
-\begin{align}
-    p(\mu|y) &\propto \left(1+\frac{\kappa_n(\mu - \mu_n)^2}{\nu_n \sigma_n^2}\right)^{-(\nu_n +1)/2}
-    &= t_{\nu_n}(\mu | \mu_n, \sigma_n^2 / \kappa_n)
-\end{align}
-
-The degrees of freedom, $\nu_n$ is adjusted to give the $\mu$ limits the same at a selected confidence and probability as the tolerance-analysis approach.
-
-For the $99\%$ probability and $95\%$ confidence level, the transformation for sample size $s$ is given by the linear regression:
-
-% latex table generated in R 4.4.3 by xtable 1.8-4 package
-% Sat Apr 18 07:22:56 2026
-\begin{table}[ht]
-\centering
-\begin{tabular}{rrrrr}
-  \hline
- & Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
-  \hline
-(Intercept) & 6.2586 & 0.0542 & 115.58 & 0.0000 \\ 
-  $s$ & 0.0072 & 0.0008 & 8.97 & 0.0009 \\ 
-  1/$\sqrt{s}$ & -9.2988 & 0.2177 & -42.72 & 0.0000 \\ 
-  $1/s$ & 3.1077 & 0.2291 & 13.56 & 0.0002 \\ 
-   \hline
-\end{tabular}
-\end{table}
+For each scenario, 400 independent simulated studies are generated with
+seed 20261125 using R 4.4.3. All four policies face the same simulated
+components and potential inspection outcomes within a study. This paired
+design reduces simulation noise when comparing policies. Each rule has
+access only to its own past inspection results. The main outcomes are the
+number of true cracks detected, detections at the fourth customer, and
+inspections allocated to that customer. The mean squared error (MSE) of
+customer crack-probability estimates is averaged across customers and rounds
+before inspection. A paired difference is summarized by its mean and Monte
+Carlo standard error, calculated from the standard deviation of the
+within-study differences divided by $\sqrt{400}$. These standard errors
+measure simulation uncertainty, not uncertainty about an actual fleet.
 
 \section{Results}
 
-The regression of $\nu ~ s + 1/\sqrt{s} + 1/s$ is based on the Wilson-Hilferty \cite{wilson1931chi} approximation for $\chi^2$ and is accurate for reasonably large tail probabilities. The match to the tolerance approach is shown in Figure \ref{fig:k_comparison_3_30} for a range of sample sizes from $3$ to $30$.
+Table~\ref{tab:simulation} reports the simulated averages. In the
+different-regions scenario, hierarchical risk allocation finds 113.38
+cracks on average compared with 90.26 for equal allocation. The paired
+difference is 23.12 cracks (Monte Carlo standard error 0.48). The
+independent-customer risk rule finds 113.26 cracks; its paired difference
+from the hierarchical rule is $-0.12$ (standard error 0.12). The two risk
+rules have similar detection counts in this scenario, while the
+independent rule has a lower crack-probability MSE.
 
-\begin{figure}
+\begin{table}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{k_comparison_3_30.pdf}
-\caption{Comparison of $k$ factors across sample sizes}
-\label{fig:k_comparison_3_30}
-\end{figure}
+\small
+\input{inspection_results/summary_table.tex}
+\caption{Average outcomes over 400 simulated studies per scenario. Priority
+refers to customer four. MSE is the average squared error of the regional
+crack-probability estimates, multiplied by $10^3$. Every rule uses 720
+inspections per study.}
+\label{tab:simulation}
+\end{table}
 
-This match is for a 99\% probability and 95\% confidence level and can be repeated for other values. The regression has a reasonable fit across the expected tail-probability range; see Figure \ref{fig:bayes_probab_range_fit}.
+The customer-priority rule changes the allocation. In the
+different-regions scenario it allocates an average of 171.2 inspections to
+customer four and detects 8.05 cracks there, compared with 91.6 inspections
+and 4.36 detections for hierarchical risk allocation. The paired
+differences are 79.56 inspections (standard error 2.96) and 3.69 detected
+cracks (standard error 0.21). The priority rule detects 12.53 fewer cracks
+overall than the hierarchical risk rule (standard error 0.54). It also
+allocates slightly fewer inspections to customer four than the equal rule in
+this scenario: doubling a score does not guarantee a particular share of
+capacity.
 
-\begin{figure}
-\centering
-\includegraphics[width=0.8\textwidth]{bayes_probab_range_fit.pdf}
-\caption{Regression comparison for different tail probabilities at 95\% confidence}
-\label{fig:bayes_probab_range_fit}
-\end{figure}
-
-Figure \ref{fig:cdf_comparison_n10} shows an example comparison between the tolerance approach and the Bayesian posterior predictive tolerance for a sample size of ten. The degree-of-freedom-adjusted posterior predictive curve overlays the tolerance-analysis curve. The equivalence method is only applicable when the equivalent $\nu$ is less than the number of data points.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.8\textwidth]{cdf_comparison_n10.pdf}
-\caption{Comparison of 95\% tolerance CDF and Bayesian $\mathrm{Inv}\text{-}\chi^2$ CDF for $n=10$}
-\label{fig:cdf_comparison_n10}
-\end{figure}
-
-The approach only matches at the selected probability and confidence level. If additional confidence levels or probabilities are needed, the regression must be updated. The difference between multipliers is shown in Figure \ref{fig:compare_confidence}. Note that the lines match at 95\%, as expected, and that the method is more conservative for increased confidence and less conservative for decreased confidence.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.8\textwidth]{compare_confidence.pdf}
-\caption{Comparison of confidence levels with fixed regression}
-\label{fig:compare_confidence}
-\end{figure}
-
-\subsection{Example: speed-of-light interval comparison}
-
-This example is from Bayesian Data Analysis \cite{gelman2013bayesian} and uses Simon Newcomb's 1882 speed-of-light experiment. The measurement is the time it took light to reflect from mirrors $2.5$--$3.5\,\mathrm{km}$ away; the data are reported as deviations in nanoseconds from 24800 ns. The accepted value is currently $33.02$ ns.
-
-The data are shown in Figure \ref{fig:newcomb_data}. The two low values are not removed, but they are likely outliers. With those two values removed the Shapiro-Wilk test concludes there is insufficient evidence to reject normality at $p=0.6082$. The Bayesian posterior predictive 95\% interval is $23.55$--$28.85$, and the modified-$\nu$ interval is $21.94$--$30.73$. The intervals are similar, but the modified interval is wider, as expected, to match the tolerance value.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.6\textwidth]{hist_newcomb.pdf}
-\caption{Newcomb's speed-of-light data}
-\label{fig:newcomb_data}
-\end{figure}
-
-\subsection{Conjugate normal}
-
-
-The conjugate prior density must have the form $p(\sigma^2)p(\mu \mid \sigma^2)$ and from above, $p(\sigma^2)$ has a $\mathrm{Inv}\text{-}\chi^2$ distribution and $p(\mu \mid \sigma^2)$ has a normal distribution. The marginal distribution will have a t-distribution.
-
-Given the prior distributions:
-\[
-\mu \mid \sigma^2 \sim \mathcal{N}\!\left(\mu_0,\frac{\sigma^2}{\kappa_0}\right),
-\qquad
-\sigma^2 \sim \mathrm{Scale\mbox{-}Inv\mbox{-}\chi^2}(\nu_0,s_0^2).
-\]
-
-% Data updating for the conjugate distribution
-The result 
-
-Given data
-\[
-x_1,\dots,x_n \mid \mu,\sigma^2 \sim \mathcal{N}(\mu,\sigma^2),
-\]
-with priors
-
-The marginal posterior density is
-\[
-\sigma^2 \mid \mathbf{x}
-\sim
-\mathrm{Scale\mbox{-}Inv\mbox{-}\chi^2}(\nu_n,s_n^2),
-\]
-where
-\begin{align}
-\nu_n &= \nu_0 + n, \\
-\nu_n s_n^2
-&=
-\nu_0 s_0^2
-+ (n-1)s^2
-+ \frac{\kappa_0 n}{\kappa_0+n}(\bar{x}-\mu_0)^2.
-\end{align}
-
-The sample size correction can be used for each of the $\nu$ parameters.
-
-\subsection{Simulation study}
-
-This simulation demonstrates that the posterior predictive distribution reflects the 95\% confidence level of the tolerance approach. Random samples were generated from the posterior predictive distribution and compared to the intervals obtained from the tolerance approach.
-
-A total of 10,000 runs were used to demonstrate the match. The coverage probability of intervals from the tolerance method and modified-$\nu$ approach is approximately 95\%. This differs from the true Bayesian approach which has tighter coverage due conditioning on the data and averaging over the parameter space. The comparison of the two methods is shown in Figure \ref{fig:compare_probs}.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.6\textwidth]{compare_probs.pdf}
-\caption{Comparison of methods}
-\label{fig:compare_probs}
-\end{figure}
-
-\subsection{Example: football score updating}
-
-This example is taken from Bayesian Data Analysis \cite{gelman2013bayesian} and uses American football score differences between the favored team and the underdog team for seasons between 1981 and 1992.
-
-Instead of using the full data set, the data are split into three groups: the first two have 672 games each, and the third has 896 games. The first group contains seasons 1981, 1983, and 1984; the second group contains seasons 1985, 1986, and 1988; and the third group contains seasons 1989--1992. For each data set, the average weekly score difference is used to reduce the set to 16 data points for the first two groups and 17 for the third group. The groups fail to reject the Shapiro-Wilk normality test at the 0.05 level with p-values of 0.8638, 0.3111 and, 0.6419 with all groups combined having a value of 0.6886.
-
-The first two groups are used to construct a 99\% upper-limit estimate at 95\% confidence and are compared with the 95\% confidence value of a bootstrapped estimate of the 99\% upper limit from the third group. The mean trend is extended from the first two groups to predict the third. The histograms of the three groups are shown in Figure \ref{fig:football_histograms}.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.8\textwidth]{football_histograms.pdf}
-\caption{Football outcome standard deviation}
-\label{fig:football_histograms}
-\end{figure}
-
-For the first group, the tolerance approach estimates the limit at 14.03, the Bayesian limit with standard $\nu$ is 13.71, and the Bayesian limit with corrected $\nu$ is 14.03. Adding the second group to the first, the tolerance approach estimates the limit at 13.98. The Bayesian approaches update the prior; with standard $\nu$, the limit estimate is 13.80, and the corrected-$\nu$ estimate is 14.00. The bootstrapped 99\% samples gave a 95\% limit for the third group of around 13.87. This is shown in the histogram of the third group in Figure \ref{fig:football_std_comp}, along with limits from the first two groups. This is a simple demonstration with two similar groups and does not show a difference relative to data aggregation.
-
-In this simple example, the data could be aggregated, but in many situations there is a benefit to Bayesian inference. Variance and mean priors could come from different sources, and intermediate results could be stored as summary values that are continuously updated with additional data.
-
-\begin{figure}
-\centering
-\includegraphics[width=0.6\textwidth]{football_std_comp.pdf}
-\caption{Football group-three 99\% distribution}
-\label{fig:football_std_comp}
-\end{figure}
+When all regions have the same crack-onset distribution, the mean total
+number of detected cracks is similar across rules. The priority rule
+concentrates inspections at customer four, with 430.3 inspections and 49.25
+detected cracks on average there. In the lower-detection and lower-defect
+scenarios, the rules continue to produce different allocations, but the
+analysis uses a misspecified inspection sensitivity or susceptible fraction.
+The estimates and resulting priorities should therefore not be treated as
+calibrated for a real inspection program. Complete summaries, false
+indications, and paired comparisons are available in the study outputs.
 
 \section{Discussion}
 
-Modifying the $\nu$ parameter in the Scaled-Inverse-$\chi^2$ variance model provides a practical way to match Bayesian intervals with traditional tolerance interval confidence ranges. The proposed regression mapping extends this calibration across sample sizes for fixed probability and confidence levels. Results from simulations and two worked examples show that the adjusted method matches the tolerance limits while retaining the Bayesian-like advantage of sequential updating across additional data sources. These findings support adoption in settings where organizations must preserve established confidence-based decision criteria while integrating new evidence over time. Future work includes extending the calibration to multivariate situations and broader model generalization.
+The example shows how inspection results can be updated by customer while
+allowing information to be shared across customers. The weighted rule
+provides a simple way to express a preference for a customer, and its
+results make the cost of that preference visible in the simulated detection
+count. It is not a guarantee of minimum customer service beyond the six
+inspections specified for each round. The weight and minimum would need to
+be chosen and justified for the actual decision.
 
-\section{Acknowledgments}
-The author has no acknowledgments to report.
+Partial pooling does not always improve the outcome. Here the hierarchical
+and independent risk rules find nearly the same number of cracks in the
+different-regions scenario, and the independent rule has lower MSE. The
+results depend on the assumed prior and the chosen scale differences. No
+general superiority of pooling can be concluded. Likewise, the equal rule
+is competitive when all customer distributions are the same. In real
+applications, over-pooling may obscure an unusual customer, and
+under-pooling may leave a customer with too little information.
 
-\section{Declaration of Interest Statement}
-The author declares no conflict of interest.
+The analysis assumes the defect fraction, Weibull shape, and detection
+performance are known. With only one inspection age, unknown defect
+prevalence, onset distribution, and inspection sensitivity may be difficult
+to distinguish. Future work should examine multiple ages, justified priors,
+and independent information about inspection performance. Repeated
+inspections on the same components would require a model for the dependence
+between observations and for repair and replacement. A crack-growth model
+and failure consequences would be needed to compare safety and cost
+outcomes. Inspection selection may also be affected by operational access,
+previous results, and customer commitments.
 
-\subsection{Funding}
-This research received no external funding.
+The simulated customers correspond to regions, not individual engines.
+Engine-level conditions, manufacturing lots, and movement between
+environments are not modeled. In a real fleet, these groupings should follow
+the mechanism that creates the defect and the conditions that drive damage.
+Similarly, a physical experiment with seeded defects and measured fracture
+energy might demonstrate detection and group differences, but would not
+validate the crack-onset time model without appropriate time or cycle data.
 
-\subsection{Data Availability Statement}
-Data and code used in this study are available from the corresponding author upon reasonable request. Public-source example data are cited in the manuscript.
+The approach of \citet{difrancesco2021inspection} provides a broader
+decision-theoretic comparison by considering the value of information.
+Simple weighted rules may be easier to communicate, but they still depend
+on uncertain inputs and do not account for the longer-term value of
+inspection information. The present simulation does not compare the rules
+to that method directly and does not establish a new optimal policy.
 
-\subsection{AI Use Statement}
-Generative AI tools (ChatGPT GPT-5.4 mini) was used for language editing and drafting support. All scientific content, analyzes, interpretations, and final wording were reviewed and approved by the author.
+\section{Conclusion}
 
-\subsection{Author Contributions}
-Conceptualization, methodology, software, analysis, investigation, visualization, and writing---original draft preparation and review/editing: C.F.
+A hierarchical crack-onset model and straightforward customer-priority
+rules were evaluated using simulated inspections. The rules showed a tradeoff
+between total detected cracks and attention to a selected customer.
+Different environments favored risk-based allocation in this example, while
+partial pooling provided no clear detection advantage over separate
+customer estimates. The results are a starting point for further study, not
+an operational inspection recommendation.
+
+\section*{Data and code availability}
+The synthetic study can be reproduced with the accompanying R scripts and
+results in this repository. No operational customer or engine data are used.
+
+\section*{AI use}
+An AI assistant was used to support literature review, simulation code, and
+drafting. The author should review the analysis, citations, and text before
+submission.
 
 \bibliographystyle{plainnat}
 \bibliography{bib}
-
-\appendix
-\section{Figure captions list}
-\begin{enumerate}
-    \item Comparison of $k$ factors across sample sizes.
-    \item Regression comparison for different tail probabilities at 95\% confidence.
-    \item Comparison of 95\% tolerance CDF and Bayesian $\mathrm{Inv}\text{-}\chi^2$ CDF for $n=10$.
-    \item Comparison of confidence levels with fixed regression.
-    \item Newcomb's speed-of-light data.
-    \item Comparison of methods.
-    \item Football outcome standard deviation.
-    \item Football group-three 99\% distribution.
-\end{enumerate}
-
-\section*{Notes on contributor}
-Chad Foster, ScD, has worked in applied statistics at GE Aerospace since 2015, with a focus on uncertainty quantification, robust design, and decision support for industrial applications.
 \end{document}

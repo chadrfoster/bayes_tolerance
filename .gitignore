@@ -3,7 +3,11 @@
 *.xlsx
 *.xls
 *.tmp
-previous_obsolete/
+.DS_Store
+previous_obsolete/feedback/
+previous_obsolete/resources/
+previous_obsolete/revision_outline.fdb_latexmk
+previous_obsolete/revision_outline.out
 
 # latex
 *.aux

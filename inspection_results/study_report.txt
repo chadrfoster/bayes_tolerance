@@ -1,0 +1,8 @@
+Customer-prioritized inspection simulation
+Seed: 20261125
+R: R version 4.4.3 (2025-02-28)
+Replicates per scenario: 400
+One world per replicate is shared by all four policies.
+MSE is mean squared error of regional crack prevalence before inspection.
+Paired contrast MC SE is sd(within-world difference)/sqrt(replicates).
+All scenarios are synthetic; none demonstrate in-service safety.
