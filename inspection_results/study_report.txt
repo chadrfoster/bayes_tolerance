@@ -1,8 +1,10 @@
-Customer-prioritized inspection simulation
+Risk-prioritized inspection simulation
 Seed: 20261125
 R: R version 4.4.3 (2025-02-28)
 Replicates per scenario: 400
-One world per replicate is shared by all four policies.
+One world per replicate is shared by all three policies.
 MSE is mean squared error of regional crack prevalence before inspection.
+Information gain is the sum of per-round posterior-to-prior KL divergences in nats.
+Separate risk and hierarchical policies use different parameter distributions; KL is not directly comparable between them.
 Paired contrast MC SE is sd(within-world difference)/sqrt(replicates).
 All scenarios are synthetic; none demonstrate in-service safety.

@@ -9,6 +9,8 @@ heterogeneous	Equal	Equal	false_indications	0	0
 heterogeneous	Hierarchical risk	Equal	false_indications	0.330000000000001	0.148392387782796
 heterogeneous	Equal	Equal	mean_squared_error	0	0
 heterogeneous	Hierarchical risk	Equal	mean_squared_error	-0.000324836395566587	4.48520204036605e-05
+heterogeneous	Equal	Equal	information_gain	0	0
+heterogeneous	Hierarchical risk	Equal	information_gain	0.508774264074145	0.0341431768654478
 heterogeneous	Equal	Separate risk	detections	23	0.478432067390732
 heterogeneous	Hierarchical risk	Separate risk	detections	-0.1225	0.120540696546061
 heterogeneous	Equal	Separate risk	customer_detections	-4.19	0.100859712989184
@@ -29,16 +31,8 @@ heterogeneous	Equal	Hierarchical risk	false_indications	-0.330000000000001	0.148
 heterogeneous	Hierarchical risk	Hierarchical risk	false_indications	0	0
 heterogeneous	Equal	Hierarchical risk	mean_squared_error	0.000324836395566587	4.48520204036605e-05
 heterogeneous	Hierarchical risk	Hierarchical risk	mean_squared_error	0	0
-heterogeneous	Equal	Customer priority	detections	10.59	0.63295444411174
-heterogeneous	Hierarchical risk	Customer priority	detections	-12.5325	0.541866133506795
-heterogeneous	Equal	Customer priority	customer_detections	-0.49	0.217987491306072
-heterogeneous	Hierarchical risk	Customer priority	customer_detections	3.6875	0.210053363252136
-heterogeneous	Equal	Customer priority	customer_inspections	-8.82	3.01363966992578
-heterogeneous	Hierarchical risk	Customer priority	customer_inspections	79.56	2.96159477461427
-heterogeneous	Equal	Customer priority	false_indications	-0.137499999999998	0.149129418068111
-heterogeneous	Hierarchical risk	Customer priority	false_indications	0.1925	0.106733732245235
-heterogeneous	Equal	Customer priority	mean_squared_error	0.000209092632812033	4.30663421322999e-05
-heterogeneous	Hierarchical risk	Customer priority	mean_squared_error	-0.000115743762754554	5.07994914547394e-05
+heterogeneous	Equal	Hierarchical risk	information_gain	-0.508774264074145	0.0341431768654478
+heterogeneous	Hierarchical risk	Hierarchical risk	information_gain	0	0
 homogeneous	Equal	Equal	detections	0	0
 homogeneous	Hierarchical risk	Equal	detections	0.197499999999999	0.368797047888575
 homogeneous	Equal	Equal	customer_detections	0	0
@@ -49,6 +43,8 @@ homogeneous	Equal	Equal	false_indications	0	0
 homogeneous	Hierarchical risk	Equal	false_indications	-0.15	0.152732012587974
 homogeneous	Equal	Equal	mean_squared_error	0	0
 homogeneous	Hierarchical risk	Equal	mean_squared_error	5.1351319317381e-05	2.88463201550075e-05
+homogeneous	Equal	Equal	information_gain	0	0
+homogeneous	Hierarchical risk	Equal	information_gain	0.269191484552079	0.0402849442258799
 homogeneous	Equal	Separate risk	detections	0.0249999999999981	0.374866308666748
 homogeneous	Hierarchical risk	Separate risk	detections	0.222500000000001	0.110342298926254
 homogeneous	Equal	Separate risk	customer_detections	-1.2325	0.567528705400559
@@ -69,16 +65,8 @@ homogeneous	Equal	Hierarchical risk	false_indications	0.15	0.152732012587974
 homogeneous	Hierarchical risk	Hierarchical risk	false_indications	0	0
 homogeneous	Equal	Hierarchical risk	mean_squared_error	-5.1351319317381e-05	2.88463201550075e-05
 homogeneous	Hierarchical risk	Hierarchical risk	mean_squared_error	0	0
-homogeneous	Equal	Customer priority	detections	0.0899999999999972	0.359168840016917
-homogeneous	Hierarchical risk	Customer priority	detections	0.2875	0.357290148198911
-homogeneous	Equal	Customer priority	customer_detections	28.9225	0.446867385838703
-homogeneous	Hierarchical risk	Customer priority	customer_detections	30.77	0.615866038553523
-homogeneous	Equal	Customer priority	customer_inspections	250.32	2.71805326177295
-homogeneous	Hierarchical risk	Customer priority	customer_inspections	267.3	4.59621452609915
-homogeneous	Equal	Customer priority	false_indications	0.0550000000000001	0.149325761198105
-homogeneous	Hierarchical risk	Customer priority	false_indications	-0.0950000000000006	0.148981294346515
-homogeneous	Equal	Customer priority	mean_squared_error	3.82840041417497e-05	2.71387228671899e-05
-homogeneous	Hierarchical risk	Customer priority	mean_squared_error	8.96353234591308e-05	2.69768862535606e-05
+homogeneous	Equal	Hierarchical risk	information_gain	-0.269191484552079	0.0402849442258799
+homogeneous	Hierarchical risk	Hierarchical risk	information_gain	0	0
 lower_detection	Equal	Equal	detections	0	0
 lower_detection	Hierarchical risk	Equal	detections	-17.1625	0.443007758464962
 lower_detection	Equal	Equal	customer_detections	0	0
@@ -89,6 +77,8 @@ lower_detection	Equal	Equal	false_indications	0	0
 lower_detection	Hierarchical risk	Equal	false_indications	0.3675	0.147301914481873
 lower_detection	Equal	Equal	mean_squared_error	0	0
 lower_detection	Hierarchical risk	Equal	mean_squared_error	-0.000107897216522297	6.23380407080881e-05
+lower_detection	Equal	Equal	information_gain	0	0
+lower_detection	Hierarchical risk	Equal	information_gain	0.361807996635902	0.0335254811220262
 lower_detection	Equal	Separate risk	detections	17.06	0.438845032336034
 lower_detection	Hierarchical risk	Separate risk	detections	-0.102500000000001	0.121776673754364
 lower_detection	Equal	Separate risk	customer_detections	-3.17	0.0948035827289541
@@ -109,16 +99,8 @@ lower_detection	Equal	Hierarchical risk	false_indications	-0.3675	0.147301914481
 lower_detection	Hierarchical risk	Hierarchical risk	false_indications	0	0
 lower_detection	Equal	Hierarchical risk	mean_squared_error	0.000107897216522297	6.23380407080881e-05
 lower_detection	Hierarchical risk	Hierarchical risk	mean_squared_error	0	0
-lower_detection	Equal	Customer priority	detections	7.645	0.508348781555807
-lower_detection	Hierarchical risk	Customer priority	detections	-9.5175	0.470001583077375
-lower_detection	Equal	Customer priority	customer_detections	-0.292499999999999	0.179158040242292
-lower_detection	Hierarchical risk	Customer priority	customer_detections	2.8775	0.164617683830061
-lower_detection	Equal	Customer priority	customer_inspections	-8.21999999999997	3.15870583568508
-lower_detection	Hierarchical risk	Customer priority	customer_inspections	79.32	3.05781287015281
-lower_detection	Equal	Customer priority	false_indications	-0.05	0.147599845141227
-lower_detection	Hierarchical risk	Customer priority	false_indications	0.3175	0.098887213924219
-lower_detection	Equal	Customer priority	mean_squared_error	0.000436023471189377	6.81988408895219e-05
-lower_detection	Hierarchical risk	Customer priority	mean_squared_error	0.00032812625466708	7.02525036060054e-05
+lower_detection	Equal	Hierarchical risk	information_gain	-0.361807996635902	0.0335254811220262
+lower_detection	Hierarchical risk	Hierarchical risk	information_gain	0	0
 lower_defect	Equal	Equal	detections	0	0
 lower_defect	Hierarchical risk	Equal	detections	-11.9725	0.382419889394513
 lower_defect	Equal	Equal	customer_detections	0	0
@@ -129,6 +111,8 @@ lower_defect	Equal	Equal	false_indications	0	0
 lower_defect	Hierarchical risk	Equal	false_indications	0.4525	0.154285025351196
 lower_defect	Equal	Equal	mean_squared_error	0	0
 lower_defect	Hierarchical risk	Equal	mean_squared_error	-0.000207037985538962	3.08850992976576e-05
+lower_defect	Equal	Equal	information_gain	0	0
+lower_defect	Hierarchical risk	Equal	information_gain	0.299393340299684	0.0336744398465296
 lower_defect	Equal	Separate risk	detections	11.7525	0.381286056678636
 lower_defect	Hierarchical risk	Separate risk	detections	-0.220000000000001	0.135322875751864
 lower_defect	Equal	Separate risk	customer_detections	-2.325	0.0806361766359006
@@ -149,13 +133,5 @@ lower_defect	Equal	Hierarchical risk	false_indications	-0.4525	0.154285025351196
 lower_defect	Hierarchical risk	Hierarchical risk	false_indications	0	0
 lower_defect	Equal	Hierarchical risk	mean_squared_error	0.000207037985538962	3.08850992976576e-05
 lower_defect	Hierarchical risk	Hierarchical risk	mean_squared_error	0	0
-lower_defect	Equal	Customer priority	detections	4.53	0.457844738433542
-lower_defect	Hierarchical risk	Customer priority	detections	-7.4425	0.389835431347427
-lower_defect	Equal	Customer priority	customer_detections	0.107499999999999	0.153782254599072
-lower_defect	Hierarchical risk	Customer priority	customer_detections	2.46	0.149211797124096
-lower_defect	Equal	Customer priority	customer_inspections	0.659999999999995	3.54453386226622
-lower_defect	Hierarchical risk	Customer priority	customer_inspections	86.46	3.37908516337683
-lower_defect	Equal	Customer priority	false_indications	-0.262499999999998	0.158498545252371
-lower_defect	Hierarchical risk	Customer priority	false_indications	0.19	0.116699601509522
-lower_defect	Equal	Customer priority	mean_squared_error	-0.000113137929976876	2.71082830116934e-05
-lower_defect	Hierarchical risk	Customer priority	mean_squared_error	-0.000320175915515838	2.58092102133006e-05
+lower_defect	Equal	Hierarchical risk	information_gain	-0.299393340299684	0.0336744398465296
+lower_defect	Hierarchical risk	Hierarchical risk	information_gain	0	0

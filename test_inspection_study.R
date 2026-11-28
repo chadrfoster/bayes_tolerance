@@ -20,6 +20,25 @@ stopifnot(max(abs(rowSums(joint) - regional_distribution(updated, 1))) < 1e-12)
 stopifnot(max(abs(colSums(joint) - updated$hyper)) < 1e-12)
 stopifnot(predicted_cracks(updated, config)[1] > initial_risks[1])
 stopifnot(abs(predicted_cracks(updated, config)[2] - initial_risks[2]) > 1e-6)
+stopifnot(abs(posterior_information_gain(model, model)) < 1e-12)
+stopifnot(posterior_information_gain(model, updated) > 0)
+# Validate the joint KL against direct enumeration for two regions.
+small <- config
+small$customers <- 2L
+small$scale_grid <- config$scale_grid[seq(1, 81, by = 10)]
+small$mean_grid <- config$mean_grid[seq(1, 31, by = 5)]
+prior <- new_inspection_model(small)
+after <- update_inspection_model(prior, 1, 3, 10, small)
+after <- update_inspection_model(after, 2, 1, 8, small)
+joint_kl <- 0
+for (h in seq_along(prior$hyper)) {
+  prior_joint <- prior$hyper[h] * outer(prior$conditional[[1]][, h],
+                                        prior$conditional[[2]][, h])
+  post_joint <- after$hyper[h] * outer(after$conditional[[1]][, h],
+                                      after$conditional[[2]][, h])
+  joint_kl <- joint_kl + sum(post_joint * log(post_joint / prior_joint))
+}
+stopifnot(abs(posterior_information_gain(prior, after) - joint_kl) < 1e-12)
 
 separate <- new_inspection_model(config, "separate")
 separate_after <- update_inspection_model(separate, 1, 4, 12, config)
@@ -48,8 +67,10 @@ risk <- c(0.20, 0.15, 0.12, 0.11)
 stopifnot(identical(inspection_allocation("Equal", risk, config), rep(12L, 4)))
 stopifnot(identical(inspection_allocation("Hierarchical risk", risk, config),
                     c(30L, 6L, 6L, 6L)))
-stopifnot(identical(inspection_allocation("Customer priority", risk, config),
+stopifnot(identical(inspection_allocation("Hierarchical risk", rev(risk), config),
                     c(6L, 6L, 6L, 30L)))
+stopifnot(inherits(try(inspection_allocation("Customer priority", risk, config),
+                       silent = TRUE), "try-error"))
 
 # With perfect observation, the model's positive count equals true cracks.
 set.seed(20261125)

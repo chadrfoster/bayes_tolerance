@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.17)  25 NOV 2026 10:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.9.17)  28 NOV 2026 07:38
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -190,7 +190,7 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 13.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-{/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [2] [3] [4] [5] (./inspection_results/summary_table.tex) [6] [7] (./paper.bbl [8]
+{/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [2] [3] [4] [5] (./inspection_results/summary_table.tex) [6] [7] (./paper.bbl
 Underfull \hbox (badness 1478) in paragraph at lines 21--24
 []\OT1/cmr/m/n/10.95 Fatih K^^Pz^^Plaslan, David Michael Swan-son, and Va-le-ria Vitelli.  A weibull mix-ture cure
  []
@@ -200,17 +200,17 @@ Underfull \hbox (badness 1275) in paragraph at lines 21--24
 \OT1/cmr/m/n/10.95 frailty model for high-dimensional co-vari-ates, 2024.  arXiv:2401.06575; pub-lished 2025,
  []
 
-) [9] (./paper.aux) ) 
+[8]) [9] (./paper.aux) ) 
 Here is how much of TeX's memory you used:
  2776 strings out of 476025
  40985 string characters out of 5790017
- 1863388 words of memory out of 5000000
+ 1862388 words of memory out of 5000000
  23223 multiletter control sequences out of 15000+600000
  524574 words of font info for 79 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,62p,431b,297s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,62p,1441b,297s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb>
-Output written on paper.pdf (9 pages, 191352 bytes).
+Output written on paper.pdf (9 pages, 193226 bytes).
 PDF statistics:
  115 PDF objects out of 1000 (max. 8388607)
  71 compressed objects within 1 object stream

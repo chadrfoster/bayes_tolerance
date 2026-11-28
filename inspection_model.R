@@ -57,6 +57,30 @@ predicted_cracks <- function(model, config) {
   }, numeric(1))
 }
 
+posterior_information_gain <- function(before, after) {
+  if (before$pooling != after$pooling) stop("Posterior models do not match")
+  divergence <- function(p, q) {
+    positive <- p > 0
+    if (any(q[positive] <= 0)) stop("Posterior has support outside the prior")
+    sum(p[positive] * (log(p[positive]) - log(q[positive])))
+  }
+  if (before$pooling == "separate") {
+    return(sum(vapply(seq_along(before$separate), function(region) {
+      divergence(after$separate[[region]], before$separate[[region]])
+    }, numeric(1))))
+  }
+  divergence(after$hyper, before$hyper) +
+    sum(vapply(seq_along(after$conditional), function(region) {
+      p <- after$conditional[[region]]
+      q <- before$conditional[[region]]
+      positive <- p > 0
+      if (any(q[positive] <= 0)) stop("Posterior has support outside the prior")
+      terms <- matrix(0, nrow = nrow(p), ncol = ncol(p))
+      terms[positive] <- p[positive] * (log(p[positive]) - log(q[positive]))
+      sum(after$hyper * colSums(terms))
+    }, numeric(1)))
+}
+
 update_inspection_model <- function(model, region, positives, inspected, config) {
   if (region < 1L || region > config$customers ||
       inspected < 0L || positives < 0L || positives > inspected ||
@@ -97,13 +121,10 @@ inspection_allocation <- function(policy, risk, config) {
       region <- eligible[which.min(allocation[eligible])]
       allocation[region] <- allocation[region] + 1L
     }
-  } else if (policy %in% c("Separate risk", "Hierarchical risk", "Customer priority")) {
-    weights <- rep(1, config$customers)
-    if (policy == "Customer priority") weights[config$customers] <- 2
-    scores <- risk * weights
+  } else if (policy %in% c("Separate risk", "Hierarchical risk")) {
     for (i in seq_len(remaining)) {
       eligible <- which(allocation < config$cohort_size)
-      region <- eligible[which.max(scores[eligible])]
+      region <- eligible[which.max(risk[eligible])]
       allocation[region] <- allocation[region] + 1L
     }
   } else {
@@ -141,8 +162,9 @@ run_inspection_policy <- function(world, policy, config) {
   model <- new_inspection_model(config, pooling)
   true_risk <- world$true_risk
   detections <- false_indications <- customer_detections <- customer_inspections <- 0L
-  squared_error <- 0
+  squared_error <- information_gain <- 0
   for (round in seq_len(config$rounds)) {
+    prior_model <- model
     risk <- predicted_cracks(model, config)
     allocation <- inspection_allocation(policy, risk, config)
     squared_error <- squared_error + mean((risk - true_risk)^2)
@@ -160,9 +182,11 @@ run_inspection_policy <- function(world, policy, config) {
       model <- update_inspection_model(model, region, sum(positive),
                                        allocation[region], config)
     }
+    information_gain <- information_gain + posterior_information_gain(prior_model, model)
   }
   c(detections = detections, false_indications = false_indications,
     customer_detections = customer_detections,
     customer_inspections = customer_inspections,
-    mean_squared_error = squared_error / config$rounds)
+    mean_squared_error = squared_error / config$rounds,
+    information_gain = information_gain)
 }

@@ -4,7 +4,7 @@
 \usepackage{natbib}
 \usepackage{setspace}
 
-\title{Customer-Prioritized Inspection with a Hierarchical Crack-Onset Model}
+\title{Prioritized Inspection with a Hierarchical Crack-Initiation Model}
 \author{Chad Foster\thanks{Corresponding author: crfoster@alum.mit.edu}}
 \date{}
 
@@ -13,289 +13,108 @@
 \maketitle
 
 \begin{abstract}
-An occasional defect can reduce component life, but the operating environment
-also affects when damage becomes detectable. Inspection information from one
-customer may therefore be useful for other customers without assuming that
-their environments are identical. This paper investigates a simple
-customer-prioritized inspection rule using a hierarchical model for crack
-onset. A fixed fraction of parts is susceptible to a particular damage
-mechanism, with a customer-specific Weibull onset distribution. Crack
-inspections are imperfect, and customer results update a shared distribution
-of onset scales. A simulation compares equal allocation, independent customer
-estimates, hierarchical risk allocation, and a weighted customer-priority
-rule. In an illustrative scenario with different customer environments, the
-hierarchical risk rule detects an average of 113.38 cracks per simulated
-study compared with 90.26 for equal allocation. Weighting the lowest-risk
-customer more heavily detects 100.85 cracks overall and 8.05 at that customer,
-compared with 4.36 at that customer for the unweighted hierarchical rule.
-These results show the tradeoff between finding more cracks overall and
-providing greater attention to a selected customer. The simulation assumes
-known defect prevalence, Weibull shape, and inspection performance and does
-not model component failure or calculate an optimal inspection policy.
+Components with random defects may be present in the field with the initiation of a cracking dependent on many variables including the operating environment. Field inspections are used to find the defective parts as well as to create a crack model that accounts for the differences in operating environments. This paper investigates a simple prioritized inspection rule using a hierarchical crack initiation model. A fixed fraction of parts has the defect and is therefore susceptible to cracking, with a customer-specific Weibull onset distribution. Crack inspections are imperfect, and customer results update a shared distribution of onset scales. A simulation compares equal allocation with crack detection allocation using independent or hierarchical customer estimates. In an illustrative scenario with different customer environments, the hierarchical rule detects an average of 113.38 cracks per simulated study compared with 90.26 for equal allocation. It assigns an average of 91.6 inspections to the lowest prevalence customer, compared with 180 under equal allocation. The information gain is superior for the equal allocation compared with a crack based allocation. The simulation assumes known defect prevalence, Weibull shape, and inspection performance and does not model component failure or calculate an optimal inspection policy.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Bayesian hierarchical model; inspection
-prioritization; Weibull distribution; crack detection; limited failure population
+\noindent\textbf{Keywords:} Bayesian hierarchical model; customer-based inspection; information gain; Weibull distribution; crack detection; limited failure population
 
 \section{Introduction}
 
-An inspection program may need to address an occasional defect while
-supporting customers that use the same component in different environments.
-For example, a randomly scratched part may develop a crack earlier than an
-unscratched part, and the time to detectable damage may depend on how the
-component is operated. Inspections can identify some of this damage, but
-capacity is limited and a negative result does not guarantee that a part is
-free of a crack.
+An inspection program may need to address an occasional defect while supporting customers that use the same component in different environments. For example, a randomly scratched part may develop a crack earlier than an unscratched part, and the time to detectable damage may depend on how the component is operated in either hotter or cooler environments. Inspections can identify some of this damage, but inspection capacity is limited, and a negative result does not guarantee that a part will remain crack free.
 
-The defect considered here is assumed to occur independently across parts
-at a common rate. The customer environment affects crack development among
-susceptible parts rather than the rate at which the original defect occurs.
-The question is how inspection information can be combined across customers
-and used to choose where to inspect next. A simple rule may also need to
-express a customer priority, even when that customer does not have the highest
-estimated risk.
+The defect considered is assumed to occur independently across parts at a common rate and creates susceptible parts. The customer environment affects crack development for those susceptible parts. The question is how inspection information can be combined across customers and used to choose where to inspect next. The intent is to reduce inspections for lower prevalence customers while maintaining sufficient inspections to reduce the total field cracks.
 
-The limited-failure-population model describes a population in which only
-some items experience an early failure mechanism
-\citep{koutsellis2020population}. Hierarchical Weibull models have also been
-used to share information across groups of assets
-\citep{dhada2025prognosis}. More generally, Weibull mixture and frailty
-models have been studied in other applications
-\citep{kizilaslan2024weibull}. These components are not new methods.
-\citet{difrancesco2021inspection} combine partial pooling and value of
-information to plan inspections with imperfect and incomplete data. Their
-approach considers the value of acquiring information across locations. The
-current paper instead evaluates simple allocation rules, including a
-specified customer weight, without calculating value of information. The
-approaches are complementary, but the present study does not demonstrate
-that a simple rule is optimal or that it replaces a decision-theoretic
-analysis.
+The limited-failure-population model describes a population in which only some items experience an early failure mechanism \citep{koutsellis2020population}. Hierarchical Weibull models have also been used to share information across groups of assets \citep{dhada2025prognosis}. More generally, Weibull mixture and frailty models have been studied in other applications \citep{kizilaslan2024weibull}. These elements are not new methods. \citet{difrancesco2021inspection} combine partial pooling and value of information to plan inspections with imperfect and incomplete data. Their approach considers the value of acquiring information across locations. The current paper instead evaluates a simple prevalence ranking rule and reports the information gained from inspection outcomes as a separate measure. Information gain is not a decision-theoretic value of information, and the present study does not demonstrate that the rule is optimal or replaces a value-of-information analysis. The benefit is to create a plan that can be executed in the field and is customer-centric. 
 
-This paper first defines a model for susceptible parts, crack onset, and
-imperfect inspection. The model is then used in a simulation comparing four
-inspection rules. The example is artificial and is intended to show the
-information and tradeoffs that a simple implementation can provide. It is
-not an estimate of actual engine reliability.
+This paper first defines a model for susceptible parts, crack onset, and imperfect inspection. The model is then used in a simulation comparing three inspection rules. The example is artificial and is intended to show the information and tradeoffs that a simple implementation can provide. It is not an estimate of actual field reliability.
 
 \section{Materials and Methods}
 
 \subsection{Susceptibility and crack onset}
 
-Let $r$ identify a customer and let $i$ identify a component. In the
-simulation, each customer represents a different operating environment.
-For simplicity there is one environment per customer. A component is
-susceptible to the specified damage mechanism with probability $\pi$:
+Let $r$ identify a customer and let $i$ identify a component. In the simulation, each customer represents a different operating environment. This simplification can be extended by customer-environment pairs. Here, each customer has a unique environment. A component is susceptible to cracking within the part lifetime with probability $\pi$:
 \[
 Z_{ir}\sim\mathrm{Bernoulli}(\pi).
 \]
-Conditional on $Z_{ir}=1$, the time $T_{ir}$ to the onset of a crack is
-Weibull distributed with shape $k$ and customer scale $\eta_r$. A component
-with $Z_{ir}=0$ is assumed not to develop a crack through this particular
-mechanism. It can still experience other damage mechanisms, which are not
-included in this study. At age $t$ the crack probability is
+Conditional on $Z_{ir}=1$, the time $T_{ir}$ to the onset of a crack is Weibull distributed with shape $k$ and customer scale $\eta_r$. A component with $Z_{ir}=0$ is assumed not to develop a crack through this particular mechanism. It can still experience other damage mechanisms, which are not included in this study. At age $t$ the crack probability is
 \begin{equation}
 q_r(t)=\pi\left[1-\exp\left\{-(t/\eta_r)^k\right\}\right].
 \label{eq:crack}
 \end{equation}
-This is the probability of crack onset, not a probability of component
-failure or a Weibull model of time to failure. The simulation assumes that a
-crack remains present once it occurs. There is no model for crack size or
-growth after onset.
+This is the probability of crack onset, not a probability of component failure or a Weibull model of time to failure. The simulation assumes that a crack remains present once it occurs. There is no model for crack size or growth after onset.
 
 Customer scales are linked through a hierarchical prior:
 \[
 \log\eta_r\mid\mu \sim N(\mu,\tau^2),\qquad
 \mu\sim N(\log 3500,0.45^2),\qquad \tau=0.45.
 \]
-Here $\pi$, $k$, $\tau$, and the inspection properties described below are
-fixed in the analysis. Only the regional scales and their common mean are
-updated. This restriction makes the example transparent but assumes
-information that may be uncertain in practice. The distributions are
-approximated on finite, equally spaced grids in log scale. The scale grid
-contains 81 values from 900 to 12000; the common-mean grid contains 31
-values from $\log 1800$ to $\log 7000$. Both prior distributions are
-normalized over their respective grids.
+Here $\pi$, $k$, $\tau$, and the inspection properties described below are fixed in the analysis. Only the customer scales and their common mean are updated. This restriction makes the example transparent but assumes information that may be uncertain in practice. The distributions are approximated on finite, equally spaced grids in log scale. The scale grid contains 81 values from 900 to 12000; the common-mean grid contains 31 values from $\log 1800$ to $\log 7000$. Both prior distributions are normalized over their respective grids.
 
 \subsection{Inspection results and updating}
 
-An inspection is positive with probability $s=0.85$ when a crack is present
-and with probability $f=0.02$ when it is absent. Thus
+An inspection is positive with probability $s=0.85$ when a crack is present and with probability $f=0.02$ when it is absent. Thus
 \[
 P(Y_{ir}=1\mid\eta_r)=s\,q_r(t)+f[1-q_r(t)].
 \]
-For $n_r$ independent inspections at the common age, the positive count has
-a binomial likelihood with this probability. This simplified detection model
-does not depend on crack size. In practice, probability of detection can
-depend strongly on flaw size and the inspection procedure
-\citep{koshti2017detection}.
+For $n_r$ independent inspections at a common age, the positive counts follow a binomial distribution. This simplified detection model is independent of crack size. In practice, probability of detection can depend strongly on flaw size and the inspection procedure \citep{koshti2017detection}.
 
-Inspection results update the customer-scale posterior and the posterior for
-the shared mean. Consequently, observations from one customer can change
-the estimated distribution for another customer. The posterior mean of
-$q_r(t)$ is used as the current score for that customer. The independent
-comparison uses the same marginal prior for each customer but does not
-update other customers when one customer is inspected. Posterior uncertainty
-is represented in the model, although the allocation rules below use only
-posterior mean scores. No value-of-information calculation is performed.
+Inspection results update the customer-scale posterior and the posterior for the shared mean. Consequently, observations from one customer can change the estimated distribution for another customer. The posterior mean of $q_r(t)$ is used as the current score for that customer. The independent comparison uses the same marginal prior for each customer but does not update other customers when one customer is inspected. Posterior uncertainty is represented in the model, although the allocation rules below use only posterior mean scores.
+
+To describe learning separately from detection, the information gained in each round is measured by the Kullback--Leibler divergence $D_{\mathrm{KL}}(p_{\mathrm{after}}\|p_{\mathrm{before}})$ between the joint parameter distributions after and before that round's inspection outcomes. Divergences are summed over the 15 rounds and reported in natural-log unit of information or nats. This is realized model-based information gain, not the expected decision value of an inspection. The hierarchical and independent models have different joint parameter distributions, so their information-gain values are not compared directly. Under a misspecified model, a larger divergence does not necessarily mean more accurate estimates.
 
 \subsection{Inspection rules}
 
-At each decision round, four customers each have 60 new eligible components
-of age $t=3000$ in arbitrary cycle units. There is capacity to inspect 48
-components, and each customer receives at least six inspections. These
-cohorts are independent across rounds. Components are selected without
-knowledge of their true susceptibility or crack status; the study does not
-rank individual parts within a customer. Four rules are compared:
+At each decision round, four customers each have 60 new eligible components of age $t=3000$ in arbitrary age units. There is capacity to inspect 48 components, and each customer receives at least six inspections. These cohorts are independent across rounds. Components are selected without knowledge of their true susceptibility or crack status; the study does not rank individual parts within a customer. Three rules are compared:
 \begin{enumerate}
- \item \textbf{Equal:} inspect 12 components for each customer.
- \item \textbf{Separate risk:} use independent customer posteriors, allocate
- six inspections to each customer, and assign the remaining 24 to the
- customer with the largest posterior mean crack probability.
- \item \textbf{Hierarchical risk:} use the same allocation rule with the
- partially pooled posterior.
- \item \textbf{Customer priority:} use the hierarchical rule but multiply
- the fourth customer's score by two before ranking. This weight is a
- decision preference, not an estimate of physical risk.
+\item \textbf{Equal:} inspect 12 components for each customer.
+\item \textbf{Separate risk:} use independent customer posteriors, allocate six inspections to each customer, and assign the remaining 24 to the customer with the largest posterior mean crack probability.
+\item \textbf{Hierarchical risk:} use the same allocation rule with the partially pooled posterior.
 \end{enumerate}
-Ties are resolved by customer order. A positive result is counted as a
-detected crack only if a crack is truly present; a positive result on an
-uncracked component is a false indication. These labels are known in the
-simulation but would not necessarily be known at inspection. The rules
-allocate a fixed number of inspections; they do not model subsequent repair,
-replacement, repeat inspection, component failure, or failure consequence.
-The positive and negative observations are used to update the next round.
+Ties are resolved by customer order. A positive result is counted as a detected crack only if a crack is truly present; a positive result on an uncracked component is a false positive. These labels are known in the simulation but would not necessarily be known at inspection. The rules allocate a fixed number of inspections; they do not model subsequent repair, replacement, repeat inspection, component failure, or failure consequence. The positive and negative observations are used to update the next round.
 
 \subsection{Simulation design}
 
-Each study has 15 rounds and 720 inspections. Four scenarios are evaluated.
-The primary scenario uses $\pi=0.25$, $k=2$, and customer Weibull scales of
-1800, 2600, 3800, and 6000. The fourth customer therefore has the lowest
-true crack probability at the inspection age. The same-regions scenario
-sets all four scales to 3400. Two additional scenarios use the primary
-scales but change one data-generating assumption: the true detection
-probability is reduced to 0.65, or the true susceptible fraction is reduced
-to 0.15. The analysis still assumes 0.85 and 0.25, respectively. All other
-assumptions remain unchanged.
+Each study has 15 rounds and 720 inspections. Four different scenarios are evaluated. The primary scenario uses $\pi=0.25$, $k=2$, and customer Weibull scales of 1800, 2600, 3800, and 6000. The fourth customer therefore has the lowest true crack probability at the inspection age. The 'same-customer' scenario sets all four scales to 3400. Two additional scenarios use the primary scenario scales but change one data-generating assumption: the true detection probability is reduced to $s=0.65$, or the true susceptible fraction is reduced to $\pi=0.15$. The analysis still assumes $s=0.85$ and $\pi=0.25$, respectively. All other assumptions remain unchanged.
 
-For each scenario, 400 independent simulated studies are generated with
-seed 20261125 using R 4.4.3. All four policies face the same simulated
-components and potential inspection outcomes within a study. This paired
-design reduces simulation noise when comparing policies. Each rule has
-access only to its own past inspection results. The main outcomes are the
-number of true cracks detected, detections at the fourth customer, and
-inspections allocated to that customer. The mean squared error (MSE) of
-customer crack-probability estimates is averaged across customers and rounds
-before inspection. A paired difference is summarized by its mean and Monte
-Carlo standard error, calculated from the standard deviation of the
-within-study differences divided by $\sqrt{400}$. These standard errors
-measure simulation uncertainty, not uncertainty about an actual fleet.
+For each scenario, 400 independent simulated studies are generated with seed 20261125 using R 4.4.3. All three policies face the same simulated components and potential inspection outcomes within a study. This paired design reduces simulation noise when comparing policies. Each rule has access only to its own past inspection results. The main outcomes are the number of true cracks detected, detections at the fourth customer, inspections allocated to that customer, and information gained from all inspections. The mean squared error (MSE) of customer crack-probability estimates is averaged across customers and rounds before inspection. A paired difference is summarized by its mean and Monte Carlo standard error, calculated from the standard deviation of the within-study differences divided by $\sqrt{400}$. These standard errors measure simulation uncertainty, not uncertainty about the fleet.
 
 \section{Results}
 
-Table~\ref{tab:simulation} reports the simulated averages. In the
-different-regions scenario, hierarchical risk allocation finds 113.38
-cracks on average compared with 90.26 for equal allocation. The paired
-difference is 23.12 cracks (Monte Carlo standard error 0.48). The
-independent-customer risk rule finds 113.26 cracks; its paired difference
-from the hierarchical rule is $-0.12$ (standard error 0.12). The two risk
-rules have similar detection counts in this scenario, while the
-independent rule has a lower crack-probability MSE.
+Table~\ref{tab:simulation} reports the simulated averages. In the primary scenario, hierarchical risk allocation finds 113.38 cracks on average compared with 90.26 for equal allocation. The paired difference is 23.12 cracks (Monte Carlo standard error 0.48). The independent-customer rule finds 113.26 cracks; its paired difference from the hierarchical rule is $-0.12$ (standard error 0.12). The two rules have similar detection counts in this scenario, while the independent rule has a lower crack-probability MSE.
 
 \begin{table}[ht]
 \centering
 \small
 \input{inspection_results/summary_table.tex}
-\caption{Average outcomes over 400 simulated studies per scenario. Priority
-refers to customer four. MSE is the average squared error of the regional
-crack-probability estimates, multiplied by $10^3$. Every rule uses 720
-inspections per study.}
+\caption{Average outcomes over 400 simulated studies per scenario. MSE is the average squared error of the customer crack-probability estimates, multiplied by $10^3$. Information is the sum of realized posterior-to-prior divergences in nats. It is not directly comparable between hierarchical and separate models, so the latter is omitted. Every rule uses 720 inspections per study.}
 \label{tab:simulation}
 \end{table}
 
-The customer-priority rule changes the allocation. In the
-different-regions scenario it allocates an average of 171.2 inspections to
-customer four and detects 8.05 cracks there, compared with 91.6 inspections
-and 4.36 detections for hierarchical risk allocation. The paired
-differences are 79.56 inspections (standard error 2.96) and 3.69 detected
-cracks (standard error 0.21). The priority rule detects 12.53 fewer cracks
-overall than the hierarchical risk rule (standard error 0.54). It also
-allocates slightly fewer inspections to customer four than the equal rule in
-this scenario: doubling a score does not guarantee a particular share of
-capacity.
+In the primary scenario, customer four has the lowest true crack probability. The hierarchical rule assigns it 91.6 inspections on average, compared with 180 under equal allocation: a reduction of 88.38 inspections (paired Monte Carlo standard error 0.36). It detects 4.36 cracks there compared with 8.54 under equal allocation. Thus, fewer inspections at the lowest prevalence customer also mean fewer cracks found there, despite the greater number found across all customers.
 
-When all regions have the same crack-onset distribution, the mean total
-number of detected cracks is similar across rules. The priority rule
-concentrates inspections at customer four, with 430.3 inspections and 49.25
-detected cracks on average there. In the lower-detection and lower-defect
-scenarios, the rules continue to produce different allocations, but the
-analysis uses a misspecified inspection sensitivity or susceptible fraction.
-The estimates and resulting priorities should therefore not be treated as
-calibrated for a real inspection program. Complete summaries, false
-indications, and paired comparisons are available in the study outputs.
+In the primary scenario, the hierarchical model gains an average of 3.10 nats under customer allocation and 3.61 under equal allocation. The paired difference is $-0.51$ nats (standard error 0.03). The customer allocation rule therefore finds more cracks overall but gains less model-based information in this example. When all customers have the same crack-onset distribution, the mean total number of detected cracks is similar across rules. In the lower-detection and lower-defect scenarios, the analysis uses a misspecified inspection sensitivity or susceptible fraction. The estimates and resulting priorities should therefore not be treated as calibrated for a real inspection program. Complete summaries, false indications, and paired comparisons are available in the study outputs.
 
 \section{Discussion}
 
-The example shows how inspection results can be updated by customer while
-allowing information to be shared across customers. The weighted rule
-provides a simple way to express a preference for a customer, and its
-results make the cost of that preference visible in the simulated detection
-count. It is not a guarantee of minimum customer service beyond the six
-inspections specified for each round. The weight and minimum would need to
-be chosen and justified for the actual decision.
+The example shows how inspections can be customer tailored while allowing information to be shared across customers. The customer rule shifts inspection capacity away from the customer with the lowest estimated crack prevalence, subject to the six-inspection minimum. Because these estimates are uncertain, the true lowest prevalence customer may not be identified.
 
-Partial pooling does not always improve the outcome. Here the hierarchical
-and independent risk rules find nearly the same number of cracks in the
-different-regions scenario, and the independent rule has lower MSE. The
-results depend on the assumed prior and the chosen scale differences. No
-general superiority of pooling can be concluded. Likewise, the equal rule
-is competitive when all customer distributions are the same. In real
-applications, over-pooling may obscure an unusual customer, and
-under-pooling may leave a customer with too little information.
+Partial pooling was not uniformly superior. Here the hierarchical and independent rules find nearly the same number of cracks in the primary scenario, and the independent rule has lower MSE, with the hierarchical having slightly more information gain. The results depend on the assumed prior and the size of the scale differences. The pooling may improve sharing but can obscure genuine differences. In real applications, over-pooling may obscure an unusual customer, and under-pooling may leave a customer with too little information.
 
-The analysis assumes the defect fraction, Weibull shape, and detection
-performance are known. With only one inspection age, unknown defect
-prevalence, onset distribution, and inspection sensitivity may be difficult
-to distinguish. Future work should examine multiple ages, justified priors,
-and independent information about inspection performance. Repeated
-inspections on the same components would require a model for the dependence
-between observations and for repair and replacement. A crack-growth model
-and failure consequences would be needed to compare safety and cost
-outcomes. Inspection selection may also be affected by operational access,
-previous results, and customer commitments.
+The analysis assumes the defect fraction, Weibull shape, and detection performance are known. With small defect fractions uncertainty in the defect fraction, onset distribution, and inspection sensitivity may be difficult to distinguish. Future work should examine multiple ages, justified priors, and independent information about inspection performance. Repeated inspections on the same components should account for correlated observations, while repair and replacement require explicit transition models. A crack-growth model and failure consequences would be needed to compare event outcomes. Inspection selection was always available but in reality may also be affected by operational access and customer commitments.
 
-The simulated customers correspond to regions, not individual engines.
-Engine-level conditions, manufacturing lots, and movement between
-environments are not modeled. In a real fleet, these groupings should follow
-the mechanism that creates the defect and the conditions that drive damage.
-Similarly, a physical experiment with seeded defects and measured fracture
-energy might demonstrate detection and group differences, but would not
-validate the crack-onset time model without appropriate time or cycle data.
+The simulated customers correspond to regions, not individual engines. Engine-level conditions, manufacturing lots, and movement between environments are not modeled. In a real fleet, these groupings should follow the mechanism that creates the defect and the conditions that drive damage. Similarly, a physical experiment with seeded defects and measured fracture energy might demonstrate detection and group differences, but would not validate the crack-onset time model without appropriate time or cycle data.
 
-The approach of \citet{difrancesco2021inspection} provides a broader
-decision-theoretic comparison by considering the value of information.
-Simple weighted rules may be easier to communicate, but they still depend
-on uncertain inputs and do not account for the longer-term value of
-inspection information. The present simulation does not compare the rules
-to that method directly and does not establish a new optimal policy.
+The approach of \citet{difrancesco2021inspection} provides a broader decision-theoretic comparison by considering the value of information. The customer rule may be easier to communicate, but it still depends on uncertain inputs and does not use information gain to choose an inspection. The information gain measured for the customer rule is not the expected value of information for a maintenance decision and does not account for consequences or longer-term decisions. A future study could compare these rules with an explicit value-of-information policy.
 
 \section{Conclusion}
 
-A hierarchical crack-onset model and straightforward customer-priority
-rules were evaluated using simulated inspections. The rules showed a tradeoff
-between total detected cracks and attention to a selected customer.
-Different environments favored risk-based allocation in this example, while
-partial pooling provided no clear detection advantage over separate
-customer estimates. The results are a starting point for further study, not
-an operational inspection recommendation.
+A hierarchical crack-onset model and straightforward customer prioritized rules were evaluated using simulated inspections. In the customers example, the hierarchical rule reduced inspections at the lowest prevalence customer and detected more cracks overall than equal allocation, this is the major benefit. Equal allocation yielded the highest information gain. Partial pooling provided no clear detection advantage over separate customer estimates. The results are a starting point for further study, not an operational inspection recommendation.
 
 \section*{Data and code availability}
-The synthetic study can be reproduced with the accompanying R scripts and
-results in this repository. No operational customer or engine data are used.
+The synthetic study can be reproduced with the accompanying R scripts and results in this repository. No operational customer or engine data are used.
 
 \section*{AI use}
-An AI assistant was used to support literature review, simulation code, and
-drafting. The author should review the analysis, citations, and text before
-submission.
+An AI assistant was used to support literature review, the simulation code and drafting. The author validated the code and wrote the final paper.
 
 \bibliographystyle{plainnat}
 \bibliography{bib}

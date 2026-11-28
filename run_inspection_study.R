@@ -24,7 +24,7 @@ scenarios <- list(
   lower_defect = list(scales = c(1800, 2600, 3800, 6000), sensitivity = 0.85,
                       defect_probability = 0.15)
 )
-policies <- c("Equal", "Separate risk", "Hierarchical risk", "Customer priority")
+policies <- c("Equal", "Separate risk", "Hierarchical risk")
 results <- vector("list", length(scenarios) * replicates * length(policies))
 index <- 0L
 for (scenario in names(scenarios)) {
@@ -45,7 +45,7 @@ write.table(results, file.path(output_dir, "replicate_results.tsv"),
             sep = "\t", row.names = FALSE, quote = FALSE)
 
 metrics <- c("detections", "customer_detections", "customer_inspections",
-             "false_indications", "mean_squared_error")
+             "false_indications", "mean_squared_error", "information_gain")
 summary_rows <- list()
 contrast_rows <- list()
 for (scenario in names(scenarios)) {
@@ -58,6 +58,8 @@ for (scenario in names(scenarios)) {
         scenario = scenario, policy = policy, metric = metric,
         mean = mean(values), mc_se = sd(values) / sqrt(replicates))
       for (baseline in c("Equal", "Hierarchical risk")) {
+        if (metric == "information_gain" &&
+            xor(policy == "Separate risk", baseline == "Separate risk")) next
         reference <- scenario_data[scenario_data$policy == baseline, ]
         stopifnot(identical(selected$replicate, reference$replicate))
         difference <- values - reference[[metric]]
@@ -76,10 +78,10 @@ write.table(contrasts, file.path(output_dir, "paired_contrasts.tsv"),
             sep = "\t", row.names = FALSE, quote = FALSE)
 
 table_lines <- c(
-  "\\begin{tabular}{llrrrr}",
+  "\\begin{tabular}{llrrrrr}",
   "\\hline",
-  "Scenario & Rule & Detected & Priority & Priority & MSE \\\\",
-  " & & cracks & cracks & inspections & ($10^{-3}$) \\\\",
+  "Scenario & Rule & Detected & Customer 4 & Customer 4 & MSE & Info. \\\\",
+  " & & cracks & cracks & inspections & ($10^{-3}$) & (nats) \\\\",
   "\\hline"
 )
 for (scenario in names(scenarios)) {
@@ -91,9 +93,10 @@ for (scenario in names(scenarios)) {
                             lower_detection = "Lower detection",
                             lower_defect = "Lower defect rate")
     table_lines <- c(table_lines, sprintf(
-      "%s & %s & %.2f & %.2f & %.1f & %.2f \\\\",
+      "%s & %s & %.2f & %.2f & %.1f & %.2f & %s \\\\",
       scenario_name, policy, value("detections"), value("customer_detections"),
-      value("customer_inspections"), 1000 * value("mean_squared_error")))
+      value("customer_inspections"), 1000 * value("mean_squared_error"),
+      if (policy == "Separate risk") "--" else sprintf("%.2f", value("information_gain"))))
   }
   table_lines <- c(table_lines, "\\hline")
 }
@@ -101,12 +104,14 @@ table_lines <- c(table_lines, "\\end{tabular}")
 writeLines(table_lines, file.path(output_dir, "summary_table.tex"))
 
 report <- c(
-  "Customer-prioritized inspection simulation",
+  "Risk-prioritized inspection simulation",
   paste("Seed:", seed),
   paste("R:", R.version.string),
   paste("Replicates per scenario:", replicates),
-  "One world per replicate is shared by all four policies.",
+  "One world per replicate is shared by all three policies.",
   "MSE is mean squared error of regional crack prevalence before inspection.",
+  "Information gain is the sum of per-round posterior-to-prior KL divergences in nats.",
+  "Separate risk and hierarchical policies use different parameter distributions; KL is not directly comparable between them.",
   "Paired contrast MC SE is sd(within-world difference)/sqrt(replicates).",
   "All scenarios are synthetic; none demonstrate in-service safety."
 )

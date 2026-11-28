@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex paper"] 1795621462 "paper.aux" "paper.bbl" "paper" 1795621463 0
+["bibtex paper"] 1795869536 "paper.aux" "paper.bbl" "paper" 1795869536 0
   "./bib.bib" 1795621459 5299 045e5083e0ea9bf8234b877903e1655f ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "paper.aux" 1795621462 2106 d21f5c4ef8924a0906c0a866ea4883d3 "pdflatex"
+  "paper.aux" 1795869536 2245 2a873f1db7bba56d4adfaa7a08f33f9d "pdflatex"
   (generated)
   "paper.bbl"
   "paper.blg"
   (rewritten before read)
-["pdflatex"] 1795621462 "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" "paper.pdf" "paper" 1795621463 0
-  "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" 1795621459 16100 57fef3b276be357072c57dedb580a33d ""
+["pdflatex"] 1795869536 "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" "paper.pdf" "paper" 1795869536 0
+  "/Users/chadrfoster/Documents/Programming_Misc/bayes_tolerance/paper.tex" 1795869535 16956 c1045abc0eacf27a6dfd2fd39ff77cbd ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/jknappen/ec/tcrm0600.tfm" 1136768653 1536 12e8c510d3e158fdd0e9a42e75118bd9 ""
@@ -79,10 +79,10 @@
   "/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1694994724 4623355 b8cad38412faebe1ce5b780a45db67bd ""
   "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1694994652 7883454 a3a11065dccbdf29f127f6b6d83b6828 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
-  "inspection_results/summary_table.tex" 1795621281 1235 508ca9923a1d21fc67cb4e167777ee4d ""
-  "paper.aux" 1795621462 2106 d21f5c4ef8924a0906c0a866ea4883d3 "pdflatex"
-  "paper.bbl" 1795621462 1977 3dba2ba37700ab1a44aa3622753f3b7f "bibtex paper"
-  "paper.tex" 1795621459 16100 57fef3b276be357072c57dedb580a33d ""
+  "inspection_results/summary_table.tex" 1795736409 1054 36a65aca6fd210dd68df8836de35de17 ""
+  "paper.aux" 1795869536 2245 2a873f1db7bba56d4adfaa7a08f33f9d "pdflatex"
+  "paper.bbl" 1795869536 1977 3dba2ba37700ab1a44aa3622753f3b7f "bibtex paper"
+  "paper.tex" 1795869535 16956 c1045abc0eacf27a6dfd2fd39ff77cbd ""
   (generated)
   "paper.aux"
   "paper.log"
