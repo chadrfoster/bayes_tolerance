@@ -1,10 +1,11 @@
-Risk-prioritized inspection simulation
-Seed: 20261125
+Beta-generated risk and Weibull-model inspection simulation
+Seed: 20261129
 R: R version 4.4.3 (2025-02-28)
-Replicates per scenario: 400
-One world per replicate is shared by all three policies.
-MSE is mean squared error of regional crack prevalence before inspection.
-Information gain is the sum of per-round posterior-to-prior KL divergences in nats.
-Separate risk and hierarchical policies use different parameter distributions; KL is not directly comparable between them.
+Replicates per scenario: 500
+Each replicate shares its world and historical data across policies and assumed dispersions.
+Equal independent uses independent estimates on the same observations as Equal.
+Final MSE is measured after round 15; mean MSE averages pre-inspection errors across rounds.
+KL values are not compared between common, separate, and hierarchical parameter distributions.
 Paired contrast MC SE is sd(within-world difference)/sqrt(replicates).
+The 1% false-positive rate applies to the first inspection; follow-up is not simulated.
 All scenarios are synthetic; none demonstrate in-service safety.

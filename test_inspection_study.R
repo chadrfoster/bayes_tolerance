@@ -11,6 +11,22 @@ stopifnot(isTRUE(all.equal(
   positive_probability(c(0, 1), 0.85, 0.02), c(0.02, 0.85)
 )))
 
+beta <- beta_risk_parameters(3500, 0.30, config)
+weights <- dnorm(log(config$scale_grid), log(3500), 0.30)
+weights <- weights / sum(weights)
+onset <- pweibull(config$inspection_age, config$weibull_shape, config$scale_grid)
+stopifnot(abs(beta$alpha / (beta$alpha + beta$beta) - sum(weights * onset)) < 1e-12)
+stopifnot(abs(beta$alpha * beta$beta /
+              ((beta$alpha + beta$beta)^2 * (beta$alpha + beta$beta + 1)) -
+              sum(weights * (onset - sum(weights * onset))^2)) < 1e-12)
+set.seed(10)
+expected_onset <- rbeta(config$customers, beta$alpha, beta$beta)
+set.seed(10)
+scales <- sample_beta_scales(beta, config)
+stopifnot(isTRUE(all.equal(pweibull(config$inspection_age, config$weibull_shape, scales),
+                           expected_onset)))
+stopifnot(inherits(try(beta_risk_parameters(3500, 0, config), silent = TRUE), "try-error"))
+
 # Check the posterior against direct enumeration of (regional scale, mean).
 joint <- sweep(initial_conditionals[[1]], 2, initial_hyper, "*")
 joint <- joint * dbinom(4, 12, positive)
@@ -44,6 +60,22 @@ separate <- new_inspection_model(config, "separate")
 separate_after <- update_inspection_model(separate, 1, 4, 12, config)
 stopifnot(identical(regional_distribution(separate, 2),
                     regional_distribution(separate_after, 2)))
+common <- new_inspection_model(config, "common")
+stopifnot(isTRUE(all.equal(regional_distribution(common, 1),
+                          regional_distribution(separate, 1))))
+mixed_sensitivity <- config
+mixed_sensitivity$sensitivity <- c(0.9, 0.55, 0.9, 0.55)
+weights <- regional_distribution(common, 1)
+for (region in seq_len(config$customers)) {
+  p <- positive_probability(crack, mixed_sensitivity$sensitivity[region],
+                            config$false_positive)
+  weights <- weights * dbinom(region, 12, p)
+  common <- update_inspection_model(common, region, region, 12, mixed_sensitivity)
+}
+weights <- weights / sum(weights)
+stopifnot(max(abs(regional_distribution(common, 1) - weights)) < 1e-12)
+stopifnot(identical(regional_distribution(common, 1), regional_distribution(common, 4)))
+stopifnot(posterior_information_gain(new_inspection_model(config, "common"), common) > 0)
 stopifnot(isTRUE(all.equal(predicted_cracks(
   update_inspection_model(model, 1, 0, 0, config), config), initial_risks)))
 for (bad in list(c(-1, 1), c(2, 1), c(1, -1), c(0.5, 1))) {
@@ -69,6 +101,14 @@ stopifnot(identical(inspection_allocation("Hierarchical risk", risk, config),
                     c(30L, 6L, 6L, 6L)))
 stopifnot(identical(inspection_allocation("Hierarchical risk", rev(risk), config),
                     c(6L, 6L, 6L, 30L)))
+stopifnot(identical(inspection_allocation("Fully pooled", rep(0.1, 4), config),
+                    rep(12L, 4)))
+stopifnot(identical(inspection_allocation("Hierarchical risk", c(.2, .2, .1, .1), config),
+                    c(18L, 18L, 6L, 6L)))
+small_fleet <- config
+small_fleet$available <- c(12L, 60L, 60L, 60L)
+stopifnot(identical(inspection_allocation("Hierarchical risk", risk, small_fleet),
+                    c(12L, 24L, 6L, 6L)))
 stopifnot(inherits(try(inspection_allocation("Customer priority", risk, config),
                        silent = TRUE), "try-error"))
 
@@ -86,4 +126,51 @@ second <- run_inspection_policy(world, "Hierarchical risk", perfect)
 stopifnot(identical(first, second))
 stopifnot(first["false_indications"] == 0)
 stopifnot(first["customer_inspections"] >= perfect$rounds * perfect$minimum)
+mixed_world <- simulate_world(perfect, rep(3400, 4), c(1, 0, 1, 0))
+stopifnot(identical(mixed_world$cracked[, 1, ], mixed_world$positive[, 1, ]),
+          !any(mixed_world$positive[, 2, ]))
+one_round <- config
+one_round$rounds <- 1L
+one_round$sensitivity <- c(.55, .90, .55, .55)
+one_round$focus_customer <- 2L
+one_round_world <- simulate_world(one_round, rep(3400, 4), one_round$sensitivity)
+stopifnot(run_inspection_policy(one_round_world, "Separate risk", one_round)
+          ["customer_inspections"] == 30L)
+stopifnot(is.na(run_inspection_policy(one_round_world, "Equal", one_round)["mse_after_5"]))
+stopifnot(inherits(try(customer_sensitivity(c(.5, .7), config), silent = TRUE),
+                   "try-error"))
+equal <- run_inspection_policy(world, "Equal", perfect)
+pooled <- run_inspection_policy(world, "Fully pooled", perfect)
+equal_independent <- run_inspection_policy(world, "Equal independent", perfect)
+stopifnot(equal["detections"] == pooled["detections"],
+          equal["customer_inspections"] == pooled["customer_inspections"],
+          equal["detections"] == equal_independent["detections"],
+          equal["detections_after_5"] == equal_independent["detections_after_5"],
+          equal["false_indications"] == equal_independent["false_indications"],
+          equal["customer_inspections"] == equal_independent["customer_inspections"],
+          is.finite(equal_independent["mse_after_5"]),
+          is.finite(equal_independent["final_mse"]))
+five_rounds <- perfect
+five_rounds$rounds <- 5L
+five_world <- simulate_world(five_rounds, c(2500, 3000, 3500, 4000), 1)
+five_result <- run_inspection_policy(five_world, "Equal independent", five_rounds)
+five_model <- new_inspection_model(five_rounds, "separate")
+for (round in seq_len(five_rounds$rounds)) {
+  for (region in seq_len(five_rounds$customers)) {
+    positives <- sum(five_world$positive[seq_len(12), region, round])
+    five_model <- update_inspection_model(five_model, region, positives, 12, five_rounds)
+  }
+}
+expected_mse <- mean((predicted_cracks(five_model, five_rounds) - five_world$true_risk)^2)
+stopifnot(isTRUE(all.equal(unname(five_result["mse_after_5"]), expected_mse)),
+          isTRUE(all.equal(unname(five_result["final_mse"]), expected_mse)),
+          five_result["detections_after_5"] == five_result["detections"])
+history_config <- config
+history_config$history_counts <- c(0L, 60L, 60L, 60L)
+history_world <- simulate_world(history_config, c(3400, 3000, 3500, 4000), .85)
+stopifnot(identical(history_world$history_counts, history_config$history_counts),
+          history_world$history_positives[1] == 0L,
+          all(history_world$history_positives <= history_world$history_counts),
+          is.finite(run_inspection_policy(history_world, "Fully pooled", history_config)
+                    ["focus_mean_squared_error"]))
 cat("Inspection posterior, allocation, observation, and reproducibility checks passed.\n")

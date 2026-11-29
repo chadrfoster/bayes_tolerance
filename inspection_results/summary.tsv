@@ -1,73 +1,1921 @@
-scenario	policy	metric	mean	mc_se
-heterogeneous	Equal	detections	90.26	0.438933544675733
-heterogeneous	Equal	customer_detections	8.5375	0.149548977316936
-heterogeneous	Equal	customer_inspections	180	0
-heterogeneous	Equal	false_indications	12.05	0.172352875764987
-heterogeneous	Equal	mean_squared_error	0.00193376389607362	3.87156541113874e-05
-heterogeneous	Equal	information_gain	3.6137684494756	0.0328638942422366
-heterogeneous	Separate risk	detections	113.26	0.532543431342143
-heterogeneous	Separate risk	customer_detections	4.3475	0.108206427500315
-heterogeneous	Separate risk	customer_inspections	91.56	0.319642657621646
-heterogeneous	Separate risk	false_indications	11.72	0.166991663081865
-heterogeneous	Separate risk	mean_squared_error	0.00194353582202996	4.61367975577059e-05
-heterogeneous	Separate risk	information_gain	3.24278609558088	0.0297435473221392
-heterogeneous	Hierarchical risk	detections	113.3825	0.530985261324983
-heterogeneous	Hierarchical risk	customer_detections	4.36	0.109457536885097
-heterogeneous	Hierarchical risk	customer_inspections	91.62	0.356309403436738
-heterogeneous	Hierarchical risk	false_indications	11.72	0.165256692560665
-heterogeneous	Hierarchical risk	mean_squared_error	0.00225860029164021	4.81933566586956e-05
-heterogeneous	Hierarchical risk	information_gain	3.10499418540146	0.0301663105478892
-homogeneous	Equal	detections	82.415	0.431012025255429
-homogeneous	Equal	customer_detections	20.325	0.215149158494758
-homogeneous	Equal	customer_inspections	180	0
-homogeneous	Equal	false_indications	12.1675	0.181917134940507
-homogeneous	Equal	mean_squared_error	0.0011372480173157	2.43727166104031e-05
-homogeneous	Equal	information_gain	3.92764435732964	0.0355928973638828
-homogeneous	Separate risk	detections	82.44	0.40983033349868
-homogeneous	Separate risk	customer_detections	19.0925	0.644815342901441
-homogeneous	Separate risk	customer_inspections	167.34	4.35418284763935
-homogeneous	Separate risk	false_indications	12.2675	0.178344824893844
-homogeneous	Separate risk	mean_squared_error	0.00112249884372777	2.53254021236564e-05
-homogeneous	Separate risk	information_gain	3.84283276646934	0.0344601671822736
-homogeneous	Hierarchical risk	detections	82.2175	0.415459988301761
-homogeneous	Hierarchical risk	customer_detections	18.4775	0.648450038944805
-homogeneous	Hierarchical risk	customer_inspections	163.02	4.36291032066503
-homogeneous	Hierarchical risk	false_indications	12.3175	0.177363691528683
-homogeneous	Hierarchical risk	mean_squared_error	0.00108589669799832	2.57538029467322e-05
-homogeneous	Hierarchical risk	information_gain	3.65845287277756	0.0343794063433037
-lower_detection	Equal	detections	68.835	0.380731965526845
-lower_detection	Equal	customer_detections	6.47	0.123737737044615
-lower_detection	Equal	customer_inspections	180	0
-lower_detection	Equal	false_indications	12.4125	0.164388010267779
-lower_detection	Equal	mean_squared_error	0.00316724125590496	6.40984210111125e-05
-lower_detection	Equal	information_gain	3.66882328682095	0.031792350514535
-lower_detection	Separate risk	detections	85.895	0.507312381211346
-lower_detection	Separate risk	customer_detections	3.3	0.1
-lower_detection	Separate risk	customer_inspections	92.46	0.460653344456977
-lower_detection	Separate risk	false_indications	11.9975	0.167485410654047
-lower_detection	Separate risk	mean_squared_error	0.00295600235372278	6.63216040724238e-05
-lower_detection	Separate risk	information_gain	3.436029898258	0.033327431228104
-lower_detection	Hierarchical risk	detections	85.9975	0.506010227417023
-lower_detection	Hierarchical risk	customer_detections	3.3	0.0998118530788684
-lower_detection	Hierarchical risk	customer_inspections	92.46	0.539999999999999
-lower_detection	Hierarchical risk	false_indications	12.045	0.167862688544875
-lower_detection	Hierarchical risk	mean_squared_error	0.00327513847242726	6.80324441848689e-05
-lower_detection	Hierarchical risk	information_gain	3.30701529018505	0.0310328368360805
-lower_defect	Equal	detections	54.3725	0.332525626992141
-lower_defect	Equal	customer_detections	4.98	0.119098535477487
-lower_defect	Equal	customer_inspections	180	0
-lower_defect	Equal	false_indications	13.565	0.177003568206674
-lower_defect	Equal	mean_squared_error	0.00136573565094796	3.14766263837391e-05
-lower_defect	Equal	information_gain	3.54604348891883	0.0305998554349894
-lower_defect	Separate risk	detections	66.125	0.414748089137984
-lower_defect	Separate risk	customer_detections	2.655	0.0904039251038663
-lower_defect	Separate risk	customer_inspections	94.86	0.643105716353084
-lower_defect	Separate risk	false_indications	13.135	0.179471341461569
-lower_defect	Separate risk	mean_squared_error	0.00162215942646486	2.99015779254534e-05
-lower_defect	Separate risk	information_gain	3.40304737075933	0.034302951515327
-lower_defect	Hierarchical risk	detections	66.345	0.418392840429071
-lower_defect	Hierarchical risk	customer_detections	2.6275	0.0896769997586577
-lower_defect	Hierarchical risk	customer_inspections	94.2	0.651891406612356
-lower_defect	Hierarchical risk	false_indications	13.1125	0.177173885885022
-lower_defect	Hierarchical risk	mean_squared_error	0.00157277363648693	3.17003755025956e-05
-lower_defect	Hierarchical risk	information_gain	3.24665014861914	0.0331857086022559
+scenario	assumed_sd	policy	metric	mean	mc_se
+center_2500_sd_015	0.45	Equal	detections	10.256	0.151005076292594
+center_2500_sd_015	0.45	Equal	detections_after_5	3.41	0.0861315115073985
+center_2500_sd_015	0.45	Equal	customer_detections	2.58	0.0748492138209829
+center_2500_sd_015	0.45	Equal	customer_inspections	180	0
+center_2500_sd_015	0.45	Equal	false_indications	6.978	0.116817484347586
+center_2500_sd_015	0.45	Equal	mean_squared_error	1.99274124558939e-05	4.7726554866804e-07
+center_2500_sd_015	0.45	Equal	focus_mean_squared_error	2.01918284584239e-05	7.5830559283583e-07
+center_2500_sd_015	0.45	Equal	mse_after_5	2.05307096491569e-05	5.67432891384204e-07
+center_2500_sd_015	0.45	Equal	focus_mse_after_5	2.05440200028862e-05	8.36931772578523e-07
+center_2500_sd_015	0.45	Equal	final_mse	1.70891563984607e-05	6.37230822918072e-07
+center_2500_sd_015	0.45	Equal	focus_final_mse	1.70268665915415e-05	9.09561453406543e-07
+center_2500_sd_015	0.45	Equal	information_gain	0.505714573385332	0.00513046209802068
+center_2500_sd_015	0.45	Fully pooled	detections	10.256	0.151005076292594
+center_2500_sd_015	0.45	Fully pooled	detections_after_5	3.41	0.0861315115073985
+center_2500_sd_015	0.45	Fully pooled	customer_detections	2.58	0.0748492138209829
+center_2500_sd_015	0.45	Fully pooled	customer_inspections	180	0
+center_2500_sd_015	0.45	Fully pooled	false_indications	6.978	0.116817484347586
+center_2500_sd_015	0.45	Fully pooled	mean_squared_error	2.0259024860458e-05	6.81942643461344e-07
+center_2500_sd_015	0.45	Fully pooled	focus_mean_squared_error	2.03994267456356e-05	8.51945850091535e-07
+center_2500_sd_015	0.45	Fully pooled	mse_after_5	2.11340920806553e-05	8.89414421568599e-07
+center_2500_sd_015	0.45	Fully pooled	focus_mse_after_5	2.09290346096049e-05	1.0126163826727e-06
+center_2500_sd_015	0.45	Fully pooled	final_mse	1.67284518752194e-05	8.97941175465783e-07
+center_2500_sd_015	0.45	Fully pooled	focus_final_mse	1.68185006968267e-05	1.01604667734692e-06
+center_2500_sd_015	0.45	Fully pooled	information_gain	0.397032517846285	0.00605367345760566
+center_2500_sd_015	0.45	Separate risk	detections	10.366	0.15035058562305
+center_2500_sd_015	0.45	Separate risk	detections_after_5	3.436	0.0881552647401323
+center_2500_sd_015	0.45	Separate risk	customer_detections	2.62	0.130388659034479
+center_2500_sd_015	0.45	Separate risk	customer_inspections	177.412	4.94953738774699
+center_2500_sd_015	0.45	Separate risk	false_indications	6.958	0.116118210792948
+center_2500_sd_015	0.45	Separate risk	mean_squared_error	2.24342571887552e-05	3.67474217741409e-07
+center_2500_sd_015	0.45	Separate risk	focus_mean_squared_error	2.25653115750425e-05	7.94782076536972e-07
+center_2500_sd_015	0.45	Separate risk	mse_after_5	2.25031091021849e-05	3.99056394120423e-07
+center_2500_sd_015	0.45	Separate risk	focus_mse_after_5	2.24224782087929e-05	8.40927730658012e-07
+center_2500_sd_015	0.45	Separate risk	final_mse	2.20677620130708e-05	4.60866417169849e-07
+center_2500_sd_015	0.45	Separate risk	focus_final_mse	2.17440632308385e-05	9.92233545005922e-07
+center_2500_sd_015	0.45	Separate risk	information_gain	0.472616991808242	0.00489071013475981
+center_2500_sd_015	0.45	Hierarchical risk	detections	10.402	0.150059413751056
+center_2500_sd_015	0.45	Hierarchical risk	detections_after_5	3.438	0.0881581290149854
+center_2500_sd_015	0.45	Hierarchical risk	customer_detections	2.658	0.13089055226924
+center_2500_sd_015	0.45	Hierarchical risk	customer_inspections	179.06	4.97298279866638
+center_2500_sd_015	0.45	Hierarchical risk	false_indications	6.944	0.117086063613844
+center_2500_sd_015	0.45	Hierarchical risk	mean_squared_error	2.02783253354852e-05	4.73273574746232e-07
+center_2500_sd_015	0.45	Hierarchical risk	focus_mean_squared_error	2.02962009136656e-05	7.48711540171908e-07
+center_2500_sd_015	0.45	Hierarchical risk	mse_after_5	2.08353090941904e-05	5.73774341617532e-07
+center_2500_sd_015	0.45	Hierarchical risk	focus_mse_after_5	2.08241661447689e-05	8.44541585566729e-07
+center_2500_sd_015	0.45	Hierarchical risk	final_mse	1.79697005887358e-05	6.1976897181383e-07
+center_2500_sd_015	0.45	Hierarchical risk	focus_final_mse	1.74515038994643e-05	8.92056441381508e-07
+center_2500_sd_015	0.45	Hierarchical risk	information_gain	0.46526138136642	0.00488370222559099
+center_2500_sd_015	0.45	Equal independent	detections	10.256	0.151005076292594
+center_2500_sd_015	0.45	Equal independent	detections_after_5	3.41	0.0861315115073985
+center_2500_sd_015	0.45	Equal independent	customer_detections	2.58	0.0748492138209829
+center_2500_sd_015	0.45	Equal independent	customer_inspections	180	0
+center_2500_sd_015	0.45	Equal independent	false_indications	6.978	0.116817484347586
+center_2500_sd_015	0.45	Equal independent	mean_squared_error	2.19070359643206e-05	3.72361896247833e-07
+center_2500_sd_015	0.45	Equal independent	focus_mean_squared_error	2.230676643821e-05	8.09094260130475e-07
+center_2500_sd_015	0.45	Equal independent	mse_after_5	2.22760738649493e-05	4.05129013072233e-07
+center_2500_sd_015	0.45	Equal independent	focus_mse_after_5	2.24758836204692e-05	8.7137388583531e-07
+center_2500_sd_015	0.45	Equal independent	final_mse	2.06386078496678e-05	4.84520914727014e-07
+center_2500_sd_015	0.45	Equal independent	focus_final_mse	2.06703632397724e-05	1.03566651618659e-06
+center_2500_sd_015	0.45	Equal independent	information_gain	0.531394839076713	0.00579436896290797
+center_2500_sd_015	0.15	Equal	detections	10.256	0.151005076292594
+center_2500_sd_015	0.15	Equal	detections_after_5	3.41	0.0861315115073985
+center_2500_sd_015	0.15	Equal	customer_detections	2.58	0.0748492138209829
+center_2500_sd_015	0.15	Equal	customer_inspections	180	0
+center_2500_sd_015	0.15	Equal	false_indications	6.978	0.116817484347586
+center_2500_sd_015	0.15	Equal	mean_squared_error	1.98932192879343e-05	5.11588439154399e-07
+center_2500_sd_015	0.15	Equal	focus_mean_squared_error	2.00541682138616e-05	7.34887425847356e-07
+center_2500_sd_015	0.15	Equal	mse_after_5	2.06253529672228e-05	6.19426524985486e-07
+center_2500_sd_015	0.15	Equal	focus_mse_after_5	2.05697217152161e-05	8.07403646212538e-07
+center_2500_sd_015	0.15	Equal	final_mse	1.6102670912555e-05	6.80594827794845e-07
+center_2500_sd_015	0.15	Equal	focus_final_mse	1.61733201596556e-05	8.23440001110483e-07
+center_2500_sd_015	0.15	Equal	information_gain	0.306945644098121	0.00420805349069277
+center_2500_sd_015	0.15	Fully pooled	detections	10.256	0.151005076292594
+center_2500_sd_015	0.15	Fully pooled	detections_after_5	3.41	0.0861315115073985
+center_2500_sd_015	0.15	Fully pooled	customer_detections	2.58	0.0748492138209829
+center_2500_sd_015	0.15	Fully pooled	customer_inspections	180	0
+center_2500_sd_015	0.15	Fully pooled	false_indications	6.978	0.116817484347586
+center_2500_sd_015	0.15	Fully pooled	mean_squared_error	1.9984456093442e-05	5.43183838271782e-07
+center_2500_sd_015	0.15	Fully pooled	focus_mean_squared_error	2.01389916310642e-05	7.56880797900522e-07
+center_2500_sd_015	0.15	Fully pooled	mse_after_5	2.07069629748161e-05	6.69113446483969e-07
+center_2500_sd_015	0.15	Fully pooled	focus_mse_after_5	2.06279348444038e-05	8.41650483842283e-07
+center_2500_sd_015	0.15	Fully pooled	final_mse	1.62194416337752e-05	7.22550399565506e-07
+center_2500_sd_015	0.15	Fully pooled	focus_final_mse	1.6345562695152e-05	8.64179703411063e-07
+center_2500_sd_015	0.15	Fully pooled	information_gain	0.289415939246372	0.00447068910990663
+center_2500_sd_015	0.15	Separate risk	detections	10.362	0.149621807804683
+center_2500_sd_015	0.15	Separate risk	detections_after_5	3.438	0.0880671541909613
+center_2500_sd_015	0.15	Separate risk	customer_detections	2.618	0.129745210467587
+center_2500_sd_015	0.15	Separate risk	customer_inspections	177.524	4.94040586066938
+center_2500_sd_015	0.15	Separate risk	false_indications	6.946	0.117241883807099
+center_2500_sd_015	0.15	Separate risk	mean_squared_error	2.27161421792529e-05	3.48467850528204e-07
+center_2500_sd_015	0.15	Separate risk	focus_mean_squared_error	2.28154206228942e-05	7.42870301807683e-07
+center_2500_sd_015	0.15	Separate risk	mse_after_5	2.29183188545026e-05	3.65523400871965e-07
+center_2500_sd_015	0.15	Separate risk	focus_mse_after_5	2.28972184118955e-05	7.68876935230246e-07
+center_2500_sd_015	0.15	Separate risk	final_mse	2.16893184762316e-05	3.95023081842328e-07
+center_2500_sd_015	0.15	Separate risk	focus_final_mse	2.14918667440776e-05	8.5617226539232e-07
+center_2500_sd_015	0.15	Separate risk	information_gain	0.331275985831192	0.00383010851941343
+center_2500_sd_015	0.15	Hierarchical risk	detections	10.392	0.151772004938216
+center_2500_sd_015	0.15	Hierarchical risk	detections_after_5	3.43	0.0877359401293493
+center_2500_sd_015	0.15	Hierarchical risk	customer_detections	2.63	0.129753118434537
+center_2500_sd_015	0.15	Hierarchical risk	customer_inspections	177.78	4.9229786346555
+center_2500_sd_015	0.15	Hierarchical risk	false_indications	6.966	0.116088936951654
+center_2500_sd_015	0.15	Hierarchical risk	mean_squared_error	1.98152940680504e-05	5.07695333459703e-07
+center_2500_sd_015	0.15	Hierarchical risk	focus_mean_squared_error	1.98137918189009e-05	7.22780332400855e-07
+center_2500_sd_015	0.15	Hierarchical risk	mse_after_5	2.07672230597429e-05	6.37006671952587e-07
+center_2500_sd_015	0.15	Hierarchical risk	focus_mse_after_5	2.07816817648909e-05	8.45069357175757e-07
+center_2500_sd_015	0.15	Hierarchical risk	final_mse	1.5995996075231e-05	6.73009377486275e-07
+center_2500_sd_015	0.15	Hierarchical risk	focus_final_mse	1.57042526223283e-05	8.32550691597538e-07
+center_2500_sd_015	0.15	Hierarchical risk	information_gain	0.305213688500977	0.00433412247007975
+center_2500_sd_015	0.15	Equal independent	detections	10.256	0.151005076292594
+center_2500_sd_015	0.15	Equal independent	detections_after_5	3.41	0.0861315115073985
+center_2500_sd_015	0.15	Equal independent	customer_detections	2.58	0.0748492138209829
+center_2500_sd_015	0.15	Equal independent	customer_inspections	180	0
+center_2500_sd_015	0.15	Equal independent	false_indications	6.978	0.116817484347586
+center_2500_sd_015	0.15	Equal independent	mean_squared_error	2.23539584341101e-05	3.4829286243855e-07
+center_2500_sd_015	0.15	Equal independent	focus_mean_squared_error	2.26497056602756e-05	7.40366157248827e-07
+center_2500_sd_015	0.15	Equal independent	mse_after_5	2.27765882808394e-05	3.6631246887551e-07
+center_2500_sd_015	0.15	Equal independent	focus_mse_after_5	2.29494147201165e-05	7.74871929220009e-07
+center_2500_sd_015	0.15	Equal independent	final_mse	2.06839229543288e-05	4.01747472872156e-07
+center_2500_sd_015	0.15	Equal independent	focus_final_mse	2.0730763245733e-05	8.59150654781867e-07
+center_2500_sd_015	0.15	Equal independent	information_gain	0.360977357962087	0.00429327638262372
+center_3500_sd_015	0.45	Equal	detections	7.12	0.117604684105043
+center_3500_sd_015	0.45	Equal	detections_after_5	2.41	0.0719315528582081
+center_3500_sd_015	0.45	Equal	customer_detections	1.756	0.0615182655313686
+center_3500_sd_015	0.45	Equal	customer_inspections	180	0
+center_3500_sd_015	0.45	Equal	false_indications	7.142	0.122710177145786
+center_3500_sd_015	0.45	Equal	mean_squared_error	6.9877535959859e-06	2.07933204491727e-07
+center_3500_sd_015	0.45	Equal	focus_mean_squared_error	7.17287632778844e-06	3.68869621977622e-07
+center_3500_sd_015	0.45	Equal	mse_after_5	6.63937183681985e-06	2.31375119556816e-07
+center_3500_sd_015	0.45	Equal	focus_mse_after_5	7.10351020618345e-06	4.43957219272582e-07
+center_3500_sd_015	0.45	Equal	final_mse	9.09676506728436e-06	3.24034613357302e-07
+center_3500_sd_015	0.45	Equal	focus_final_mse	9.37439358308229e-06	5.49624131685109e-07
+center_3500_sd_015	0.45	Equal	information_gain	0.457066202184376	0.00535867183405482
+center_3500_sd_015	0.45	Fully pooled	detections	7.12	0.117604684105043
+center_3500_sd_015	0.45	Fully pooled	detections_after_5	2.41	0.0719315528582081
+center_3500_sd_015	0.45	Fully pooled	customer_detections	1.756	0.0615182655313686
+center_3500_sd_015	0.45	Fully pooled	customer_inspections	180	0
+center_3500_sd_015	0.45	Fully pooled	false_indications	7.142	0.122710177145786
+center_3500_sd_015	0.45	Fully pooled	mean_squared_error	1.07221526949491e-05	3.42476305256093e-07
+center_3500_sd_015	0.45	Fully pooled	focus_mean_squared_error	1.0928419457564e-05	5.2932053251857e-07
+center_3500_sd_015	0.45	Fully pooled	mse_after_5	1.05155210655834e-05	4.2813897989331e-07
+center_3500_sd_015	0.45	Fully pooled	focus_mse_after_5	1.1165710758839e-05	6.51963360432923e-07
+center_3500_sd_015	0.45	Fully pooled	final_mse	1.38458647572813e-05	5.55206282483643e-07
+center_3500_sd_015	0.45	Fully pooled	focus_final_mse	1.3968467999466e-05	8.09988647527906e-07
+center_3500_sd_015	0.45	Fully pooled	information_gain	0.37620586157222	0.00633034465023859
+center_3500_sd_015	0.45	Separate risk	detections	7.426	0.122044408619775
+center_3500_sd_015	0.45	Separate risk	detections_after_5	2.49	0.0710344408267364
+center_3500_sd_015	0.45	Separate risk	customer_detections	1.712	0.0872314774684152
+center_3500_sd_015	0.45	Separate risk	customer_inspections	171.116	4.4663988318387
+center_3500_sd_015	0.45	Separate risk	false_indications	7.188	0.123059332024828
+center_3500_sd_015	0.45	Separate risk	mean_squared_error	6.22059790199461e-06	1.76478319599307e-07
+center_3500_sd_015	0.45	Separate risk	focus_mean_squared_error	5.96999376817229e-06	3.20672460977917e-07
+center_3500_sd_015	0.45	Separate risk	mse_after_5	5.93678087657775e-06	1.93973091597916e-07
+center_3500_sd_015	0.45	Separate risk	focus_mse_after_5	5.80329190576649e-06	3.64172101733106e-07
+center_3500_sd_015	0.45	Separate risk	final_mse	7.78885255464128e-06	2.45350261322704e-07
+center_3500_sd_015	0.45	Separate risk	focus_final_mse	7.74979017110372e-06	4.68785917694862e-07
+center_3500_sd_015	0.45	Separate risk	information_gain	0.433088621328716	0.00480946273067077
+center_3500_sd_015	0.45	Hierarchical risk	detections	7.434	0.12119680412726
+center_3500_sd_015	0.45	Hierarchical risk	detections_after_5	2.488	0.0707511374247354
+center_3500_sd_015	0.45	Hierarchical risk	customer_detections	1.706	0.0869842544432156
+center_3500_sd_015	0.45	Hierarchical risk	customer_inspections	170.592	4.39927884780693
+center_3500_sd_015	0.45	Hierarchical risk	false_indications	7.208	0.123871547663865
+center_3500_sd_015	0.45	Hierarchical risk	mean_squared_error	6.8696092697945e-06	2.05168232543962e-07
+center_3500_sd_015	0.45	Hierarchical risk	focus_mean_squared_error	6.75484537454425e-06	3.4661816569354e-07
+center_3500_sd_015	0.45	Hierarchical risk	mse_after_5	6.58745735150527e-06	2.24250756734217e-07
+center_3500_sd_015	0.45	Hierarchical risk	focus_mse_after_5	6.67096070552774e-06	4.12966934854235e-07
+center_3500_sd_015	0.45	Hierarchical risk	final_mse	8.71072459911929e-06	3.08722420221586e-07
+center_3500_sd_015	0.45	Hierarchical risk	focus_final_mse	8.75438804432494e-06	5.16963363393595e-07
+center_3500_sd_015	0.45	Hierarchical risk	information_gain	0.434714269345616	0.00493795855547389
+center_3500_sd_015	0.45	Equal independent	detections	7.12	0.117604684105043
+center_3500_sd_015	0.45	Equal independent	detections_after_5	2.41	0.0719315528582081
+center_3500_sd_015	0.45	Equal independent	customer_detections	1.756	0.0615182655313686
+center_3500_sd_015	0.45	Equal independent	customer_inspections	180	0
+center_3500_sd_015	0.45	Equal independent	false_indications	7.142	0.122710177145786
+center_3500_sd_015	0.45	Equal independent	mean_squared_error	6.35395394818049e-06	1.78912182372644e-07
+center_3500_sd_015	0.45	Equal independent	focus_mean_squared_error	6.40752608880126e-06	3.28115419795823e-07
+center_3500_sd_015	0.45	Equal independent	mse_after_5	5.98079995229837e-06	1.91394494395468e-07
+center_3500_sd_015	0.45	Equal independent	focus_mse_after_5	6.24749857197918e-06	3.91459037265339e-07
+center_3500_sd_015	0.45	Equal independent	final_mse	8.2110827806552e-06	2.6003478158914e-07
+center_3500_sd_015	0.45	Equal independent	focus_final_mse	8.27304481218412e-06	4.70380555142592e-07
+center_3500_sd_015	0.45	Equal independent	information_gain	0.466333348702901	0.00558266775851601
+center_3500_sd_015	0.15	Equal	detections	7.12	0.117604684105043
+center_3500_sd_015	0.15	Equal	detections_after_5	2.41	0.0719315528582081
+center_3500_sd_015	0.15	Equal	customer_detections	1.756	0.0615182655313686
+center_3500_sd_015	0.15	Equal	customer_inspections	180	0
+center_3500_sd_015	0.15	Equal	false_indications	7.142	0.122710177145786
+center_3500_sd_015	0.15	Equal	mean_squared_error	6.68211441156962e-06	2.08315553885175e-07
+center_3500_sd_015	0.15	Equal	focus_mean_squared_error	6.91286055694746e-06	3.75960505591671e-07
+center_3500_sd_015	0.15	Equal	mse_after_5	6.44884213067431e-06	2.36755767498303e-07
+center_3500_sd_015	0.15	Equal	focus_mse_after_5	6.94562296231099e-06	4.36073007576941e-07
+center_3500_sd_015	0.15	Equal	final_mse	8.38129056260257e-06	3.25865167222172e-07
+center_3500_sd_015	0.15	Equal	focus_final_mse	8.608380961799e-06	5.3515919955278e-07
+center_3500_sd_015	0.15	Equal	information_gain	0.279648438462609	0.00435796869151325
+center_3500_sd_015	0.15	Fully pooled	detections	7.12	0.117604684105043
+center_3500_sd_015	0.15	Fully pooled	detections_after_5	2.41	0.0719315528582081
+center_3500_sd_015	0.15	Fully pooled	customer_detections	1.756	0.0615182655313686
+center_3500_sd_015	0.15	Fully pooled	customer_inspections	180	0
+center_3500_sd_015	0.15	Fully pooled	false_indications	7.142	0.122710177145786
+center_3500_sd_015	0.15	Fully pooled	mean_squared_error	7.32086800043202e-06	2.29559928314316e-07
+center_3500_sd_015	0.15	Fully pooled	focus_mean_squared_error	7.54458643340369e-06	4.03848337212924e-07
+center_3500_sd_015	0.15	Fully pooled	mse_after_5	7.06645415437341e-06	2.67403069375279e-07
+center_3500_sd_015	0.15	Fully pooled	focus_mse_after_5	7.58418803182105e-06	4.70654594891791e-07
+center_3500_sd_015	0.15	Fully pooled	final_mse	9.32001071789241e-06	3.65365526278968e-07
+center_3500_sd_015	0.15	Fully pooled	focus_final_mse	9.49646838705914e-06	5.88904392529031e-07
+center_3500_sd_015	0.15	Fully pooled	information_gain	0.265992663872638	0.00460650932165918
+center_3500_sd_015	0.15	Separate risk	detections	7.432	0.121689641044236
+center_3500_sd_015	0.15	Separate risk	detections_after_5	2.482	0.0706919139179776
+center_3500_sd_015	0.15	Separate risk	customer_detections	1.714	0.0871757260619541
+center_3500_sd_015	0.15	Separate risk	customer_inspections	171.712	4.46066330788287
+center_3500_sd_015	0.15	Separate risk	false_indications	7.158	0.12168684141989
+center_3500_sd_015	0.15	Separate risk	mean_squared_error	4.90384517343923e-06	1.47783548904635e-07
+center_3500_sd_015	0.15	Separate risk	focus_mean_squared_error	4.8587473908186e-06	2.7993928826855e-07
+center_3500_sd_015	0.15	Separate risk	mse_after_5	4.76792311896401e-06	1.55418529437022e-07
+center_3500_sd_015	0.15	Separate risk	focus_mse_after_5	4.80589663851718e-06	3.05049656429961e-07
+center_3500_sd_015	0.15	Separate risk	final_mse	5.57586857839312e-06	1.80094393985615e-07
+center_3500_sd_015	0.15	Separate risk	focus_final_mse	5.60998762002763e-06	3.36953224099624e-07
+center_3500_sd_015	0.15	Separate risk	information_gain	0.297166533782223	0.00361268866125079
+center_3500_sd_015	0.15	Hierarchical risk	detections	7.458	0.121350417583523
+center_3500_sd_015	0.15	Hierarchical risk	detections_after_5	2.492	0.0711477054583208
+center_3500_sd_015	0.15	Hierarchical risk	customer_detections	1.708	0.0866977797294718
+center_3500_sd_015	0.15	Hierarchical risk	customer_inspections	169.992	4.3910201534468
+center_3500_sd_015	0.15	Hierarchical risk	false_indications	7.19	0.122481850113453
+center_3500_sd_015	0.15	Hierarchical risk	mean_squared_error	6.76778989506115e-06	2.10167349970737e-07
+center_3500_sd_015	0.15	Hierarchical risk	focus_mean_squared_error	6.80502864959313e-06	3.54532957884957e-07
+center_3500_sd_015	0.15	Hierarchical risk	mse_after_5	6.5245608233532e-06	2.30105760384738e-07
+center_3500_sd_015	0.15	Hierarchical risk	focus_mse_after_5	6.76419602548831e-06	4.13495194883179e-07
+center_3500_sd_015	0.15	Hierarchical risk	final_mse	8.40689444401144e-06	3.2458930938832e-07
+center_3500_sd_015	0.15	Hierarchical risk	focus_final_mse	8.33877406988799e-06	5.0273816516884e-07
+center_3500_sd_015	0.15	Hierarchical risk	information_gain	0.279322508308779	0.00427648885293852
+center_3500_sd_015	0.15	Equal independent	detections	7.12	0.117604684105043
+center_3500_sd_015	0.15	Equal independent	detections_after_5	2.41	0.0719315528582081
+center_3500_sd_015	0.15	Equal independent	customer_detections	1.756	0.0615182655313686
+center_3500_sd_015	0.15	Equal independent	customer_inspections	180	0
+center_3500_sd_015	0.15	Equal independent	false_indications	7.142	0.122710177145786
+center_3500_sd_015	0.15	Equal independent	mean_squared_error	4.90289346262937e-06	1.4697299338367e-07
+center_3500_sd_015	0.15	Equal independent	focus_mean_squared_error	5.0437060727119e-06	2.83650136294569e-07
+center_3500_sd_015	0.15	Equal independent	mse_after_5	4.75195956745624e-06	1.53946775479223e-07
+center_3500_sd_015	0.15	Equal independent	focus_mse_after_5	5.02940991210643e-06	3.21310225303455e-07
+center_3500_sd_015	0.15	Equal independent	final_mse	5.65039354544974e-06	1.85371224072901e-07
+center_3500_sd_015	0.15	Equal independent	focus_final_mse	5.79388800695749e-06	3.37735997376756e-07
+center_3500_sd_015	0.15	Equal independent	information_gain	0.311257463861524	0.00395578302746713
+center_5000_sd_015	0.45	Equal	detections	4.288	0.0939135320547897
+center_5000_sd_015	0.45	Equal	detections_after_5	1.392	0.0545768197911626
+center_5000_sd_015	0.45	Equal	customer_detections	1.13	0.0473992973236265
+center_5000_sd_015	0.45	Equal	customer_inspections	180	0
+center_5000_sd_015	0.45	Equal	false_indications	7.206	0.115454699233727
+center_5000_sd_015	0.45	Equal	mean_squared_error	1.87968424607746e-05	4.71155164054605e-07
+center_5000_sd_015	0.45	Equal	focus_mean_squared_error	1.90611470787764e-05	7.0341226589025e-07
+center_5000_sd_015	0.45	Equal	mse_after_5	1.94991564723871e-05	5.77241288833831e-07
+center_5000_sd_015	0.45	Equal	focus_mse_after_5	1.96436252844222e-05	8.53709291708545e-07
+center_5000_sd_015	0.45	Equal	final_mse	1.54119392660779e-05	5.99324612853343e-07
+center_5000_sd_015	0.45	Equal	focus_final_mse	1.55566568377619e-05	8.47091666855609e-07
+center_5000_sd_015	0.45	Equal	information_gain	0.388626588570256	0.00496464582811976
+center_5000_sd_015	0.45	Fully pooled	detections	4.288	0.0939135320547897
+center_5000_sd_015	0.45	Fully pooled	detections_after_5	1.392	0.0545768197911626
+center_5000_sd_015	0.45	Fully pooled	customer_detections	1.13	0.0473992973236265
+center_5000_sd_015	0.45	Fully pooled	customer_inspections	180	0
+center_5000_sd_015	0.45	Fully pooled	false_indications	7.206	0.115454699233727
+center_5000_sd_015	0.45	Fully pooled	mean_squared_error	1.82238953924448e-05	6.76239522315086e-07
+center_5000_sd_015	0.45	Fully pooled	focus_mean_squared_error	1.87186814734353e-05	8.03604724248406e-07
+center_5000_sd_015	0.45	Fully pooled	mse_after_5	1.92024786859489e-05	9.10923387752779e-07
+center_5000_sd_015	0.45	Fully pooled	focus_mse_after_5	1.99174799428642e-05	1.07141237258259e-06
+center_5000_sd_015	0.45	Fully pooled	final_mse	1.42456489812716e-05	8.14016940487621e-07
+center_5000_sd_015	0.45	Fully pooled	focus_final_mse	1.46449063186447e-05	9.09648344633957e-07
+center_5000_sd_015	0.45	Fully pooled	information_gain	0.323778423698678	0.00549253756263169
+center_5000_sd_015	0.45	Separate risk	detections	4.274	0.0993659659560596
+center_5000_sd_015	0.45	Separate risk	detections_after_5	1.372	0.0530741531393852
+center_5000_sd_015	0.45	Separate risk	customer_detections	1.022	0.0566520158670776
+center_5000_sd_015	0.45	Separate risk	customer_inspections	174.84	4.00006773489744
+center_5000_sd_015	0.45	Separate risk	false_indications	7.136	0.118351265494241
+center_5000_sd_015	0.45	Separate risk	mean_squared_error	2.04962279666527e-05	3.60299549085287e-07
+center_5000_sd_015	0.45	Separate risk	focus_mean_squared_error	2.04680103152812e-05	6.9749118416085e-07
+center_5000_sd_015	0.45	Separate risk	mse_after_5	2.13183549346024e-05	4.17380167672372e-07
+center_5000_sd_015	0.45	Separate risk	focus_mse_after_5	2.06705449448669e-05	7.80832959710623e-07
+center_5000_sd_015	0.45	Separate risk	final_mse	1.75222396673656e-05	4.53967861788855e-07
+center_5000_sd_015	0.45	Separate risk	focus_final_mse	1.77003200106114e-05	8.90024588736429e-07
+center_5000_sd_015	0.45	Separate risk	information_gain	0.379508164443098	0.00437079214159507
+center_5000_sd_015	0.45	Hierarchical risk	detections	4.252	0.0996234996542821
+center_5000_sd_015	0.45	Hierarchical risk	detections_after_5	1.366	0.0526653137324851
+center_5000_sd_015	0.45	Hierarchical risk	customer_detections	1.044	0.0573647053408076
+center_5000_sd_015	0.45	Hierarchical risk	customer_inspections	176.02	4.06801286346474
+center_5000_sd_015	0.45	Hierarchical risk	false_indications	7.11	0.117607240108132
+center_5000_sd_015	0.45	Hierarchical risk	mean_squared_error	1.82979363807976e-05	4.6545461601386e-07
+center_5000_sd_015	0.45	Hierarchical risk	focus_mean_squared_error	1.84101552248856e-05	6.78711369815169e-07
+center_5000_sd_015	0.45	Hierarchical risk	mse_after_5	1.92625365442142e-05	5.81183448250418e-07
+center_5000_sd_015	0.45	Hierarchical risk	focus_mse_after_5	1.89898510252107e-05	8.03191499207496e-07
+center_5000_sd_015	0.45	Hierarchical risk	final_mse	1.41431542355223e-05	5.99505467394763e-07
+center_5000_sd_015	0.45	Hierarchical risk	focus_final_mse	1.44773141219658e-05	8.46430426863337e-07
+center_5000_sd_015	0.45	Hierarchical risk	information_gain	0.377115420873004	0.00462991141897005
+center_5000_sd_015	0.45	Equal independent	detections	4.288	0.0939135320547897
+center_5000_sd_015	0.45	Equal independent	detections_after_5	1.392	0.0545768197911626
+center_5000_sd_015	0.45	Equal independent	customer_detections	1.13	0.0473992973236265
+center_5000_sd_015	0.45	Equal independent	customer_inspections	180	0
+center_5000_sd_015	0.45	Equal independent	false_indications	7.206	0.115454699233727
+center_5000_sd_015	0.45	Equal independent	mean_squared_error	2.1205022423229e-05	3.64583001249136e-07
+center_5000_sd_015	0.45	Equal independent	focus_mean_squared_error	2.13774554477651e-05	7.34519269731143e-07
+center_5000_sd_015	0.45	Equal independent	mse_after_5	2.16979895249658e-05	4.12088232130229e-07
+center_5000_sd_015	0.45	Equal independent	focus_mse_after_5	2.15323724169498e-05	8.51641407444971e-07
+center_5000_sd_015	0.45	Equal independent	final_mse	1.9237321515913e-05	4.55771894490419e-07
+center_5000_sd_015	0.45	Equal independent	focus_final_mse	1.93581190605714e-05	9.21024568819589e-07
+center_5000_sd_015	0.45	Equal independent	information_gain	0.391881890502707	0.00497789964690543
+center_5000_sd_015	0.15	Equal	detections	4.288	0.0939135320547897
+center_5000_sd_015	0.15	Equal	detections_after_5	1.392	0.0545768197911626
+center_5000_sd_015	0.15	Equal	customer_detections	1.13	0.0473992973236265
+center_5000_sd_015	0.15	Equal	customer_inspections	180	0
+center_5000_sd_015	0.15	Equal	false_indications	7.206	0.115454699233727
+center_5000_sd_015	0.15	Equal	mean_squared_error	1.72143837364124e-05	4.73846382411135e-07
+center_5000_sd_015	0.15	Equal	focus_mean_squared_error	1.77312247700397e-05	6.47496073878066e-07
+center_5000_sd_015	0.15	Equal	mse_after_5	1.8047300402989e-05	5.9353651872952e-07
+center_5000_sd_015	0.15	Equal	focus_mse_after_5	1.86673573580706e-05	7.87348057337421e-07
+center_5000_sd_015	0.15	Equal	final_mse	1.33362727788076e-05	5.89924415742683e-07
+center_5000_sd_015	0.15	Equal	focus_final_mse	1.37756009411084e-05	7.12395228951259e-07
+center_5000_sd_015	0.15	Equal	information_gain	0.236268900315762	0.00370686585833735
+center_5000_sd_015	0.15	Fully pooled	detections	4.288	0.0939135320547897
+center_5000_sd_015	0.15	Fully pooled	detections_after_5	1.392	0.0545768197911626
+center_5000_sd_015	0.15	Fully pooled	customer_detections	1.13	0.0473992973236265
+center_5000_sd_015	0.15	Fully pooled	customer_inspections	180	0
+center_5000_sd_015	0.15	Fully pooled	false_indications	7.206	0.115454699233727
+center_5000_sd_015	0.15	Fully pooled	mean_squared_error	1.71189492834227e-05	5.0616525019613e-07
+center_5000_sd_015	0.15	Fully pooled	focus_mean_squared_error	1.76653678169393e-05	6.70997969359753e-07
+center_5000_sd_015	0.15	Fully pooled	mse_after_5	1.7963911352381e-05	6.45958200333094e-07
+center_5000_sd_015	0.15	Fully pooled	focus_mse_after_5	1.86699000176834e-05	8.31638481204078e-07
+center_5000_sd_015	0.15	Fully pooled	final_mse	1.32171845157469e-05	6.24027142665464e-07
+center_5000_sd_015	0.15	Fully pooled	focus_final_mse	1.36888108453727e-05	7.39200979954896e-07
+center_5000_sd_015	0.15	Fully pooled	information_gain	0.225429387509063	0.00383613127952917
+center_5000_sd_015	0.15	Separate risk	detections	4.246	0.0989066886824762
+center_5000_sd_015	0.15	Separate risk	detections_after_5	1.368	0.0531300065423521
+center_5000_sd_015	0.15	Separate risk	customer_detections	1.006	0.0556607963336584
+center_5000_sd_015	0.15	Separate risk	customer_inspections	173.68	3.98492791666324
+center_5000_sd_015	0.15	Separate risk	false_indications	7.15	0.118130901205566
+center_5000_sd_015	0.15	Separate risk	mean_squared_error	2.00010516584989e-05	3.08478016204472e-07
+center_5000_sd_015	0.15	Separate risk	focus_mean_squared_error	2.02340391824025e-05	6.11558508127382e-07
+center_5000_sd_015	0.15	Separate risk	mse_after_5	2.06373939155618e-05	3.39158233903003e-07
+center_5000_sd_015	0.15	Separate risk	focus_mse_after_5	2.05048365394414e-05	6.54268110731543e-07
+center_5000_sd_015	0.15	Separate risk	final_mse	1.75894204796345e-05	3.54596867881893e-07
+center_5000_sd_015	0.15	Separate risk	focus_final_mse	1.79729070363948e-05	7.03863450567502e-07
+center_5000_sd_015	0.15	Separate risk	information_gain	0.252657468455241	0.00312068200737786
+center_5000_sd_015	0.15	Hierarchical risk	detections	4.288	0.0998300760701722
+center_5000_sd_015	0.15	Hierarchical risk	detections_after_5	1.37	0.0527614208969976
+center_5000_sd_015	0.15	Hierarchical risk	customer_detections	1.058	0.0590274553149798
+center_5000_sd_015	0.15	Hierarchical risk	customer_inspections	175.384	4.09542012741551
+center_5000_sd_015	0.15	Hierarchical risk	false_indications	7.138	0.11819412719508
+center_5000_sd_015	0.15	Hierarchical risk	mean_squared_error	1.72801815608854e-05	4.81006786764455e-07
+center_5000_sd_015	0.15	Hierarchical risk	focus_mean_squared_error	1.77317472561235e-05	6.48040240846854e-07
+center_5000_sd_015	0.15	Hierarchical risk	mse_after_5	1.82002822490769e-05	6.09189604012257e-07
+center_5000_sd_015	0.15	Hierarchical risk	focus_mse_after_5	1.86173332080505e-05	7.7841141911609e-07
+center_5000_sd_015	0.15	Hierarchical risk	final_mse	1.33363296420831e-05	6.22947122761288e-07
+center_5000_sd_015	0.15	Hierarchical risk	focus_final_mse	1.38713540321458e-05	7.64908923116532e-07
+center_5000_sd_015	0.15	Hierarchical risk	information_gain	0.237302827039031	0.00377962795275638
+center_5000_sd_015	0.15	Equal independent	detections	4.288	0.0939135320547897
+center_5000_sd_015	0.15	Equal independent	detections_after_5	1.392	0.0545768197911626
+center_5000_sd_015	0.15	Equal independent	customer_detections	1.13	0.0473992973236265
+center_5000_sd_015	0.15	Equal independent	customer_inspections	180	0
+center_5000_sd_015	0.15	Equal independent	false_indications	7.206	0.115454699233727
+center_5000_sd_015	0.15	Equal independent	mean_squared_error	2.03076729554705e-05	3.09315155883099e-07
+center_5000_sd_015	0.15	Equal independent	focus_mean_squared_error	2.06803447976201e-05	6.27430278794475e-07
+center_5000_sd_015	0.15	Equal independent	mse_after_5	2.07793108917779e-05	3.34978090246936e-07
+center_5000_sd_015	0.15	Equal independent	focus_mse_after_5	2.0918419141799e-05	6.88230753018584e-07
+center_5000_sd_015	0.15	Equal independent	final_mse	1.8413850676149e-05	3.52443733061079e-07
+center_5000_sd_015	0.15	Equal independent	focus_final_mse	1.87829548961908e-05	7.16896361792238e-07
+center_5000_sd_015	0.15	Equal independent	information_gain	0.258250208349397	0.00342965977063824
+center_2500_sd_030	0.45	Equal	detections	10.054	0.161301594563779
+center_2500_sd_030	0.45	Equal	detections_after_5	3.328	0.0856943349240553
+center_2500_sd_030	0.45	Equal	customer_detections	2.422	0.0738290827989475
+center_2500_sd_030	0.45	Equal	customer_inspections	180	0
+center_2500_sd_030	0.45	Equal	false_indications	6.994	0.119635083091092
+center_2500_sd_030	0.45	Equal	mean_squared_error	2.455083075537e-05	5.76837052571669e-07
+center_2500_sd_030	0.45	Equal	focus_mean_squared_error	2.47269116715443e-05	1.05773179569322e-06
+center_2500_sd_030	0.45	Equal	mse_after_5	2.55554301684384e-05	6.70454818993869e-07
+center_2500_sd_030	0.45	Equal	focus_mse_after_5	2.54542764427943e-05	1.16865995106963e-06
+center_2500_sd_030	0.45	Equal	final_mse	2.11625655204111e-05	7.00507904146755e-07
+center_2500_sd_030	0.45	Equal	focus_final_mse	2.156835342807e-05	1.1450403317605e-06
+center_2500_sd_030	0.45	Equal	information_gain	0.501332880939561	0.00539352511641112
+center_2500_sd_030	0.45	Fully pooled	detections	10.054	0.161301594563779
+center_2500_sd_030	0.45	Fully pooled	detections_after_5	3.328	0.0856943349240553
+center_2500_sd_030	0.45	Fully pooled	customer_detections	2.422	0.0738290827989475
+center_2500_sd_030	0.45	Fully pooled	customer_inspections	180	0
+center_2500_sd_030	0.45	Fully pooled	false_indications	6.994	0.119635083091092
+center_2500_sd_030	0.45	Fully pooled	mean_squared_error	2.57839410456734e-05	7.27842442351723e-07
+center_2500_sd_030	0.45	Fully pooled	focus_mean_squared_error	2.5523887133977e-05	1.1127161230828e-06
+center_2500_sd_030	0.45	Fully pooled	mse_after_5	2.69902314292924e-05	9.36575951558382e-07
+center_2500_sd_030	0.45	Fully pooled	focus_mse_after_5	2.62534967504774e-05	1.33827280738527e-06
+center_2500_sd_030	0.45	Fully pooled	final_mse	2.30382297696791e-05	9.28779925280937e-07
+center_2500_sd_030	0.45	Fully pooled	focus_final_mse	2.28225810918905e-05	1.30650077836786e-06
+center_2500_sd_030	0.45	Fully pooled	information_gain	0.386710193563643	0.00634898918517466
+center_2500_sd_030	0.45	Separate risk	detections	10.446	0.163129981246744
+center_2500_sd_030	0.45	Separate risk	detections_after_5	3.42	0.0893934134303497
+center_2500_sd_030	0.45	Separate risk	customer_detections	2.468	0.128229628695363
+center_2500_sd_030	0.45	Separate risk	customer_inspections	178.18	4.98420583600149
+center_2500_sd_030	0.45	Separate risk	false_indications	6.958	0.119553578433406
+center_2500_sd_030	0.45	Separate risk	mean_squared_error	2.66479702714148e-05	5.43332837154398e-07
+center_2500_sd_030	0.45	Separate risk	focus_mean_squared_error	2.71948350599605e-05	1.15250015225436e-06
+center_2500_sd_030	0.45	Separate risk	mse_after_5	2.71630628099956e-05	5.80108575563226e-07
+center_2500_sd_030	0.45	Separate risk	focus_mse_after_5	2.75369955875272e-05	1.20788614637994e-06
+center_2500_sd_030	0.45	Separate risk	final_mse	2.48370257737303e-05	6.05934858463409e-07
+center_2500_sd_030	0.45	Separate risk	focus_final_mse	2.55577835166042e-05	1.30020308527698e-06
+center_2500_sd_030	0.45	Separate risk	information_gain	0.480701150224554	0.00516342088781972
+center_2500_sd_030	0.45	Hierarchical risk	detections	10.452	0.161628089385964
+center_2500_sd_030	0.45	Hierarchical risk	detections_after_5	3.42	0.0888537561387243
+center_2500_sd_030	0.45	Hierarchical risk	customer_detections	2.474	0.126659912628005
+center_2500_sd_030	0.45	Hierarchical risk	customer_inspections	178.748	4.95272247474291
+center_2500_sd_030	0.45	Hierarchical risk	false_indications	6.94	0.11864633963092
+center_2500_sd_030	0.45	Hierarchical risk	mean_squared_error	2.4734339913085e-05	5.75332348814606e-07
+center_2500_sd_030	0.45	Hierarchical risk	focus_mean_squared_error	2.50629147786591e-05	1.0829697495653e-06
+center_2500_sd_030	0.45	Hierarchical risk	mse_after_5	2.5667540004806e-05	6.64766167802956e-07
+center_2500_sd_030	0.45	Hierarchical risk	focus_mse_after_5	2.58103853807622e-05	1.19495161256482e-06
+center_2500_sd_030	0.45	Hierarchical risk	final_mse	2.15703248454875e-05	6.88551884518796e-07
+center_2500_sd_030	0.45	Hierarchical risk	focus_final_mse	2.18902361279957e-05	1.15615934958736e-06
+center_2500_sd_030	0.45	Hierarchical risk	information_gain	0.468694107811532	0.00514663029375281
+center_2500_sd_030	0.45	Equal independent	detections	10.054	0.161301594563779
+center_2500_sd_030	0.45	Equal independent	detections_after_5	3.328	0.0856943349240553
+center_2500_sd_030	0.45	Equal independent	customer_detections	2.422	0.0738290827989475
+center_2500_sd_030	0.45	Equal independent	customer_inspections	180	0
+center_2500_sd_030	0.45	Equal independent	false_indications	6.994	0.119635083091092
+center_2500_sd_030	0.45	Equal independent	mean_squared_error	2.60572593746423e-05	5.42415578670588e-07
+center_2500_sd_030	0.45	Equal independent	focus_mean_squared_error	2.64917929707513e-05	1.12623894417763e-06
+center_2500_sd_030	0.45	Equal independent	mse_after_5	2.67520861259791e-05	5.82100265882233e-07
+center_2500_sd_030	0.45	Equal independent	focus_mse_after_5	2.69657218890252e-05	1.19960181271585e-06
+center_2500_sd_030	0.45	Equal independent	final_mse	2.35814913090832e-05	6.1667950085354e-07
+center_2500_sd_030	0.45	Equal independent	focus_final_mse	2.45737628196964e-05	1.27810709678859e-06
+center_2500_sd_030	0.45	Equal independent	information_gain	0.529948041803316	0.0058615653328111
+center_2500_sd_030	0.3	Equal	detections	10.054	0.161301594563779
+center_2500_sd_030	0.3	Equal	detections_after_5	3.328	0.0856943349240553
+center_2500_sd_030	0.3	Equal	customer_detections	2.422	0.0738290827989475
+center_2500_sd_030	0.3	Equal	customer_inspections	180	0
+center_2500_sd_030	0.3	Equal	false_indications	6.994	0.119635083091092
+center_2500_sd_030	0.3	Equal	mean_squared_error	2.47016900192566e-05	5.88259854961265e-07
+center_2500_sd_030	0.3	Equal	focus_mean_squared_error	2.48088972362187e-05	1.03836163430193e-06
+center_2500_sd_030	0.3	Equal	mse_after_5	2.57813699534844e-05	6.92718296524652e-07
+center_2500_sd_030	0.3	Equal	focus_mse_after_5	2.55976303298918e-05	1.15044447899009e-06
+center_2500_sd_030	0.3	Equal	final_mse	2.11029804199415e-05	7.11279244717554e-07
+center_2500_sd_030	0.3	Equal	focus_final_mse	2.1325764396618e-05	1.08970206561493e-06
+center_2500_sd_030	0.3	Equal	information_gain	0.397595481171802	0.00483484746175264
+center_2500_sd_030	0.3	Fully pooled	detections	10.054	0.161301594563779
+center_2500_sd_030	0.3	Fully pooled	detections_after_5	3.328	0.0856943349240553
+center_2500_sd_030	0.3	Fully pooled	customer_detections	2.422	0.0738290827989475
+center_2500_sd_030	0.3	Fully pooled	customer_inspections	180	0
+center_2500_sd_030	0.3	Fully pooled	false_indications	6.994	0.119635083091092
+center_2500_sd_030	0.3	Fully pooled	mean_squared_error	2.54781613808801e-05	6.6964137203263e-07
+center_2500_sd_030	0.3	Fully pooled	focus_mean_squared_error	2.53209451269726e-05	1.07480399513679e-06
+center_2500_sd_030	0.3	Fully pooled	mse_after_5	2.65710994269274e-05	8.34900237683425e-07
+center_2500_sd_030	0.3	Fully pooled	focus_mse_after_5	2.60177876887393e-05	1.24961288087092e-06
+center_2500_sd_030	0.3	Fully pooled	final_mse	2.2483746281096e-05	8.40577180728022e-07
+center_2500_sd_030	0.3	Fully pooled	focus_final_mse	2.23710329079169e-05	1.21044477269568e-06
+center_2500_sd_030	0.3	Fully pooled	information_gain	0.334037667082575	0.00555464708716309
+center_2500_sd_030	0.3	Separate risk	detections	10.444	0.162513227456095
+center_2500_sd_030	0.3	Separate risk	detections_after_5	3.43	0.0890958817920594
+center_2500_sd_030	0.3	Separate risk	customer_detections	2.464	0.127726411020369
+center_2500_sd_030	0.3	Separate risk	customer_inspections	178.052	4.96505570445052
+center_2500_sd_030	0.3	Separate risk	false_indications	6.978	0.11969831817845
+center_2500_sd_030	0.3	Separate risk	mean_squared_error	2.68397978364098e-05	5.3997848250127e-07
+center_2500_sd_030	0.3	Separate risk	focus_mean_squared_error	2.74354702454935e-05	1.13815605175467e-06
+center_2500_sd_030	0.3	Separate risk	mse_after_5	2.73993893442286e-05	5.68469014545859e-07
+center_2500_sd_030	0.3	Separate risk	focus_mse_after_5	2.77845795403542e-05	1.17994650441129e-06
+center_2500_sd_030	0.3	Separate risk	final_mse	2.47585623227212e-05	5.81072131224407e-07
+center_2500_sd_030	0.3	Separate risk	focus_final_mse	2.55711352946983e-05	1.24102234675781e-06
+center_2500_sd_030	0.3	Separate risk	information_gain	0.408566432001025	0.00459133087591203
+center_2500_sd_030	0.3	Hierarchical risk	detections	10.436	0.161840020961348
+center_2500_sd_030	0.3	Hierarchical risk	detections_after_5	3.416	0.0888914584353611
+center_2500_sd_030	0.3	Hierarchical risk	customer_detections	2.5	0.126886565091824
+center_2500_sd_030	0.3	Hierarchical risk	customer_inspections	180.452	4.94485414922566
+center_2500_sd_030	0.3	Hierarchical risk	false_indications	6.92	0.119094782145435
+center_2500_sd_030	0.3	Hierarchical risk	mean_squared_error	2.46299196175854e-05	5.89176960733149e-07
+center_2500_sd_030	0.3	Hierarchical risk	focus_mean_squared_error	2.48907207556428e-05	1.06348866033706e-06
+center_2500_sd_030	0.3	Hierarchical risk	mse_after_5	2.57159240040611e-05	6.92841979261733e-07
+center_2500_sd_030	0.3	Hierarchical risk	focus_mse_after_5	2.58168953929967e-05	1.18841320588736e-06
+center_2500_sd_030	0.3	Hierarchical risk	final_mse	2.11876985874106e-05	7.21973441936749e-07
+center_2500_sd_030	0.3	Hierarchical risk	focus_final_mse	2.13933560266265e-05	1.11911789450825e-06
+center_2500_sd_030	0.3	Hierarchical risk	information_gain	0.385115251605914	0.00475819426440812
+center_2500_sd_030	0.3	Equal independent	detections	10.054	0.161301594563779
+center_2500_sd_030	0.3	Equal independent	detections_after_5	3.328	0.0856943349240553
+center_2500_sd_030	0.3	Equal independent	customer_detections	2.422	0.0738290827989475
+center_2500_sd_030	0.3	Equal independent	customer_inspections	180	0
+center_2500_sd_030	0.3	Equal independent	false_indications	6.994	0.119635083091092
+center_2500_sd_030	0.3	Equal independent	mean_squared_error	2.64022147219388e-05	5.37932053110392e-07
+center_2500_sd_030	0.3	Equal independent	focus_mean_squared_error	2.68886995456379e-05	1.11168049005393e-06
+center_2500_sd_030	0.3	Equal independent	mse_after_5	2.71073148796352e-05	5.69450740047351e-07
+center_2500_sd_030	0.3	Equal independent	focus_mse_after_5	2.73786691167424e-05	1.16607402099827e-06
+center_2500_sd_030	0.3	Equal independent	final_mse	2.38354284797703e-05	5.84567612738952e-07
+center_2500_sd_030	0.3	Equal independent	focus_final_mse	2.4846173841296e-05	1.21427449130867e-06
+center_2500_sd_030	0.3	Equal independent	information_gain	0.4419596862056	0.00509256117659739
+center_3500_sd_030	0.45	Equal	detections	7.202	0.122115586363354
+center_3500_sd_030	0.45	Equal	detections_after_5	2.438	0.0662502089080533
+center_3500_sd_030	0.45	Equal	customer_detections	1.79	0.0664275940441997
+center_3500_sd_030	0.45	Equal	customer_inspections	180	0
+center_3500_sd_030	0.45	Equal	false_indications	7.208	0.122243031365534
+center_3500_sd_030	0.45	Equal	mean_squared_error	1.55489946763356e-05	3.91525883567546e-07
+center_3500_sd_030	0.45	Equal	focus_mean_squared_error	1.65852955833117e-05	7.93049125666244e-07
+center_3500_sd_030	0.45	Equal	mse_after_5	1.54412734263895e-05	4.19354425609257e-07
+center_3500_sd_030	0.45	Equal	focus_mse_after_5	1.6827993601927e-05	8.61474914334034e-07
+center_3500_sd_030	0.45	Equal	final_mse	1.57515782337496e-05	4.49050362633572e-07
+center_3500_sd_030	0.45	Equal	focus_final_mse	1.64519727519531e-05	8.98486247652735e-07
+center_3500_sd_030	0.45	Equal	information_gain	0.453911778408142	0.00513298722306559
+center_3500_sd_030	0.45	Fully pooled	detections	7.202	0.122115586363354
+center_3500_sd_030	0.45	Fully pooled	detections_after_5	2.438	0.0662502089080533
+center_3500_sd_030	0.45	Fully pooled	customer_detections	1.79	0.0664275940441997
+center_3500_sd_030	0.45	Fully pooled	customer_inspections	180	0
+center_3500_sd_030	0.45	Fully pooled	false_indications	7.208	0.122243031365534
+center_3500_sd_030	0.45	Fully pooled	mean_squared_error	1.9616889918868e-05	4.88170181399784e-07
+center_3500_sd_030	0.45	Fully pooled	focus_mean_squared_error	2.13688000663497e-05	1.05568858133304e-06
+center_3500_sd_030	0.45	Fully pooled	mse_after_5	1.90393327765621e-05	5.58280060413856e-07
+center_3500_sd_030	0.45	Fully pooled	focus_mse_after_5	2.07407506384529e-05	1.14778576405314e-06
+center_3500_sd_030	0.45	Fully pooled	final_mse	2.17288091421706e-05	6.58540456218569e-07
+center_3500_sd_030	0.45	Fully pooled	focus_final_mse	2.3751022370855e-05	1.33513058545542e-06
+center_3500_sd_030	0.45	Fully pooled	information_gain	0.360852408346698	0.00594975424070783
+center_3500_sd_030	0.45	Separate risk	detections	7.382	0.134089940802615
+center_3500_sd_030	0.45	Separate risk	detections_after_5	2.464	0.067901614550149
+center_3500_sd_030	0.45	Separate risk	customer_detections	1.824	0.104957515978231
+center_3500_sd_030	0.45	Separate risk	customer_inspections	178.264	4.78270311708895
+center_3500_sd_030	0.45	Separate risk	false_indications	7.328	0.121417941974267
+center_3500_sd_030	0.45	Separate risk	mean_squared_error	1.48138938999735e-05	3.71893129133493e-07
+center_3500_sd_030	0.45	Separate risk	focus_mean_squared_error	1.56093934030413e-05	7.53830112343126e-07
+center_3500_sd_030	0.45	Separate risk	mse_after_5	1.5035633351983e-05	4.01400760883479e-07
+center_3500_sd_030	0.45	Separate risk	focus_mse_after_5	1.62689477937013e-05	8.37440425950573e-07
+center_3500_sd_030	0.45	Separate risk	final_mse	1.47718126632192e-05	4.03323303162514e-07
+center_3500_sd_030	0.45	Separate risk	focus_final_mse	1.491629774783e-05	8.00749829931254e-07
+center_3500_sd_030	0.45	Separate risk	information_gain	0.428235616384162	0.00475212255537886
+center_3500_sd_030	0.45	Hierarchical risk	detections	7.396	0.13188310850377
+center_3500_sd_030	0.45	Hierarchical risk	detections_after_5	2.458	0.0671825795723562
+center_3500_sd_030	0.45	Hierarchical risk	customer_detections	1.824	0.104536614674549
+center_3500_sd_030	0.45	Hierarchical risk	customer_inspections	178.36	4.78301906150136
+center_3500_sd_030	0.45	Hierarchical risk	false_indications	7.336	0.121010309436758
+center_3500_sd_030	0.45	Hierarchical risk	mean_squared_error	1.56563510673109e-05	3.98643048968299e-07
+center_3500_sd_030	0.45	Hierarchical risk	focus_mean_squared_error	1.6736815628176e-05	8.26376191579656e-07
+center_3500_sd_030	0.45	Hierarchical risk	mse_after_5	1.56467806609968e-05	4.25809633569591e-07
+center_3500_sd_030	0.45	Hierarchical risk	focus_mse_after_5	1.70784526863572e-05	9.01286745950722e-07
+center_3500_sd_030	0.45	Hierarchical risk	final_mse	1.60336540388958e-05	4.58122596993805e-07
+center_3500_sd_030	0.45	Hierarchical risk	focus_final_mse	1.65920561203645e-05	9.07788934745536e-07
+center_3500_sd_030	0.45	Hierarchical risk	information_gain	0.421955526889542	0.00473273174607353
+center_3500_sd_030	0.45	Equal independent	detections	7.202	0.122115586363354
+center_3500_sd_030	0.45	Equal independent	detections_after_5	2.438	0.0662502089080533
+center_3500_sd_030	0.45	Equal independent	customer_detections	1.79	0.0664275940441997
+center_3500_sd_030	0.45	Equal independent	customer_inspections	180	0
+center_3500_sd_030	0.45	Equal independent	false_indications	7.208	0.122243031365534
+center_3500_sd_030	0.45	Equal independent	mean_squared_error	1.49317668441909e-05	3.80365211306255e-07
+center_3500_sd_030	0.45	Equal independent	focus_mean_squared_error	1.56215517327364e-05	7.4415891096195e-07
+center_3500_sd_030	0.45	Equal independent	mse_after_5	1.50304148258736e-05	4.03656422768765e-07
+center_3500_sd_030	0.45	Equal independent	focus_mse_after_5	1.61828384489271e-05	8.21045308715093e-07
+center_3500_sd_030	0.45	Equal independent	final_mse	1.46803081295227e-05	4.18226765242959e-07
+center_3500_sd_030	0.45	Equal independent	focus_final_mse	1.481630302642e-05	7.95954906944925e-07
+center_3500_sd_030	0.45	Equal independent	information_gain	0.46955867514011	0.00538343113027324
+center_3500_sd_030	0.3	Equal	detections	7.202	0.122115586363354
+center_3500_sd_030	0.3	Equal	detections_after_5	2.438	0.0662502089080533
+center_3500_sd_030	0.3	Equal	customer_detections	1.79	0.0664275940441997
+center_3500_sd_030	0.3	Equal	customer_inspections	180	0
+center_3500_sd_030	0.3	Equal	false_indications	7.208	0.122243031365534
+center_3500_sd_030	0.3	Equal	mean_squared_error	1.56552812427128e-05	3.93244799884931e-07
+center_3500_sd_030	0.3	Equal	focus_mean_squared_error	1.6811131711531e-05	8.1573192781137e-07
+center_3500_sd_030	0.3	Equal	mse_after_5	1.54791397179729e-05	4.19563165953371e-07
+center_3500_sd_030	0.3	Equal	focus_mse_after_5	1.68116356560706e-05	8.67808808212552e-07
+center_3500_sd_030	0.3	Equal	final_mse	1.5977368982508e-05	4.51411686311958e-07
+center_3500_sd_030	0.3	Equal	focus_final_mse	1.70033357274209e-05	9.27610142450177e-07
+center_3500_sd_030	0.3	Equal	information_gain	0.359831742908948	0.00449241056749729
+center_3500_sd_030	0.3	Fully pooled	detections	7.202	0.122115586363354
+center_3500_sd_030	0.3	Fully pooled	detections_after_5	2.438	0.0662502089080533
+center_3500_sd_030	0.3	Fully pooled	customer_detections	1.79	0.0664275940441997
+center_3500_sd_030	0.3	Fully pooled	customer_inspections	180	0
+center_3500_sd_030	0.3	Fully pooled	false_indications	7.208	0.122243031365534
+center_3500_sd_030	0.3	Fully pooled	mean_squared_error	1.8008113277781e-05	4.49436240964544e-07
+center_3500_sd_030	0.3	Fully pooled	focus_mean_squared_error	1.95810526068041e-05	9.72427927760523e-07
+center_3500_sd_030	0.3	Fully pooled	mse_after_5	1.74827293318346e-05	4.96758643441071e-07
+center_3500_sd_030	0.3	Fully pooled	focus_mse_after_5	1.89872074242755e-05	1.03458549656248e-06
+center_3500_sd_030	0.3	Fully pooled	final_mse	1.96495941531536e-05	5.78489377006044e-07
+center_3500_sd_030	0.3	Fully pooled	focus_final_mse	2.14707707516965e-05	1.19956214674408e-06
+center_3500_sd_030	0.3	Fully pooled	information_gain	0.306451560497599	0.00507771599697181
+center_3500_sd_030	0.3	Separate risk	detections	7.41	0.13347445771279
+center_3500_sd_030	0.3	Separate risk	detections_after_5	2.464	0.067901614550149
+center_3500_sd_030	0.3	Separate risk	customer_detections	1.834	0.104473525042806
+center_3500_sd_030	0.3	Separate risk	customer_inspections	178.768	4.79171006245633
+center_3500_sd_030	0.3	Separate risk	false_indications	7.36	0.120373500236216
+center_3500_sd_030	0.3	Separate risk	mean_squared_error	1.44181864894761e-05	3.66337880365874e-07
+center_3500_sd_030	0.3	Separate risk	focus_mean_squared_error	1.5143105022375e-05	7.39845157274397e-07
+center_3500_sd_030	0.3	Separate risk	mse_after_5	1.46510770695804e-05	3.86379205537441e-07
+center_3500_sd_030	0.3	Separate risk	focus_mse_after_5	1.57377725676597e-05	8.02264799039707e-07
+center_3500_sd_030	0.3	Separate risk	final_mse	1.40562237688821e-05	3.82260728904734e-07
+center_3500_sd_030	0.3	Separate risk	focus_final_mse	1.42410579363906e-05	7.66577875738694e-07
+center_3500_sd_030	0.3	Separate risk	information_gain	0.360269390748443	0.00421129939279308
+center_3500_sd_030	0.3	Hierarchical risk	detections	7.408	0.13150535851682
+center_3500_sd_030	0.3	Hierarchical risk	detections_after_5	2.46	0.0673637569580484
+center_3500_sd_030	0.3	Hierarchical risk	customer_detections	1.85	0.105779859886063
+center_3500_sd_030	0.3	Hierarchical risk	customer_inspections	179.888	4.80280551277971
+center_3500_sd_030	0.3	Hierarchical risk	false_indications	7.33	0.120794796102858
+center_3500_sd_030	0.3	Hierarchical risk	mean_squared_error	1.58650183761356e-05	4.04248989262184e-07
+center_3500_sd_030	0.3	Hierarchical risk	focus_mean_squared_error	1.69607852204325e-05	8.43583052763803e-07
+center_3500_sd_030	0.3	Hierarchical risk	mse_after_5	1.57816807554985e-05	4.31794581882119e-07
+center_3500_sd_030	0.3	Hierarchical risk	focus_mse_after_5	1.7193666202032e-05	9.208571244161e-07
+center_3500_sd_030	0.3	Hierarchical risk	final_mse	1.64135587410464e-05	4.7606825837347e-07
+center_3500_sd_030	0.3	Hierarchical risk	focus_final_mse	1.71319605094754e-05	9.31849744165463e-07
+center_3500_sd_030	0.3	Hierarchical risk	information_gain	0.344192041071914	0.00433018072659105
+center_3500_sd_030	0.3	Equal independent	detections	7.202	0.122115586363354
+center_3500_sd_030	0.3	Equal independent	detections_after_5	2.438	0.0662502089080533
+center_3500_sd_030	0.3	Equal independent	customer_detections	1.79	0.0664275940441997
+center_3500_sd_030	0.3	Equal independent	customer_inspections	180	0
+center_3500_sd_030	0.3	Equal independent	false_indications	7.208	0.122243031365534
+center_3500_sd_030	0.3	Equal independent	mean_squared_error	1.44200018320416e-05	3.67602992843025e-07
+center_3500_sd_030	0.3	Equal independent	focus_mean_squared_error	1.50661141590315e-05	7.22305637281022e-07
+center_3500_sd_030	0.3	Equal independent	mse_after_5	1.4584708702457e-05	3.85130685530549e-07
+center_3500_sd_030	0.3	Equal independent	focus_mse_after_5	1.56122397091728e-05	7.81885342352635e-07
+center_3500_sd_030	0.3	Equal independent	final_mse	1.38682266810206e-05	3.85915919898101e-07
+center_3500_sd_030	0.3	Equal independent	focus_final_mse	1.40344874820867e-05	7.37545044362991e-07
+center_3500_sd_030	0.3	Equal independent	information_gain	0.389085377302488	0.00460021183662828
+center_5000_sd_030	0.45	Equal	detections	4.586	0.105581736138463
+center_5000_sd_030	0.45	Equal	detections_after_5	1.562	0.0579225521199486
+center_5000_sd_030	0.45	Equal	customer_detections	1.156	0.052961664208666
+center_5000_sd_030	0.45	Equal	customer_inspections	180	0
+center_5000_sd_030	0.45	Equal	false_indications	7.338	0.119516024700961
+center_5000_sd_030	0.45	Equal	mean_squared_error	2.22786216552182e-05	5.31467923088332e-07
+center_5000_sd_030	0.45	Equal	focus_mean_squared_error	2.232497516411e-05	9.48091127816189e-07
+center_5000_sd_030	0.45	Equal	mse_after_5	2.33642907961546e-05	6.45765033555073e-07
+center_5000_sd_030	0.45	Equal	focus_mse_after_5	2.3542048639672e-05	1.07550770420162e-06
+center_5000_sd_030	0.45	Equal	final_mse	1.84446420626534e-05	6.19179629921075e-07
+center_5000_sd_030	0.45	Equal	focus_final_mse	1.81519742324842e-05	1.00345364035872e-06
+center_5000_sd_030	0.45	Equal	information_gain	0.393797732925616	0.00468602307397262
+center_5000_sd_030	0.45	Fully pooled	detections	4.586	0.105581736138463
+center_5000_sd_030	0.45	Fully pooled	detections_after_5	1.562	0.0579225521199486
+center_5000_sd_030	0.45	Fully pooled	customer_detections	1.156	0.052961664208666
+center_5000_sd_030	0.45	Fully pooled	customer_inspections	180	0
+center_5000_sd_030	0.45	Fully pooled	false_indications	7.338	0.119516024700961
+center_5000_sd_030	0.45	Fully pooled	mean_squared_error	2.35116577382216e-05	7.041978806187e-07
+center_5000_sd_030	0.45	Fully pooled	focus_mean_squared_error	2.40530944459949e-05	1.11303178196866e-06
+center_5000_sd_030	0.45	Fully pooled	mse_after_5	2.49001617694411e-05	9.36676992658503e-07
+center_5000_sd_030	0.45	Fully pooled	focus_mse_after_5	2.57085688325434e-05	1.37150679464087e-06
+center_5000_sd_030	0.45	Fully pooled	final_mse	1.95347575938058e-05	8.74158369803446e-07
+center_5000_sd_030	0.45	Fully pooled	focus_final_mse	2.01133755997583e-05	1.2813653659484e-06
+center_5000_sd_030	0.45	Fully pooled	information_gain	0.32571224713843	0.00553814181800725
+center_5000_sd_030	0.45	Separate risk	detections	4.808	0.11510329942742
+center_5000_sd_030	0.45	Separate risk	detections_after_5	1.57	0.057904281461937
+center_5000_sd_030	0.45	Separate risk	customer_detections	1.202	0.0760918651623664
+center_5000_sd_030	0.45	Separate risk	customer_inspections	178	4.37634743063977
+center_5000_sd_030	0.45	Separate risk	false_indications	7.292	0.120741994593915
+center_5000_sd_030	0.45	Separate risk	mean_squared_error	2.31627267740751e-05	4.74618390860278e-07
+center_5000_sd_030	0.45	Separate risk	focus_mean_squared_error	2.37489918331971e-05	9.69858984768759e-07
+center_5000_sd_030	0.45	Separate risk	mse_after_5	2.39992605545831e-05	5.30704715648837e-07
+center_5000_sd_030	0.45	Separate risk	focus_mse_after_5	2.50080043297932e-05	1.07717540359465e-06
+center_5000_sd_030	0.45	Separate risk	final_mse	2.04314175285243e-05	5.04893871796033e-07
+center_5000_sd_030	0.45	Separate risk	focus_final_mse	2.08734860228559e-05	1.01955274673113e-06
+center_5000_sd_030	0.45	Separate risk	information_gain	0.381415857146651	0.00430439501934167
+center_5000_sd_030	0.45	Hierarchical risk	detections	4.816	0.115442374732018
+center_5000_sd_030	0.45	Hierarchical risk	detections_after_5	1.578	0.0580911453005073
+center_5000_sd_030	0.45	Hierarchical risk	customer_detections	1.19	0.0752537457705927
+center_5000_sd_030	0.45	Hierarchical risk	customer_inspections	177.172	4.35294809827691
+center_5000_sd_030	0.45	Hierarchical risk	false_indications	7.27	0.121159230429367
+center_5000_sd_030	0.45	Hierarchical risk	mean_squared_error	2.18706820656194e-05	5.10730639554421e-07
+center_5000_sd_030	0.45	Hierarchical risk	focus_mean_squared_error	2.24948384456134e-05	9.66466093849216e-07
+center_5000_sd_030	0.45	Hierarchical risk	mse_after_5	2.29533835604542e-05	6.22640798109579e-07
+center_5000_sd_030	0.45	Hierarchical risk	focus_mse_after_5	2.39571541187168e-05	1.11766503465117e-06
+center_5000_sd_030	0.45	Hierarchical risk	final_mse	1.84604609493937e-05	6.06497768100904e-07
+center_5000_sd_030	0.45	Hierarchical risk	focus_final_mse	1.87693724418068e-05	9.75355759786342e-07
+center_5000_sd_030	0.45	Hierarchical risk	information_gain	0.378368395969145	0.00451976665125462
+center_5000_sd_030	0.45	Equal independent	detections	4.586	0.105581736138463
+center_5000_sd_030	0.45	Equal independent	detections_after_5	1.562	0.0579225521199486
+center_5000_sd_030	0.45	Equal independent	customer_detections	1.156	0.052961664208666
+center_5000_sd_030	0.45	Equal independent	customer_inspections	180	0
+center_5000_sd_030	0.45	Equal independent	false_indications	7.338	0.119516024700961
+center_5000_sd_030	0.45	Equal independent	mean_squared_error	2.37169014978897e-05	4.92308426495113e-07
+center_5000_sd_030	0.45	Equal independent	focus_mean_squared_error	2.35596406320976e-05	9.7426935384854e-07
+center_5000_sd_030	0.45	Equal independent	mse_after_5	2.43781507157162e-05	5.45572962055346e-07
+center_5000_sd_030	0.45	Equal independent	focus_mse_after_5	2.42839981271395e-05	1.05387515808085e-06
+center_5000_sd_030	0.45	Equal independent	final_mse	2.13763856747094e-05	5.407860629518e-07
+center_5000_sd_030	0.45	Equal independent	focus_final_mse	2.08350480702962e-05	1.07653601450708e-06
+center_5000_sd_030	0.45	Equal independent	information_gain	0.398909029735158	0.00460689113003838
+center_5000_sd_030	0.3	Equal	detections	4.586	0.105581736138463
+center_5000_sd_030	0.3	Equal	detections_after_5	1.562	0.0579225521199486
+center_5000_sd_030	0.3	Equal	customer_detections	1.156	0.052961664208666
+center_5000_sd_030	0.3	Equal	customer_inspections	180	0
+center_5000_sd_030	0.3	Equal	false_indications	7.338	0.119516024700961
+center_5000_sd_030	0.3	Equal	mean_squared_error	2.16863262506655e-05	5.32704575815071e-07
+center_5000_sd_030	0.3	Equal	focus_mean_squared_error	2.20446009792577e-05	9.49518228462523e-07
+center_5000_sd_030	0.3	Equal	mse_after_5	2.28485219384633e-05	6.52788291549888e-07
+center_5000_sd_030	0.3	Equal	focus_mse_after_5	2.33662548211858e-05	1.08041497121125e-06
+center_5000_sd_030	0.3	Equal	final_mse	1.76439499354444e-05	6.14597757962795e-07
+center_5000_sd_030	0.3	Equal	focus_final_mse	1.7780418822872e-05	9.69747112731757e-07
+center_5000_sd_030	0.3	Equal	information_gain	0.314685193261397	0.00413575206575038
+center_5000_sd_030	0.3	Fully pooled	detections	4.586	0.105581736138463
+center_5000_sd_030	0.3	Fully pooled	detections_after_5	1.562	0.0579225521199486
+center_5000_sd_030	0.3	Fully pooled	customer_detections	1.156	0.052961664208666
+center_5000_sd_030	0.3	Fully pooled	customer_inspections	180	0
+center_5000_sd_030	0.3	Fully pooled	false_indications	7.338	0.119516024700961
+center_5000_sd_030	0.3	Fully pooled	mean_squared_error	2.2435527032548e-05	6.26332221878887e-07
+center_5000_sd_030	0.3	Fully pooled	focus_mean_squared_error	2.30499124321119e-05	1.04926689121256e-06
+center_5000_sd_030	0.3	Fully pooled	mse_after_5	2.36809614448793e-05	8.09728065879496e-07
+center_5000_sd_030	0.3	Fully pooled	focus_mse_after_5	2.45366310145307e-05	1.25063021685339e-06
+center_5000_sd_030	0.3	Fully pooled	final_mse	1.85540431837884e-05	7.64314698730678e-07
+center_5000_sd_030	0.3	Fully pooled	focus_final_mse	1.91700384527055e-05	1.16972718817934e-06
+center_5000_sd_030	0.3	Fully pooled	information_gain	0.275410673986043	0.00467490178874696
+center_5000_sd_030	0.3	Separate risk	detections	4.816	0.114115435701445
+center_5000_sd_030	0.3	Separate risk	detections_after_5	1.578	0.0580221089780484
+center_5000_sd_030	0.3	Separate risk	customer_detections	1.178	0.0732623145516642
+center_5000_sd_030	0.3	Separate risk	customer_inspections	177.02	4.31090140711705
+center_5000_sd_030	0.3	Separate risk	false_indications	7.31	0.120967210979937
+center_5000_sd_030	0.3	Separate risk	mean_squared_error	2.28784426884007e-05	4.69178808304055e-07
+center_5000_sd_030	0.3	Separate risk	focus_mean_squared_error	2.35885334286103e-05	9.63070799106352e-07
+center_5000_sd_030	0.3	Separate risk	mse_after_5	2.36236035275753e-05	5.09564501687922e-07
+center_5000_sd_030	0.3	Separate risk	focus_mse_after_5	2.46356792879275e-05	1.04066428813741e-06
+center_5000_sd_030	0.3	Separate risk	final_mse	2.04192098022599e-05	4.772422807286e-07
+center_5000_sd_030	0.3	Separate risk	focus_final_mse	2.09916868788535e-05	9.55727416809585e-07
+center_5000_sd_030	0.3	Separate risk	information_gain	0.317109820923158	0.00373206658362847
+center_5000_sd_030	0.3	Hierarchical risk	detections	4.796	0.115687229503261
+center_5000_sd_030	0.3	Hierarchical risk	detections_after_5	1.574	0.0580326077919497
+center_5000_sd_030	0.3	Hierarchical risk	customer_detections	1.198	0.0764282313618353
+center_5000_sd_030	0.3	Hierarchical risk	customer_inspections	176.808	4.34524943556923
+center_5000_sd_030	0.3	Hierarchical risk	false_indications	7.298	0.119695639403382
+center_5000_sd_030	0.3	Hierarchical risk	mean_squared_error	2.14484287297741e-05	5.17435204167554e-07
+center_5000_sd_030	0.3	Hierarchical risk	focus_mean_squared_error	2.2128961783984e-05	9.7402969606725e-07
+center_5000_sd_030	0.3	Hierarchical risk	mse_after_5	2.24993179127565e-05	6.34099496085121e-07
+center_5000_sd_030	0.3	Hierarchical risk	focus_mse_after_5	2.35558964285404e-05	1.1276326842955e-06
+center_5000_sd_030	0.3	Hierarchical risk	final_mse	1.81799687021922e-05	6.25280334073848e-07
+center_5000_sd_030	0.3	Hierarchical risk	focus_final_mse	1.85855679636734e-05	9.77270955941358e-07
+center_5000_sd_030	0.3	Hierarchical risk	information_gain	0.306116024389305	0.00403897013370954
+center_5000_sd_030	0.3	Equal independent	detections	4.586	0.105581736138463
+center_5000_sd_030	0.3	Equal independent	detections_after_5	1.562	0.0579225521199486
+center_5000_sd_030	0.3	Equal independent	customer_detections	1.156	0.052961664208666
+center_5000_sd_030	0.3	Equal independent	customer_inspections	180	0
+center_5000_sd_030	0.3	Equal independent	false_indications	7.338	0.119516024700961
+center_5000_sd_030	0.3	Equal independent	mean_squared_error	2.3185839326698e-05	4.78569886084181e-07
+center_5000_sd_030	0.3	Equal independent	focus_mean_squared_error	2.32647078672342e-05	9.56679980175891e-07
+center_5000_sd_030	0.3	Equal independent	mse_after_5	2.38292563062499e-05	5.18706830307838e-07
+center_5000_sd_030	0.3	Equal independent	focus_mse_after_5	2.39694392228571e-05	1.01740068604379e-06
+center_5000_sd_030	0.3	Equal independent	final_mse	2.08640581818673e-05	4.98252747083946e-07
+center_5000_sd_030	0.3	Equal independent	focus_final_mse	2.06115527507326e-05	1.0011618450855e-06
+center_5000_sd_030	0.3	Equal independent	information_gain	0.329143965629938	0.00390573224651804
+center_2500_sd_045	0.45	Equal	detections	9.76	0.158059373436257
+center_2500_sd_045	0.45	Equal	detections_after_5	3.21	0.0826647865409917
+center_2500_sd_045	0.45	Equal	customer_detections	2.516	0.0818834403013894
+center_2500_sd_045	0.45	Equal	customer_inspections	180	0
+center_2500_sd_045	0.45	Equal	false_indications	7.14	0.122338601704179
+center_2500_sd_045	0.45	Equal	mean_squared_error	2.9087761224964e-05	5.99782115581991e-07
+center_2500_sd_045	0.45	Equal	focus_mean_squared_error	2.97890100519815e-05	1.16395880672273e-06
+center_2500_sd_045	0.45	Equal	mse_after_5	2.99120717390442e-05	6.75427611083744e-07
+center_2500_sd_045	0.45	Equal	focus_mse_after_5	3.13331284677059e-05	1.2747203183546e-06
+center_2500_sd_045	0.45	Equal	final_mse	2.50638980996153e-05	6.95445938637998e-07
+center_2500_sd_045	0.45	Equal	focus_final_mse	2.5290728296455e-05	1.29810346572863e-06
+center_2500_sd_045	0.45	Equal	information_gain	0.496577320998305	0.00535568823354512
+center_2500_sd_045	0.45	Fully pooled	detections	9.76	0.158059373436257
+center_2500_sd_045	0.45	Fully pooled	detections_after_5	3.21	0.0826647865409917
+center_2500_sd_045	0.45	Fully pooled	customer_detections	2.516	0.0818834403013894
+center_2500_sd_045	0.45	Fully pooled	customer_inspections	180	0
+center_2500_sd_045	0.45	Fully pooled	false_indications	7.14	0.122338601704179
+center_2500_sd_045	0.45	Fully pooled	mean_squared_error	3.12599150462589e-05	7.45778918063442e-07
+center_2500_sd_045	0.45	Fully pooled	focus_mean_squared_error	3.13524157645674e-05	1.28178751723147e-06
+center_2500_sd_045	0.45	Fully pooled	mse_after_5	3.20736062116162e-05	9.09234090869533e-07
+center_2500_sd_045	0.45	Fully pooled	focus_mse_after_5	3.3434907342423e-05	1.52950337909287e-06
+center_2500_sd_045	0.45	Fully pooled	final_mse	2.89199636234141e-05	9.47786692208402e-07
+center_2500_sd_045	0.45	Fully pooled	focus_final_mse	2.79115928476961e-05	1.5169647924006e-06
+center_2500_sd_045	0.45	Fully pooled	information_gain	0.387413410616626	0.00628564133616845
+center_2500_sd_045	0.45	Separate risk	detections	10.28	0.161862902477365
+center_2500_sd_045	0.45	Separate risk	detections_after_5	3.406	0.0848098663296535
+center_2500_sd_045	0.45	Separate risk	customer_detections	2.632	0.139858044263068
+center_2500_sd_045	0.45	Separate risk	customer_inspections	181.048	5.05926513630576
+center_2500_sd_045	0.45	Separate risk	false_indications	6.966	0.11494395253535
+center_2500_sd_045	0.45	Separate risk	mean_squared_error	3.08022224104284e-05	5.77509296355448e-07
+center_2500_sd_045	0.45	Separate risk	focus_mean_squared_error	3.17198836646403e-05	1.22091809415854e-06
+center_2500_sd_045	0.45	Separate risk	mse_after_5	3.12080926328787e-05	6.17701777400946e-07
+center_2500_sd_045	0.45	Separate risk	focus_mse_after_5	3.28166999404519e-05	1.30665507454017e-06
+center_2500_sd_045	0.45	Separate risk	final_mse	2.84374579730747e-05	6.30764785701242e-07
+center_2500_sd_045	0.45	Separate risk	focus_final_mse	2.93802922065892e-05	1.38297539425288e-06
+center_2500_sd_045	0.45	Separate risk	information_gain	0.46823478169258	0.00479868231008224
+center_2500_sd_045	0.45	Hierarchical risk	detections	10.304	0.1619246961227
+center_2500_sd_045	0.45	Hierarchical risk	detections_after_5	3.416	0.0847836336155637
+center_2500_sd_045	0.45	Hierarchical risk	customer_detections	2.632	0.141084945773274
+center_2500_sd_045	0.45	Hierarchical risk	customer_inspections	180.416	5.04588702208833
+center_2500_sd_045	0.45	Hierarchical risk	false_indications	6.974	0.115226743444435
+center_2500_sd_045	0.45	Hierarchical risk	mean_squared_error	2.93125286479218e-05	5.95063207845232e-07
+center_2500_sd_045	0.45	Hierarchical risk	focus_mean_squared_error	2.95525360074583e-05	1.1548919213958e-06
+center_2500_sd_045	0.45	Hierarchical risk	mse_after_5	2.99077644542261e-05	6.5958265152275e-07
+center_2500_sd_045	0.45	Hierarchical risk	focus_mse_after_5	3.08945923984047e-05	1.26628964379682e-06
+center_2500_sd_045	0.45	Hierarchical risk	final_mse	2.60845295942946e-05	6.83298081877482e-07
+center_2500_sd_045	0.45	Hierarchical risk	focus_final_mse	2.60746100210305e-05	1.28463837702064e-06
+center_2500_sd_045	0.45	Hierarchical risk	information_gain	0.460441226131633	0.00486390310240132
+center_2500_sd_045	0.45	Equal independent	detections	9.76	0.158059373436257
+center_2500_sd_045	0.45	Equal independent	detections_after_5	3.21	0.0826647865409917
+center_2500_sd_045	0.45	Equal independent	customer_detections	2.516	0.0818834403013894
+center_2500_sd_045	0.45	Equal independent	customer_inspections	180	0
+center_2500_sd_045	0.45	Equal independent	false_indications	7.14	0.122338601704179
+center_2500_sd_045	0.45	Equal independent	mean_squared_error	3.01746757047912e-05	5.72587593115899e-07
+center_2500_sd_045	0.45	Equal independent	focus_mean_squared_error	3.1208236570201e-05	1.19834059378178e-06
+center_2500_sd_045	0.45	Equal independent	mse_after_5	3.08314075378495e-05	6.15278103641602e-07
+center_2500_sd_045	0.45	Equal independent	focus_mse_after_5	3.24071723837631e-05	1.28339002093969e-06
+center_2500_sd_045	0.45	Equal independent	final_mse	2.66809726103679e-05	6.34771872061978e-07
+center_2500_sd_045	0.45	Equal independent	focus_final_mse	2.76843477018829e-05	1.37930692083245e-06
+center_2500_sd_045	0.45	Equal independent	information_gain	0.521753447828392	0.00590302704292694
+center_3500_sd_045	0.45	Equal	detections	7.198	0.135714512332747
+center_3500_sd_045	0.45	Equal	detections_after_5	2.47	0.069367309644346
+center_3500_sd_045	0.45	Equal	customer_detections	1.856	0.0711664058009764
+center_3500_sd_045	0.45	Equal	customer_inspections	180	0
+center_3500_sd_045	0.45	Equal	false_indications	7.244	0.117935344536665
+center_3500_sd_045	0.45	Equal	mean_squared_error	2.37123704175944e-05	5.39302582580639e-07
+center_3500_sd_045	0.45	Equal	focus_mean_squared_error	2.43042506529162e-05	1.05389066642027e-06
+center_3500_sd_045	0.45	Equal	mse_after_5	2.43863376094504e-05	5.94912694542443e-07
+center_3500_sd_045	0.45	Equal	focus_mse_after_5	2.47801521900223e-05	1.15417897445026e-06
+center_3500_sd_045	0.45	Equal	final_mse	2.18889170848354e-05	5.87517874797677e-07
+center_3500_sd_045	0.45	Equal	focus_final_mse	2.24440775121213e-05	1.17947230154773e-06
+center_3500_sd_045	0.45	Equal	information_gain	0.457524914396618	0.0056136144032662
+center_3500_sd_045	0.45	Fully pooled	detections	7.198	0.135714512332747
+center_3500_sd_045	0.45	Fully pooled	detections_after_5	2.47	0.069367309644346
+center_3500_sd_045	0.45	Fully pooled	customer_detections	1.856	0.0711664058009764
+center_3500_sd_045	0.45	Fully pooled	customer_inspections	180	0
+center_3500_sd_045	0.45	Fully pooled	false_indications	7.244	0.117935344536665
+center_3500_sd_045	0.45	Fully pooled	mean_squared_error	2.86147693719453e-05	6.51416594227841e-07
+center_3500_sd_045	0.45	Fully pooled	focus_mean_squared_error	2.89948622953652e-05	1.34172671208043e-06
+center_3500_sd_045	0.45	Fully pooled	mse_after_5	2.88730743069157e-05	7.59510840126219e-07
+center_3500_sd_045	0.45	Fully pooled	focus_mse_after_5	2.92709160615635e-05	1.52010305607749e-06
+center_3500_sd_045	0.45	Fully pooled	final_mse	2.92470321359402e-05	8.00324884500774e-07
+center_3500_sd_045	0.45	Fully pooled	focus_final_mse	2.90788296592617e-05	1.64869284336555e-06
+center_3500_sd_045	0.45	Fully pooled	information_gain	0.368751260273319	0.00639391940446703
+center_3500_sd_045	0.45	Separate risk	detections	7.672	0.154351809065925
+center_3500_sd_045	0.45	Separate risk	detections_after_5	2.518	0.0759400142977539
+center_3500_sd_045	0.45	Separate risk	customer_detections	1.948	0.109592943324161
+center_3500_sd_045	0.45	Separate risk	customer_inspections	182.188	4.79703746586347
+center_3500_sd_045	0.45	Separate risk	false_indications	7.238	0.1209295659458
+center_3500_sd_045	0.45	Separate risk	mean_squared_error	2.31347157917181e-05	5.37015438636228e-07
+center_3500_sd_045	0.45	Separate risk	focus_mean_squared_error	2.41725990374127e-05	1.05245263724505e-06
+center_3500_sd_045	0.45	Separate risk	mse_after_5	2.39554677031313e-05	5.90959651804793e-07
+center_3500_sd_045	0.45	Separate risk	focus_mse_after_5	2.47364693709985e-05	1.1264216734862e-06
+center_3500_sd_045	0.45	Separate risk	final_mse	2.12212586672557e-05	5.51937183312545e-07
+center_3500_sd_045	0.45	Separate risk	focus_final_mse	2.2605076952566e-05	1.15364650769685e-06
+center_3500_sd_045	0.45	Separate risk	information_gain	0.43599615649491	0.00529351440222717
+center_3500_sd_045	0.45	Hierarchical risk	detections	7.686	0.154941349043071
+center_3500_sd_045	0.45	Hierarchical risk	detections_after_5	2.52	0.0756216719899071
+center_3500_sd_045	0.45	Hierarchical risk	customer_detections	1.962	0.110496746839553
+center_3500_sd_045	0.45	Hierarchical risk	customer_inspections	181.78	4.81992017163374
+center_3500_sd_045	0.45	Hierarchical risk	false_indications	7.234	0.119813181231422
+center_3500_sd_045	0.45	Hierarchical risk	mean_squared_error	2.38368508147698e-05	5.58103108726243e-07
+center_3500_sd_045	0.45	Hierarchical risk	focus_mean_squared_error	2.48633137481927e-05	1.093988756104e-06
+center_3500_sd_045	0.45	Hierarchical risk	mse_after_5	2.46102030101249e-05	6.20463779622315e-07
+center_3500_sd_045	0.45	Hierarchical risk	focus_mse_after_5	2.54955498925862e-05	1.19231208885421e-06
+center_3500_sd_045	0.45	Hierarchical risk	final_mse	2.22570763699701e-05	5.98260623406701e-07
+center_3500_sd_045	0.45	Hierarchical risk	focus_final_mse	2.36691953527026e-05	1.24064561041092e-06
+center_3500_sd_045	0.45	Hierarchical risk	information_gain	0.431473942263328	0.00552310052492272
+center_3500_sd_045	0.45	Equal independent	detections	7.198	0.135714512332747
+center_3500_sd_045	0.45	Equal independent	detections_after_5	2.47	0.069367309644346
+center_3500_sd_045	0.45	Equal independent	customer_detections	1.856	0.0711664058009764
+center_3500_sd_045	0.45	Equal independent	customer_inspections	180	0
+center_3500_sd_045	0.45	Equal independent	false_indications	7.244	0.117935344536665
+center_3500_sd_045	0.45	Equal independent	mean_squared_error	2.29097711442211e-05	5.25742025495711e-07
+center_3500_sd_045	0.45	Equal independent	focus_mean_squared_error	2.36889616676607e-05	1.02483842266329e-06
+center_3500_sd_045	0.45	Equal independent	mse_after_5	2.36209607066772e-05	5.76084569452124e-07
+center_3500_sd_045	0.45	Equal independent	focus_mse_after_5	2.41247427350434e-05	1.10160494872915e-06
+center_3500_sd_045	0.45	Equal independent	final_mse	2.0853902171647e-05	5.60198024091213e-07
+center_3500_sd_045	0.45	Equal independent	focus_final_mse	2.17938556416953e-05	1.14320045601801e-06
+center_3500_sd_045	0.45	Equal independent	information_gain	0.471296029197561	0.00581168082312948
+center_5000_sd_045	0.45	Equal	detections	4.864	0.116817381417332
+center_5000_sd_045	0.45	Equal	detections_after_5	1.598	0.0611905267269554
+center_5000_sd_045	0.45	Equal	customer_detections	1.226	0.0581430066167622
+center_5000_sd_045	0.45	Equal	customer_inspections	180	0
+center_5000_sd_045	0.45	Equal	false_indications	7.14	0.121681604302587
+center_5000_sd_045	0.45	Equal	mean_squared_error	2.72069080391525e-05	6.51923609045916e-07
+center_5000_sd_045	0.45	Equal	focus_mean_squared_error	2.66921741923028e-05	1.22812136746192e-06
+center_5000_sd_045	0.45	Equal	mse_after_5	2.80059397627367e-05	7.15280156778888e-07
+center_5000_sd_045	0.45	Equal	focus_mse_after_5	2.73186039534992e-05	1.31684551542839e-06
+center_5000_sd_045	0.45	Equal	final_mse	2.3226209601007e-05	7.05294168762487e-07
+center_5000_sd_045	0.45	Equal	focus_final_mse	2.30865237351521e-05	1.27756993328464e-06
+center_5000_sd_045	0.45	Equal	information_gain	0.398343335995975	0.00513186708615368
+center_5000_sd_045	0.45	Fully pooled	detections	4.864	0.116817381417332
+center_5000_sd_045	0.45	Fully pooled	detections_after_5	1.598	0.0611905267269554
+center_5000_sd_045	0.45	Fully pooled	customer_detections	1.226	0.0581430066167622
+center_5000_sd_045	0.45	Fully pooled	customer_inspections	180	0
+center_5000_sd_045	0.45	Fully pooled	false_indications	7.14	0.121681604302587
+center_5000_sd_045	0.45	Fully pooled	mean_squared_error	2.91986714528104e-05	7.89871294941243e-07
+center_5000_sd_045	0.45	Fully pooled	focus_mean_squared_error	2.81644142173408e-05	1.39994504533233e-06
+center_5000_sd_045	0.45	Fully pooled	mse_after_5	2.92727620634435e-05	9.23365934763583e-07
+center_5000_sd_045	0.45	Fully pooled	focus_mse_after_5	2.81248569892355e-05	1.49928507574745e-06
+center_5000_sd_045	0.45	Fully pooled	final_mse	2.68839673152169e-05	9.34314341535383e-07
+center_5000_sd_045	0.45	Fully pooled	focus_final_mse	2.59256982339639e-05	1.60621929719676e-06
+center_5000_sd_045	0.45	Fully pooled	information_gain	0.329180075799266	0.00600430547051571
+center_5000_sd_045	0.45	Separate risk	detections	5.254	0.130495310460201
+center_5000_sd_045	0.45	Separate risk	detections_after_5	1.67	0.0658701583079244
+center_5000_sd_045	0.45	Separate risk	customer_detections	1.208	0.0825536322908255
+center_5000_sd_045	0.45	Separate risk	customer_inspections	175.04	4.26024884724836
+center_5000_sd_045	0.45	Separate risk	false_indications	7.02	0.119246128987725
+center_5000_sd_045	0.45	Separate risk	mean_squared_error	2.83344920448601e-05	6.3251140502687e-07
+center_5000_sd_045	0.45	Separate risk	focus_mean_squared_error	2.79861515631771e-05	1.26793185719604e-06
+center_5000_sd_045	0.45	Separate risk	mse_after_5	2.92103296085177e-05	6.82684948461312e-07
+center_5000_sd_045	0.45	Separate risk	focus_mse_after_5	2.88000885836348e-05	1.37673898003158e-06
+center_5000_sd_045	0.45	Separate risk	final_mse	2.46587103655619e-05	6.02779414868637e-07
+center_5000_sd_045	0.45	Separate risk	focus_final_mse	2.50280249938894e-05	1.21428890539951e-06
+center_5000_sd_045	0.45	Separate risk	information_gain	0.38924157419265	0.00457130854277557
+center_5000_sd_045	0.45	Hierarchical risk	detections	5.284	0.129399290387179
+center_5000_sd_045	0.45	Hierarchical risk	detections_after_5	1.666	0.0654634166373529
+center_5000_sd_045	0.45	Hierarchical risk	customer_detections	1.186	0.0803225461675967
+center_5000_sd_045	0.45	Hierarchical risk	customer_inspections	174.04	4.24303706406791
+center_5000_sd_045	0.45	Hierarchical risk	false_indications	7.066	0.120067148881286
+center_5000_sd_045	0.45	Hierarchical risk	mean_squared_error	2.73413164979287e-05	6.50198588362133e-07
+center_5000_sd_045	0.45	Hierarchical risk	focus_mean_squared_error	2.70432667045216e-05	1.25675980841814e-06
+center_5000_sd_045	0.45	Hierarchical risk	mse_after_5	2.80322361083104e-05	7.12141605895798e-07
+center_5000_sd_045	0.45	Hierarchical risk	focus_mse_after_5	2.75454036022005e-05	1.36078820785837e-06
+center_5000_sd_045	0.45	Hierarchical risk	final_mse	2.33952446578547e-05	6.76304551449224e-07
+center_5000_sd_045	0.45	Hierarchical risk	focus_final_mse	2.39048421347249e-05	1.24207396474434e-06
+center_5000_sd_045	0.45	Hierarchical risk	information_gain	0.389637177439231	0.00482581229574293
+center_5000_sd_045	0.45	Equal independent	detections	4.864	0.116817381417332
+center_5000_sd_045	0.45	Equal independent	detections_after_5	1.598	0.0611905267269554
+center_5000_sd_045	0.45	Equal independent	customer_detections	1.226	0.0581430066167622
+center_5000_sd_045	0.45	Equal independent	customer_inspections	180	0
+center_5000_sd_045	0.45	Equal independent	false_indications	7.14	0.121681604302587
+center_5000_sd_045	0.45	Equal independent	mean_squared_error	2.84198985936817e-05	6.46872226430826e-07
+center_5000_sd_045	0.45	Equal independent	focus_mean_squared_error	2.8065558175214e-05	1.25399469664403e-06
+center_5000_sd_045	0.45	Equal independent	mse_after_5	2.93544386219487e-05	6.90477644522266e-07
+center_5000_sd_045	0.45	Equal independent	focus_mse_after_5	2.88556364471251e-05	1.36035497823255e-06
+center_5000_sd_045	0.45	Equal independent	final_mse	2.49714360669221e-05	6.60089830000819e-07
+center_5000_sd_045	0.45	Equal independent	focus_final_mse	2.52157020848229e-05	1.2881466303333e-06
+center_5000_sd_045	0.45	Equal independent	information_gain	0.403442547352341	0.00511484326514052
+identical_customers	0.45	Equal	detections	7.276	0.136634497737372
+identical_customers	0.45	Equal	detections_after_5	2.474	0.0715883914862681
+identical_customers	0.45	Equal	customer_detections	1.776	0.0621238016662448
+identical_customers	0.45	Equal	customer_inspections	180	0
+identical_customers	0.45	Equal	false_indications	7.126	0.114989970809517
+identical_customers	0.45	Equal	mean_squared_error	6.35848874591429e-06	3.17556391090966e-07
+identical_customers	0.45	Equal	focus_mean_squared_error	6.31959442101935e-06	3.65288532394178e-07
+identical_customers	0.45	Equal	mse_after_5	6.05415515343034e-06	3.76066825566968e-07
+identical_customers	0.45	Equal	focus_mse_after_5	6.04746538615563e-06	4.19019117178053e-07
+identical_customers	0.45	Equal	final_mse	7.84279236529481e-06	3.84594492131426e-07
+identical_customers	0.45	Equal	focus_final_mse	7.78487731858984e-06	4.97129922329044e-07
+identical_customers	0.45	Equal	information_gain	0.450756414123553	0.00523275832084527
+identical_customers	0.45	Fully pooled	detections	7.276	0.136634497737372
+identical_customers	0.45	Fully pooled	detections_after_5	2.474	0.0715883914862681
+identical_customers	0.45	Fully pooled	customer_detections	1.776	0.0621238016662448
+identical_customers	0.45	Fully pooled	customer_inspections	180	0
+identical_customers	0.45	Fully pooled	false_indications	7.126	0.114989970809517
+identical_customers	0.45	Fully pooled	mean_squared_error	8.73282013851013e-06	4.47771165623752e-07
+identical_customers	0.45	Fully pooled	focus_mean_squared_error	8.73282013851013e-06	4.47771165623752e-07
+identical_customers	0.45	Fully pooled	mse_after_5	8.58561717752648e-06	5.81224421677039e-07
+identical_customers	0.45	Fully pooled	focus_mse_after_5	8.58561717752648e-06	5.81224421677039e-07
+identical_customers	0.45	Fully pooled	final_mse	1.06433567417607e-05	5.87757590491805e-07
+identical_customers	0.45	Fully pooled	focus_final_mse	1.06433567417607e-05	5.87757590491805e-07
+identical_customers	0.45	Fully pooled	information_gain	0.357452165732306	0.00589759815889344
+identical_customers	0.45	Separate risk	detections	7.304	0.139650178462791
+identical_customers	0.45	Separate risk	detections_after_5	2.444	0.0722229902499286
+identical_customers	0.45	Separate risk	customer_detections	1.67	0.0863545842932321
+identical_customers	0.45	Separate risk	customer_inspections	176.428	4.59632353213132
+identical_customers	0.45	Separate risk	false_indications	7.112	0.112962085965741
+identical_customers	0.45	Separate risk	mean_squared_error	6.11212713686798e-06	2.60160152699644e-07
+identical_customers	0.45	Separate risk	focus_mean_squared_error	5.93094271118126e-06	3.37379857340539e-07
+identical_customers	0.45	Separate risk	mse_after_5	5.91239565448385e-06	2.93202212270155e-07
+identical_customers	0.45	Separate risk	focus_mse_after_5	5.75870052871359e-06	3.73988363519716e-07
+identical_customers	0.45	Separate risk	final_mse	7.37985238166585e-06	2.76583678032806e-07
+identical_customers	0.45	Separate risk	focus_final_mse	6.96296405269149e-06	4.42210313952381e-07
+identical_customers	0.45	Separate risk	information_gain	0.437081460731723	0.00497361980170964
+identical_customers	0.45	Hierarchical risk	detections	7.294	0.138786351283565
+identical_customers	0.45	Hierarchical risk	detections_after_5	2.45	0.072287280359712
+identical_customers	0.45	Hierarchical risk	customer_detections	1.654	0.0850118935448925
+identical_customers	0.45	Hierarchical risk	customer_inspections	175.612	4.54153520254902
+identical_customers	0.45	Hierarchical risk	false_indications	7.078	0.11374404342571
+identical_customers	0.45	Hierarchical risk	mean_squared_error	6.02955243013389e-06	2.80534268517197e-07
+identical_customers	0.45	Hierarchical risk	focus_mean_squared_error	5.85251031981563e-06	3.24109028510754e-07
+identical_customers	0.45	Hierarchical risk	mse_after_5	5.88528414112936e-06	3.46144173087839e-07
+identical_customers	0.45	Hierarchical risk	focus_mse_after_5	5.74615452431263e-06	3.81781841486299e-07
+identical_customers	0.45	Hierarchical risk	final_mse	7.08364245179647e-06	3.18886952506688e-07
+identical_customers	0.45	Hierarchical risk	focus_final_mse	6.67440516645245e-06	4.12155167062435e-07
+identical_customers	0.45	Hierarchical risk	information_gain	0.429943941377568	0.00491630919028004
+identical_customers	0.45	Equal independent	detections	7.276	0.136634497737372
+identical_customers	0.45	Equal independent	detections_after_5	2.474	0.0715883914862681
+identical_customers	0.45	Equal independent	customer_detections	1.776	0.0621238016662448
+identical_customers	0.45	Equal independent	customer_inspections	180	0
+identical_customers	0.45	Equal independent	false_indications	7.126	0.114989970809517
+identical_customers	0.45	Equal independent	mean_squared_error	6.53427307093504e-06	2.76382016695101e-07
+identical_customers	0.45	Equal independent	focus_mean_squared_error	6.44838696058269e-06	3.67165504861667e-07
+identical_customers	0.45	Equal independent	mse_after_5	6.1592556140668e-06	3.04945544681556e-07
+identical_customers	0.45	Equal independent	focus_mse_after_5	6.17038846515924e-06	3.99555203854893e-07
+identical_customers	0.45	Equal independent	final_mse	8.21083540557873e-06	3.0762722944969e-07
+identical_customers	0.45	Equal independent	focus_final_mse	8.03549751376918e-06	5.26209288980783e-07
+identical_customers	0.45	Equal independent	information_gain	0.467629331841062	0.00553763029525479
+small_typical_2500	0.45	Equal	detections	10.156	0.148389240625683
+small_typical_2500	0.45	Equal	detections_after_5	3.254	0.0803983568960408
+small_typical_2500	0.45	Equal	customer_detections	2.57	0.0755089611000762
+small_typical_2500	0.45	Equal	customer_inspections	180	0
+small_typical_2500	0.45	Equal	false_indications	7.266	0.120280600454485
+small_typical_2500	0.45	Equal	mean_squared_error	1.84045230482466e-05	5.60434691411204e-07
+small_typical_2500	0.45	Equal	focus_mean_squared_error	1.79715695623502e-05	7.32954844290444e-07
+small_typical_2500	0.45	Equal	mse_after_5	1.95219938821191e-05	6.65178678131965e-07
+small_typical_2500	0.45	Equal	focus_mse_after_5	1.91960678600514e-05	8.73408740226226e-07
+small_typical_2500	0.45	Equal	final_mse	1.58978338987396e-05	6.30356509074153e-07
+small_typical_2500	0.45	Equal	focus_final_mse	1.55280917475967e-05	8.55588072075807e-07
+small_typical_2500	0.45	Equal	information_gain	0.469088479781545	0.00562521619914697
+small_typical_2500	0.45	Fully pooled	detections	10.156	0.148389240625683
+small_typical_2500	0.45	Fully pooled	detections_after_5	3.254	0.0803983568960408
+small_typical_2500	0.45	Fully pooled	customer_detections	2.57	0.0755089611000762
+small_typical_2500	0.45	Fully pooled	customer_inspections	180	0
+small_typical_2500	0.45	Fully pooled	false_indications	7.266	0.120280600454485
+small_typical_2500	0.45	Fully pooled	mean_squared_error	1.84047753349616e-05	7.82466721252172e-07
+small_typical_2500	0.45	Fully pooled	focus_mean_squared_error	1.86807018057752e-05	9.51407220260239e-07
+small_typical_2500	0.45	Fully pooled	mse_after_5	2.00446224884884e-05	9.91017741056252e-07
+small_typical_2500	0.45	Fully pooled	focus_mse_after_5	2.04580083568742e-05	1.16897876394804e-06
+small_typical_2500	0.45	Fully pooled	final_mse	1.48581080136849e-05	8.188476051144e-07
+small_typical_2500	0.45	Fully pooled	focus_final_mse	1.5275431174952e-05	9.91964247695171e-07
+small_typical_2500	0.45	Fully pooled	information_gain	0.32642267715812	0.00638043300285567
+small_typical_2500	0.45	Separate risk	detections	10.364	0.148117810446763
+small_typical_2500	0.45	Separate risk	detections_after_5	3.346	0.0811525691457633
+small_typical_2500	0.45	Separate risk	customer_detections	1.522	0.0646482078758809
+small_typical_2500	0.45	Separate risk	customer_inspections	104.076	1.02919528461208
+small_typical_2500	0.45	Separate risk	false_indications	7.174	0.120451089367675
+small_typical_2500	0.45	Separate risk	mean_squared_error	2.19769249169215e-05	4.29400711308619e-07
+small_typical_2500	0.45	Separate risk	focus_mean_squared_error	2.15668380769837e-05	7.63798360411774e-07
+small_typical_2500	0.45	Separate risk	mse_after_5	2.24329067473955e-05	4.62441816163235e-07
+small_typical_2500	0.45	Separate risk	focus_mse_after_5	2.22366177064628e-05	8.24970076863126e-07
+small_typical_2500	0.45	Separate risk	final_mse	2.14208739044271e-05	4.92464383138707e-07
+small_typical_2500	0.45	Separate risk	focus_final_mse	2.10212117796626e-05	9.30995175092826e-07
+small_typical_2500	0.45	Separate risk	information_gain	0.439852442578302	0.00523270432167515
+small_typical_2500	0.45	Hierarchical risk	detections	10.374	0.146694534912335
+small_typical_2500	0.45	Hierarchical risk	detections_after_5	3.342	0.0813837737959758
+small_typical_2500	0.45	Hierarchical risk	customer_detections	1.508	0.0645306159958325
+small_typical_2500	0.45	Hierarchical risk	customer_inspections	103.596	1.00324601825589
+small_typical_2500	0.45	Hierarchical risk	false_indications	7.196	0.121262430926931
+small_typical_2500	0.45	Hierarchical risk	mean_squared_error	1.87896330477243e-05	5.50424481755302e-07
+small_typical_2500	0.45	Hierarchical risk	focus_mean_squared_error	1.81242624616139e-05	7.4806235409757e-07
+small_typical_2500	0.45	Hierarchical risk	mse_after_5	1.96979645955351e-05	6.50251413093264e-07
+small_typical_2500	0.45	Hierarchical risk	focus_mse_after_5	1.90284744405077e-05	8.3875972099014e-07
+small_typical_2500	0.45	Hierarchical risk	final_mse	1.67372153373681e-05	6.14790327449818e-07
+small_typical_2500	0.45	Hierarchical risk	focus_final_mse	1.62731954649022e-05	8.59593487275355e-07
+small_typical_2500	0.45	Hierarchical risk	information_gain	0.424250077582592	0.00550940041916161
+small_typical_2500	0.45	Equal independent	detections	10.156	0.148389240625683
+small_typical_2500	0.45	Equal independent	detections_after_5	3.254	0.0803983568960408
+small_typical_2500	0.45	Equal independent	customer_detections	2.57	0.0755089611000762
+small_typical_2500	0.45	Equal independent	customer_inspections	180	0
+small_typical_2500	0.45	Equal independent	false_indications	7.266	0.120280600454485
+small_typical_2500	0.45	Equal independent	mean_squared_error	2.11988169323436e-05	4.37261592206825e-07
+small_typical_2500	0.45	Equal independent	focus_mean_squared_error	2.10584646208302e-05	7.55303008786457e-07
+small_typical_2500	0.45	Equal independent	mse_after_5	2.18542724124861e-05	4.83975718075576e-07
+small_typical_2500	0.45	Equal independent	focus_mse_after_5	2.18076147622263e-05	8.46376894647196e-07
+small_typical_2500	0.45	Equal independent	final_mse	2.00111622464199e-05	5.16590875701581e-07
+small_typical_2500	0.45	Equal independent	focus_final_mse	1.98323828913827e-05	9.56419302046953e-07
+small_typical_2500	0.45	Equal independent	information_gain	0.507738912560287	0.00592520023631008
+small_typical_2500	0.15	Equal	detections	10.156	0.148389240625683
+small_typical_2500	0.15	Equal	detections_after_5	3.254	0.0803983568960408
+small_typical_2500	0.15	Equal	customer_detections	2.57	0.0755089611000762
+small_typical_2500	0.15	Equal	customer_inspections	180	0
+small_typical_2500	0.15	Equal	false_indications	7.266	0.120280600454485
+small_typical_2500	0.15	Equal	mean_squared_error	1.78146058480139e-05	6.03899336694316e-07
+small_typical_2500	0.15	Equal	focus_mean_squared_error	1.77985384392987e-05	8.01433012563713e-07
+small_typical_2500	0.15	Equal	mse_after_5	1.91538077443203e-05	7.22924137321153e-07
+small_typical_2500	0.15	Equal	focus_mse_after_5	1.92192042655086e-05	9.29722254303221e-07
+small_typical_2500	0.15	Equal	final_mse	1.43531628072581e-05	6.61040050160365e-07
+small_typical_2500	0.15	Equal	focus_final_mse	1.44384082865614e-05	8.32360171039099e-07
+small_typical_2500	0.15	Equal	information_gain	0.272293443514781	0.00437416437980384
+small_typical_2500	0.15	Fully pooled	detections	10.156	0.148389240625683
+small_typical_2500	0.15	Fully pooled	detections_after_5	3.254	0.0803983568960408
+small_typical_2500	0.15	Fully pooled	customer_detections	2.57	0.0755089611000762
+small_typical_2500	0.15	Fully pooled	customer_inspections	180	0
+small_typical_2500	0.15	Fully pooled	false_indications	7.266	0.120280600454485
+small_typical_2500	0.15	Fully pooled	mean_squared_error	1.78987844810091e-05	6.39825298383525e-07
+small_typical_2500	0.15	Fully pooled	focus_mean_squared_error	1.79859212597944e-05	8.42194187305761e-07
+small_typical_2500	0.15	Fully pooled	mse_after_5	1.92753330359975e-05	7.74933362028882e-07
+small_typical_2500	0.15	Fully pooled	focus_mse_after_5	1.94362917961173e-05	9.82333408426811e-07
+small_typical_2500	0.15	Fully pooled	final_mse	1.44180904768061e-05	6.93300118672715e-07
+small_typical_2500	0.15	Fully pooled	focus_final_mse	1.46602132587539e-05	8.71056026975356e-07
+small_typical_2500	0.15	Fully pooled	information_gain	0.248710653812685	0.00455615764809346
+small_typical_2500	0.15	Separate risk	detections	10.366	0.148094402000236
+small_typical_2500	0.15	Separate risk	detections_after_5	3.332	0.0811462965444868
+small_typical_2500	0.15	Separate risk	customer_detections	1.522	0.0642127600801757
+small_typical_2500	0.15	Separate risk	customer_inspections	104.1	1.02319198769702
+small_typical_2500	0.15	Separate risk	false_indications	7.158	0.120462003089674
+small_typical_2500	0.15	Separate risk	mean_squared_error	2.19344793251678e-05	3.85993698707323e-07
+small_typical_2500	0.15	Separate risk	focus_mean_squared_error	2.21480305176604e-05	7.45818613438004e-07
+small_typical_2500	0.15	Separate risk	mse_after_5	2.24183195372305e-05	4.08281558128065e-07
+small_typical_2500	0.15	Separate risk	focus_mse_after_5	2.27563710143122e-05	7.83818941328512e-07
+small_typical_2500	0.15	Separate risk	final_mse	2.08881801932596e-05	4.15072299912782e-07
+small_typical_2500	0.15	Separate risk	focus_final_mse	2.11435969912226e-05	8.28665867300208e-07
+small_typical_2500	0.15	Separate risk	information_gain	0.31630150609607	0.00383085571801517
+small_typical_2500	0.15	Hierarchical risk	detections	10.358	0.145154440590863
+small_typical_2500	0.15	Hierarchical risk	detections_after_5	3.332	0.0809484855610609
+small_typical_2500	0.15	Hierarchical risk	customer_detections	1.524	0.0648943028399427
+small_typical_2500	0.15	Hierarchical risk	customer_inspections	103.728	1.0011516574838
+small_typical_2500	0.15	Hierarchical risk	false_indications	7.174	0.120617349872149
+small_typical_2500	0.15	Hierarchical risk	mean_squared_error	1.76181923953807e-05	5.92249243189758e-07
+small_typical_2500	0.15	Hierarchical risk	focus_mean_squared_error	1.75315880635566e-05	8.0564911922732e-07
+small_typical_2500	0.15	Hierarchical risk	mse_after_5	1.88596941581366e-05	7.18009659045555e-07
+small_typical_2500	0.15	Hierarchical risk	focus_mse_after_5	1.8674524831214e-05	9.15336367285313e-07
+small_typical_2500	0.15	Hierarchical risk	final_mse	1.41894731269623e-05	6.40421615502616e-07
+small_typical_2500	0.15	Hierarchical risk	focus_final_mse	1.42860278734968e-05	8.15575251558474e-07
+small_typical_2500	0.15	Hierarchical risk	information_gain	0.270460647768468	0.00444544941625246
+small_typical_2500	0.15	Equal independent	detections	10.156	0.148389240625683
+small_typical_2500	0.15	Equal independent	detections_after_5	3.254	0.0803983568960408
+small_typical_2500	0.15	Equal independent	customer_detections	2.57	0.0755089611000762
+small_typical_2500	0.15	Equal independent	customer_inspections	180	0
+small_typical_2500	0.15	Equal independent	false_indications	7.266	0.120280600454485
+small_typical_2500	0.15	Equal independent	mean_squared_error	2.14347581140593e-05	3.91300926019142e-07
+small_typical_2500	0.15	Equal independent	focus_mean_squared_error	2.15207198324418e-05	7.33443112493937e-07
+small_typical_2500	0.15	Equal independent	mse_after_5	2.20703662929365e-05	4.17922269503864e-07
+small_typical_2500	0.15	Equal independent	focus_mse_after_5	2.22619468827652e-05	7.85897931753845e-07
+small_typical_2500	0.15	Equal independent	final_mse	1.99222423948496e-05	4.32877487233778e-07
+small_typical_2500	0.15	Equal independent	focus_final_mse	1.98476190669352e-05	8.34508463161199e-07
+small_typical_2500	0.15	Equal independent	information_gain	0.350589355079646	0.00428279515156329
+small_typical_3500	0.45	Equal	detections	7.412	0.137383625374504
+small_typical_3500	0.45	Equal	detections_after_5	2.392	0.0717144191626179
+small_typical_3500	0.45	Equal	customer_detections	1.974	0.0691969973979926
+small_typical_3500	0.45	Equal	customer_inspections	180	0
+small_typical_3500	0.45	Equal	false_indications	7.098	0.117082058475386
+small_typical_3500	0.45	Equal	mean_squared_error	7.72270827824519e-06	2.03860036873814e-07
+small_typical_3500	0.45	Equal	focus_mean_squared_error	7.12987206981335e-06	3.61170801476024e-07
+small_typical_3500	0.45	Equal	mse_after_5	7.36952812930333e-06	2.37456332022482e-07
+small_typical_3500	0.45	Equal	focus_mse_after_5	6.6815373472297e-06	4.11674421929407e-07
+small_typical_3500	0.45	Equal	final_mse	9.43376518222504e-06	2.99039601509511e-07
+small_typical_3500	0.45	Equal	focus_final_mse	8.7759048741696e-06	5.2905205622555e-07
+small_typical_3500	0.45	Equal	information_gain	0.430582662848241	0.00542719033095176
+small_typical_3500	0.45	Fully pooled	detections	7.412	0.137383625374504
+small_typical_3500	0.45	Fully pooled	detections_after_5	2.392	0.0717144191626179
+small_typical_3500	0.45	Fully pooled	customer_detections	1.974	0.0691969973979926
+small_typical_3500	0.45	Fully pooled	customer_inspections	180	0
+small_typical_3500	0.45	Fully pooled	false_indications	7.098	0.117082058475386
+small_typical_3500	0.45	Fully pooled	mean_squared_error	1.2156231484655e-05	3.70475107831133e-07
+small_typical_3500	0.45	Fully pooled	focus_mean_squared_error	1.26548421323413e-05	6.3087706209707e-07
+small_typical_3500	0.45	Fully pooled	mse_after_5	1.18554593407476e-05	4.7493261117191e-07
+small_typical_3500	0.45	Fully pooled	focus_mse_after_5	1.23197926268397e-05	7.63871766609469e-07
+small_typical_3500	0.45	Fully pooled	final_mse	1.39124285063726e-05	5.20220948978889e-07
+small_typical_3500	0.45	Fully pooled	focus_final_mse	1.37907417335318e-05	7.38639543442342e-07
+small_typical_3500	0.45	Fully pooled	information_gain	0.322457895301774	0.00604779755851398
+small_typical_3500	0.45	Separate risk	detections	7.45	0.133426403722879
+small_typical_3500	0.45	Separate risk	detections_after_5	2.418	0.0736573336851884
+small_typical_3500	0.45	Separate risk	customer_detections	1.284	0.0634250224038892
+small_typical_3500	0.45	Separate risk	customer_inspections	115.164	1.28849161008464
+small_typical_3500	0.45	Separate risk	false_indications	7.098	0.119822815081386
+small_typical_3500	0.45	Separate risk	mean_squared_error	6.91222882124518e-06	1.77708947189305e-07
+small_typical_3500	0.45	Separate risk	focus_mean_squared_error	5.99049488222488e-06	3.11289270043593e-07
+small_typical_3500	0.45	Separate risk	mse_after_5	6.67816135405284e-06	1.94072984971135e-07
+small_typical_3500	0.45	Separate risk	focus_mse_after_5	5.72327433323719e-06	3.36749127458639e-07
+small_typical_3500	0.45	Separate risk	final_mse	8.13103787350822e-06	2.46365504703622e-07
+small_typical_3500	0.45	Separate risk	focus_final_mse	7.28915881076668e-06	4.60909410880984e-07
+small_typical_3500	0.45	Separate risk	information_gain	0.408425117929187	0.0048471913166833
+small_typical_3500	0.45	Hierarchical risk	detections	7.498	0.134313335690424
+small_typical_3500	0.45	Hierarchical risk	detections_after_5	2.428	0.0736238612536164
+small_typical_3500	0.45	Hierarchical risk	customer_detections	1.266	0.063170158602585
+small_typical_3500	0.45	Hierarchical risk	customer_inspections	114.24	1.26914232633262
+small_typical_3500	0.45	Hierarchical risk	false_indications	7.114	0.119560015031735
+small_typical_3500	0.45	Hierarchical risk	mean_squared_error	7.7338916676695e-06	2.17175055618133e-07
+small_typical_3500	0.45	Hierarchical risk	focus_mean_squared_error	6.91767658657176e-06	3.68571911306546e-07
+small_typical_3500	0.45	Hierarchical risk	mse_after_5	7.52282972840351e-06	2.50283132688288e-07
+small_typical_3500	0.45	Hierarchical risk	focus_mse_after_5	6.67106238605592e-06	4.07311526575663e-07
+small_typical_3500	0.45	Hierarchical risk	final_mse	9.14145281637679e-06	2.96303247609058e-07
+small_typical_3500	0.45	Hierarchical risk	focus_final_mse	8.29589262763034e-06	5.05307868324982e-07
+small_typical_3500	0.45	Hierarchical risk	information_gain	0.40360440715043	0.00517867358840852
+small_typical_3500	0.45	Equal independent	detections	7.412	0.137383625374504
+small_typical_3500	0.45	Equal independent	detections_after_5	2.392	0.0717144191626179
+small_typical_3500	0.45	Equal independent	customer_detections	1.974	0.0691969973979926
+small_typical_3500	0.45	Equal independent	customer_inspections	180	0
+small_typical_3500	0.45	Equal independent	false_indications	7.098	0.117082058475386
+small_typical_3500	0.45	Equal independent	mean_squared_error	7.09106298584686e-06	1.76246059008339e-07
+small_typical_3500	0.45	Equal independent	focus_mean_squared_error	6.30159629202245e-06	3.14165570766999e-07
+small_typical_3500	0.45	Equal independent	mse_after_5	6.73854206110418e-06	1.89528455399052e-07
+small_typical_3500	0.45	Equal independent	focus_mse_after_5	5.83517947966443e-06	3.43687787418473e-07
+small_typical_3500	0.45	Equal independent	final_mse	8.72334846240641e-06	2.52972298590883e-07
+small_typical_3500	0.45	Equal independent	focus_final_mse	8.06842885263842e-06	5.11317780368121e-07
+small_typical_3500	0.45	Equal independent	information_gain	0.445656143308228	0.00549501223443945
+small_typical_3500	0.15	Equal	detections	7.412	0.137383625374504
+small_typical_3500	0.15	Equal	detections_after_5	2.392	0.0717144191626179
+small_typical_3500	0.15	Equal	customer_detections	1.974	0.0691969973979926
+small_typical_3500	0.15	Equal	customer_inspections	180	0
+small_typical_3500	0.15	Equal	false_indications	7.098	0.117082058475386
+small_typical_3500	0.15	Equal	mean_squared_error	7.362747958636e-06	2.17062283394663e-07
+small_typical_3500	0.15	Equal	focus_mean_squared_error	7.63305178889659e-06	4.09435626741432e-07
+small_typical_3500	0.15	Equal	mse_after_5	7.10466822599586e-06	2.60346417291906e-07
+small_typical_3500	0.15	Equal	focus_mse_after_5	7.3660880091071e-06	4.70033376824004e-07
+small_typical_3500	0.15	Equal	final_mse	8.56038787566236e-06	3.00360417036235e-07
+small_typical_3500	0.15	Equal	focus_final_mse	8.43436300577411e-06	4.83912689307267e-07
+small_typical_3500	0.15	Equal	information_gain	0.253614089131564	0.00417546461874409
+small_typical_3500	0.15	Fully pooled	detections	7.412	0.137383625374504
+small_typical_3500	0.15	Fully pooled	detections_after_5	2.392	0.0717144191626179
+small_typical_3500	0.15	Fully pooled	customer_detections	1.974	0.0691969973979926
+small_typical_3500	0.15	Fully pooled	customer_inspections	180	0
+small_typical_3500	0.15	Fully pooled	false_indications	7.098	0.117082058475386
+small_typical_3500	0.15	Fully pooled	mean_squared_error	8.17164231110542e-06	2.44632775338655e-07
+small_typical_3500	0.15	Fully pooled	focus_mean_squared_error	8.59939757903008e-06	4.60979779276727e-07
+small_typical_3500	0.15	Fully pooled	mse_after_5	7.8862590048962e-06	2.98328482589546e-07
+small_typical_3500	0.15	Fully pooled	focus_mse_after_5	8.31765171937665e-06	5.3389677238743e-07
+small_typical_3500	0.15	Fully pooled	final_mse	9.53711478979924e-06	3.39896050726608e-07
+small_typical_3500	0.15	Fully pooled	focus_final_mse	9.4739244462125e-06	5.42876779045074e-07
+small_typical_3500	0.15	Fully pooled	information_gain	0.234669643323671	0.00433057049860574
+small_typical_3500	0.15	Separate risk	detections	7.46	0.133643260369104
+small_typical_3500	0.15	Separate risk	detections_after_5	2.43	0.0737908543138018
+small_typical_3500	0.15	Separate risk	customer_detections	1.286	0.0635017554551982
+small_typical_3500	0.15	Separate risk	customer_inspections	115.332	1.28883736581115
+small_typical_3500	0.15	Separate risk	false_indications	7.094	0.119829237217736
+small_typical_3500	0.15	Separate risk	mean_squared_error	5.2272988200182e-06	1.37618880112964e-07
+small_typical_3500	0.15	Separate risk	focus_mean_squared_error	4.98447726074926e-06	2.68264987309266e-07
+small_typical_3500	0.15	Separate risk	mse_after_5	5.13596176166668e-06	1.4666482409504e-07
+small_typical_3500	0.15	Separate risk	focus_mse_after_5	4.9008146679137e-06	2.84172173919405e-07
+small_typical_3500	0.15	Separate risk	final_mse	5.72491235698987e-06	1.72685222044717e-07
+small_typical_3500	0.15	Separate risk	focus_final_mse	5.4298795484774e-06	3.35416117586879e-07
+small_typical_3500	0.15	Separate risk	information_gain	0.28367732444897	0.00350731749105085
+small_typical_3500	0.15	Hierarchical risk	detections	7.486	0.135174525353741
+small_typical_3500	0.15	Hierarchical risk	detections_after_5	2.44	0.0737541819744307
+small_typical_3500	0.15	Hierarchical risk	customer_detections	1.262	0.0634568005107576
+small_typical_3500	0.15	Hierarchical risk	customer_inspections	113.736	1.26970110253538
+small_typical_3500	0.15	Hierarchical risk	false_indications	7.108	0.120456180342752
+small_typical_3500	0.15	Hierarchical risk	mean_squared_error	7.6604009718945e-06	2.4032122221056e-07
+small_typical_3500	0.15	Hierarchical risk	focus_mean_squared_error	7.95489249736416e-06	4.46692418556589e-07
+small_typical_3500	0.15	Hierarchical risk	mse_after_5	7.51194549909744e-06	2.80077285714801e-07
+small_typical_3500	0.15	Hierarchical risk	focus_mse_after_5	7.8959484111581e-06	4.95393143666535e-07
+small_typical_3500	0.15	Hierarchical risk	final_mse	8.87637381074166e-06	3.225890150116e-07
+small_typical_3500	0.15	Hierarchical risk	focus_final_mse	9.03125013747374e-06	5.52938670646975e-07
+small_typical_3500	0.15	Hierarchical risk	information_gain	0.250221922502383	0.00414648283792076
+small_typical_3500	0.15	Equal independent	detections	7.412	0.137383625374504
+small_typical_3500	0.15	Equal independent	detections_after_5	2.392	0.0717144191626179
+small_typical_3500	0.15	Equal independent	customer_detections	1.974	0.0691969973979926
+small_typical_3500	0.15	Equal independent	customer_inspections	180	0
+small_typical_3500	0.15	Equal independent	false_indications	7.098	0.117082058475386
+small_typical_3500	0.15	Equal independent	mean_squared_error	5.22961058424688e-06	1.34857314270719e-07
+small_typical_3500	0.15	Equal independent	focus_mean_squared_error	5.00561452187059e-06	2.60495311351488e-07
+small_typical_3500	0.15	Equal independent	mse_after_5	5.06838622062239e-06	1.41881892821622e-07
+small_typical_3500	0.15	Equal independent	focus_mse_after_5	4.80295420042769e-06	2.78436063853457e-07
+small_typical_3500	0.15	Equal independent	final_mse	5.90653076777181e-06	1.75581722763466e-07
+small_typical_3500	0.15	Equal independent	focus_final_mse	5.65263116968893e-06	3.53434992837537e-07
+small_typical_3500	0.15	Equal independent	information_gain	0.301404013476343	0.00385439246113863
+small_typical_5000	0.45	Equal	detections	4.212	0.0935500680409208
+small_typical_5000	0.45	Equal	detections_after_5	1.374	0.0523998041881639
+small_typical_5000	0.45	Equal	customer_detections	1.02	0.0469425948838457
+small_typical_5000	0.45	Equal	customer_inspections	180	0
+small_typical_5000	0.45	Equal	false_indications	7.122	0.116281015428565
+small_typical_5000	0.45	Equal	mean_squared_error	1.67852766479159e-05	5.63283784803491e-07
+small_typical_5000	0.45	Equal	focus_mean_squared_error	1.73380336296399e-05	7.38614521075242e-07
+small_typical_5000	0.45	Equal	mse_after_5	1.7373344856226e-05	6.54659629092256e-07
+small_typical_5000	0.45	Equal	focus_mse_after_5	1.81454913219017e-05	8.37615786175678e-07
+small_typical_5000	0.45	Equal	final_mse	1.38514916676808e-05	5.87607946607301e-07
+small_typical_5000	0.45	Equal	focus_final_mse	1.40530182633256e-05	8.35433889012132e-07
+small_typical_5000	0.45	Equal	information_gain	0.364326957865618	0.00493621197360048
+small_typical_5000	0.45	Fully pooled	detections	4.212	0.0935500680409208
+small_typical_5000	0.45	Fully pooled	detections_after_5	1.374	0.0523998041881639
+small_typical_5000	0.45	Fully pooled	customer_detections	1.02	0.0469425948838457
+small_typical_5000	0.45	Fully pooled	customer_inspections	180	0
+small_typical_5000	0.45	Fully pooled	false_indications	7.122	0.116281015428565
+small_typical_5000	0.45	Fully pooled	mean_squared_error	1.6110758654403e-05	8.37066527477942e-07
+small_typical_5000	0.45	Fully pooled	focus_mean_squared_error	1.68527116054705e-05	9.6880484390102e-07
+small_typical_5000	0.45	Fully pooled	mse_after_5	1.70075169720464e-05	1.02215094836688e-06
+small_typical_5000	0.45	Fully pooled	focus_mse_after_5	1.79549425143926e-05	1.17734598264878e-06
+small_typical_5000	0.45	Fully pooled	final_mse	1.24768038089428e-05	7.69721414866041e-07
+small_typical_5000	0.45	Fully pooled	focus_final_mse	1.31748631824257e-05	9.0194025271251e-07
+small_typical_5000	0.45	Fully pooled	information_gain	0.272684079732477	0.00520160294205711
+small_typical_5000	0.45	Separate risk	detections	4.22	0.0952961842124379
+small_typical_5000	0.45	Separate risk	detections_after_5	1.396	0.0542979238006217
+small_typical_5000	0.45	Separate risk	customer_detections	0.66	0.0403491773425983
+small_typical_5000	0.45	Separate risk	customer_inspections	122.808	1.35328527445921
+small_typical_5000	0.45	Separate risk	false_indications	7.086	0.120308587858994
+small_typical_5000	0.45	Separate risk	mean_squared_error	1.91643067361608e-05	3.86891603828052e-07
+small_typical_5000	0.45	Separate risk	focus_mean_squared_error	2.15146777407486e-05	7.24803198687589e-07
+small_typical_5000	0.45	Separate risk	mse_after_5	1.96724417761326e-05	4.27878973296233e-07
+small_typical_5000	0.45	Separate risk	focus_mse_after_5	2.1959801368017e-05	7.53181088844493e-07
+small_typical_5000	0.45	Separate risk	final_mse	1.64027576233e-05	4.45154180139985e-07
+small_typical_5000	0.45	Separate risk	focus_final_mse	1.89964808119032e-05	9.03173990793752e-07
+small_typical_5000	0.45	Separate risk	information_gain	0.35703237641155	0.00438083297984178
+small_typical_5000	0.45	Hierarchical risk	detections	4.23	0.0942548032509312
+small_typical_5000	0.45	Hierarchical risk	detections_after_5	1.392	0.0542822727072156
+small_typical_5000	0.45	Hierarchical risk	customer_detections	0.652	0.0398115802731779
+small_typical_5000	0.45	Hierarchical risk	customer_inspections	121.896	1.352303152267
+small_typical_5000	0.45	Hierarchical risk	false_indications	7.014	0.121923495181834
+small_typical_5000	0.45	Hierarchical risk	mean_squared_error	1.60003668838366e-05	5.1952268073112e-07
+small_typical_5000	0.45	Hierarchical risk	focus_mean_squared_error	1.70655617994791e-05	6.92658972850235e-07
+small_typical_5000	0.45	Hierarchical risk	mse_after_5	1.66736884969243e-05	6.0896996877334e-07
+small_typical_5000	0.45	Hierarchical risk	focus_mse_after_5	1.77804537951494e-05	7.69330550222396e-07
+small_typical_5000	0.45	Hierarchical risk	final_mse	1.23866759698291e-05	5.3865506654265e-07
+small_typical_5000	0.45	Hierarchical risk	focus_final_mse	1.34256351126605e-05	7.81814517812378e-07
+small_typical_5000	0.45	Hierarchical risk	information_gain	0.350742895022868	0.00467155390753596
+small_typical_5000	0.45	Equal independent	detections	4.212	0.0935500680409208
+small_typical_5000	0.45	Equal independent	detections_after_5	1.374	0.0523998041881639
+small_typical_5000	0.45	Equal independent	customer_detections	1.02	0.0469425948838457
+small_typical_5000	0.45	Equal independent	customer_inspections	180	0
+small_typical_5000	0.45	Equal independent	false_indications	7.122	0.116281015428565
+small_typical_5000	0.45	Equal independent	mean_squared_error	2.00309952444111e-05	4.04513135917245e-07
+small_typical_5000	0.45	Equal independent	focus_mean_squared_error	2.10721677468074e-05	7.46413640686453e-07
+small_typical_5000	0.45	Equal independent	mse_after_5	2.04158443694455e-05	4.44459104827704e-07
+small_typical_5000	0.45	Equal independent	focus_mse_after_5	2.17846868202667e-05	7.99924981002924e-07
+small_typical_5000	0.45	Equal independent	final_mse	1.81096056237454e-05	4.65662188338939e-07
+small_typical_5000	0.45	Equal independent	focus_final_mse	1.84842297212899e-05	9.49393347989982e-07
+small_typical_5000	0.45	Equal independent	information_gain	0.374324471629407	0.00483597792136095
+small_typical_5000	0.15	Equal	detections	4.212	0.0935500680409208
+small_typical_5000	0.15	Equal	detections_after_5	1.374	0.0523998041881639
+small_typical_5000	0.15	Equal	customer_detections	1.02	0.0469425948838457
+small_typical_5000	0.15	Equal	customer_inspections	180	0
+small_typical_5000	0.15	Equal	false_indications	7.122	0.116281015428565
+small_typical_5000	0.15	Equal	mean_squared_error	1.50781358912053e-05	5.77313887869493e-07
+small_typical_5000	0.15	Equal	focus_mean_squared_error	1.56036513721007e-05	7.35362657354945e-07
+small_typical_5000	0.15	Equal	mse_after_5	1.58143474960845e-05	6.78775179934106e-07
+small_typical_5000	0.15	Equal	focus_mse_after_5	1.64760366976181e-05	8.46503105828924e-07
+small_typical_5000	0.15	Equal	final_mse	1.16764669218197e-05	5.74397477977406e-07
+small_typical_5000	0.15	Equal	focus_final_mse	1.21404572430328e-05	7.13577292016323e-07
+small_typical_5000	0.15	Equal	information_gain	0.21182788985534	0.00352247520318711
+small_typical_5000	0.15	Fully pooled	detections	4.212	0.0935500680409208
+small_typical_5000	0.15	Fully pooled	detections_after_5	1.374	0.0523998041881639
+small_typical_5000	0.15	Fully pooled	customer_detections	1.02	0.0469425948838457
+small_typical_5000	0.15	Fully pooled	customer_inspections	180	0
+small_typical_5000	0.15	Fully pooled	false_indications	7.122	0.116281015428565
+small_typical_5000	0.15	Fully pooled	mean_squared_error	1.49954190904122e-05	6.23992692751386e-07
+small_typical_5000	0.15	Fully pooled	focus_mean_squared_error	1.55395710300138e-05	7.82638935265528e-07
+small_typical_5000	0.15	Fully pooled	mse_after_5	1.57503291809377e-05	7.40182006394788e-07
+small_typical_5000	0.15	Fully pooled	focus_mse_after_5	1.64250111353721e-05	9.11428276942381e-07
+small_typical_5000	0.15	Fully pooled	final_mse	1.15810975752797e-05	6.07303313532967e-07
+small_typical_5000	0.15	Fully pooled	focus_final_mse	1.21222162629038e-05	7.48872983641819e-07
+small_typical_5000	0.15	Fully pooled	information_gain	0.196549329431668	0.00359537976843622
+small_typical_5000	0.15	Separate risk	detections	4.232	0.0951128008723303
+small_typical_5000	0.15	Separate risk	detections_after_5	1.398	0.0543055262414491
+small_typical_5000	0.15	Separate risk	customer_detections	0.658	0.0405630709568557
+small_typical_5000	0.15	Separate risk	customer_inspections	123.072	1.35597158889845
+small_typical_5000	0.15	Separate risk	false_indications	7.074	0.121253671720949
+small_typical_5000	0.15	Separate risk	mean_squared_error	1.89118031639582e-05	3.17793508192376e-07
+small_typical_5000	0.15	Separate risk	focus_mean_squared_error	2.07918979547621e-05	6.40940074714022e-07
+small_typical_5000	0.15	Separate risk	mse_after_5	1.93622708005071e-05	3.39624601419408e-07
+small_typical_5000	0.15	Separate risk	focus_mse_after_5	2.11849217693547e-05	6.54537502479819e-07
+small_typical_5000	0.15	Separate risk	final_mse	1.66121925610093e-05	3.46658409039269e-07
+small_typical_5000	0.15	Separate risk	focus_final_mse	1.87481733783792e-05	7.16908137268892e-07
+small_typical_5000	0.15	Separate risk	information_gain	0.241720046755457	0.00305355657241163
+small_typical_5000	0.15	Hierarchical risk	detections	4.226	0.0938480842950546
+small_typical_5000	0.15	Hierarchical risk	detections_after_5	1.396	0.0543716889669822
+small_typical_5000	0.15	Hierarchical risk	customer_detections	0.634	0.0396387494873621
+small_typical_5000	0.15	Hierarchical risk	customer_inspections	120.144	1.31922979898312
+small_typical_5000	0.15	Hierarchical risk	false_indications	7.054	0.120212603916064
+small_typical_5000	0.15	Hierarchical risk	mean_squared_error	1.49024890379404e-05	5.42993714874859e-07
+small_typical_5000	0.15	Hierarchical risk	focus_mean_squared_error	1.55652729064801e-05	6.95685535219868e-07
+small_typical_5000	0.15	Hierarchical risk	mse_after_5	1.56013600393421e-05	6.40489556039757e-07
+small_typical_5000	0.15	Hierarchical risk	focus_mse_after_5	1.63136624929298e-05	7.91378436257356e-07
+small_typical_5000	0.15	Hierarchical risk	final_mse	1.12905170593805e-05	5.41263982604761e-07
+small_typical_5000	0.15	Hierarchical risk	focus_final_mse	1.21751822778562e-05	6.93997060418737e-07
+small_typical_5000	0.15	Hierarchical risk	information_gain	0.209384124381667	0.00351093718515431
+small_typical_5000	0.15	Equal independent	detections	4.212	0.0935500680409208
+small_typical_5000	0.15	Equal independent	detections_after_5	1.374	0.0523998041881639
+small_typical_5000	0.15	Equal independent	customer_detections	1.02	0.0469425948838457
+small_typical_5000	0.15	Equal independent	customer_inspections	180	0
+small_typical_5000	0.15	Equal independent	false_indications	7.122	0.116281015428565
+small_typical_5000	0.15	Equal independent	mean_squared_error	1.93133021520634e-05	3.24732934906034e-07
+small_typical_5000	0.15	Equal independent	focus_mean_squared_error	2.02933103107801e-05	6.46378950268157e-07
+small_typical_5000	0.15	Equal independent	mse_after_5	1.97090570511852e-05	3.46030361550386e-07
+small_typical_5000	0.15	Equal independent	focus_mse_after_5	2.09335590415903e-05	6.74832554139965e-07
+small_typical_5000	0.15	Equal independent	final_mse	1.74483256546664e-05	3.55334407586437e-07
+small_typical_5000	0.15	Equal independent	focus_final_mse	1.79511875724057e-05	7.42114312027948e-07
+small_typical_5000	0.15	Equal independent	information_gain	0.248914754564823	0.00328486354005582
+small_unusual_2500	0.45	Equal	detections	11.332	0.153970665816134
+small_unusual_2500	0.45	Equal	detections_after_5	3.778	0.0876858575782803
+small_unusual_2500	0.45	Equal	customer_detections	3.606	0.0839739915838535
+small_unusual_2500	0.45	Equal	customer_inspections	180	0
+small_unusual_2500	0.45	Equal	false_indications	7.026	0.121161082926953
+small_unusual_2500	0.45	Equal	mean_squared_error	2.90936436303977e-05	6.88065712553872e-07
+small_unusual_2500	0.45	Equal	focus_mean_squared_error	6.27053958049412e-05	1.1771939640655e-06
+small_unusual_2500	0.45	Equal	mse_after_5	3.07150068330988e-05	8.29262288622204e-07
+small_unusual_2500	0.45	Equal	focus_mse_after_5	6.62433596492745e-05	1.44377307107046e-06
+small_unusual_2500	0.45	Equal	final_mse	2.28196618286038e-05	7.70712068700988e-07
+small_unusual_2500	0.45	Equal	focus_final_mse	4.75332232001714e-05	1.53177079660083e-06
+small_unusual_2500	0.45	Equal	information_gain	0.48301154189846	0.00569751673278925
+small_unusual_2500	0.45	Fully pooled	detections	11.332	0.153970665816134
+small_unusual_2500	0.45	Fully pooled	detections_after_5	3.778	0.0876858575782803
+small_unusual_2500	0.45	Fully pooled	customer_detections	3.606	0.0839739915838535
+small_unusual_2500	0.45	Fully pooled	customer_inspections	180	0
+small_unusual_2500	0.45	Fully pooled	false_indications	7.026	0.121161082926953
+small_unusual_2500	0.45	Fully pooled	mean_squared_error	2.75420935250201e-05	9.95190270948511e-07
+small_unusual_2500	0.45	Fully pooled	focus_mean_squared_error	5.85414554319295e-05	1.82843021405984e-06
+small_unusual_2500	0.45	Fully pooled	mse_after_5	2.95788866477982e-05	1.26286100956686e-06
+small_unusual_2500	0.45	Fully pooled	focus_mse_after_5	6.23418262804246e-05	2.19678980460024e-06
+small_unusual_2500	0.45	Fully pooled	final_mse	2.05464085937642e-05	9.63617036178083e-07
+small_unusual_2500	0.45	Fully pooled	focus_final_mse	4.36478879009063e-05	1.89265283218796e-06
+small_unusual_2500	0.45	Fully pooled	information_gain	0.335055335137229	0.00683630873771458
+small_unusual_2500	0.45	Separate risk	detections	10.862	0.142346186720078
+small_unusual_2500	0.45	Separate risk	detections_after_5	3.58	0.0805740924164676
+small_unusual_2500	0.45	Separate risk	customer_detections	2.132	0.0719966599091662
+small_unusual_2500	0.45	Separate risk	customer_inspections	108.78	1.15456365544258
+small_unusual_2500	0.45	Separate risk	false_indications	6.944	0.117904754196446
+small_unusual_2500	0.45	Separate risk	mean_squared_error	3.57380355429932e-05	4.69185949761664e-07
+small_unusual_2500	0.45	Separate risk	focus_mean_squared_error	7.64988862134605e-05	9.1393119744448e-07
+small_unusual_2500	0.45	Separate risk	mse_after_5	3.65867037004322e-05	5.08162209177581e-07
+small_unusual_2500	0.45	Separate risk	focus_mse_after_5	7.83556695299409e-05	1.06000105573062e-06
+small_unusual_2500	0.45	Separate risk	final_mse	3.27806966587759e-05	5.67876757727193e-07
+small_unusual_2500	0.45	Separate risk	focus_final_mse	6.83269657570081e-05	1.47100624961016e-06
+small_unusual_2500	0.45	Separate risk	information_gain	0.455487865901284	0.00525785247894528
+small_unusual_2500	0.45	Hierarchical risk	detections	10.864	0.14143201203425
+small_unusual_2500	0.45	Hierarchical risk	detections_after_5	3.578	0.0804286611791975
+small_unusual_2500	0.45	Hierarchical risk	customer_detections	2.138	0.0725564668500577
+small_unusual_2500	0.45	Hierarchical risk	customer_inspections	108.696	1.15585776908958
+small_unusual_2500	0.45	Hierarchical risk	false_indications	6.948	0.117806403465155
+small_unusual_2500	0.45	Hierarchical risk	mean_squared_error	3.15065360601778e-05	6.94172931442275e-07
+small_unusual_2500	0.45	Hierarchical risk	focus_mean_squared_error	6.87328011513725e-05	1.11318682185607e-06
+small_unusual_2500	0.45	Hierarchical risk	mse_after_5	3.29219735773417e-05	7.98513362575382e-07
+small_unusual_2500	0.45	Hierarchical risk	focus_mse_after_5	7.15346458093047e-05	1.29455920805968e-06
+small_unusual_2500	0.45	Hierarchical risk	final_mse	2.63024592726212e-05	7.46806717593167e-07
+small_unusual_2500	0.45	Hierarchical risk	focus_final_mse	5.74830463296788e-05	1.44313136596266e-06
+small_unusual_2500	0.45	Hierarchical risk	information_gain	0.434091475518009	0.00547669767177346
+small_unusual_2500	0.45	Equal independent	detections	11.332	0.153970665816134
+small_unusual_2500	0.45	Equal independent	detections_after_5	3.778	0.0876858575782803
+small_unusual_2500	0.45	Equal independent	customer_detections	3.606	0.0839739915838535
+small_unusual_2500	0.45	Equal independent	customer_inspections	180	0
+small_unusual_2500	0.45	Equal independent	false_indications	7.026	0.121161082926953
+small_unusual_2500	0.45	Equal independent	mean_squared_error	3.33735812520574e-05	5.0158961596758e-07
+small_unusual_2500	0.45	Equal independent	focus_mean_squared_error	6.97089236575117e-05	1.06383977330296e-06
+small_unusual_2500	0.45	Equal independent	mse_after_5	3.45332736419286e-05	5.61630996456452e-07
+small_unusual_2500	0.45	Equal independent	focus_mse_after_5	7.27299628527725e-05	1.27259169662847e-06
+small_unusual_2500	0.45	Equal independent	final_mse	2.86642678956323e-05	6.38510119373494e-07
+small_unusual_2500	0.45	Equal independent	focus_final_mse	5.61186232675461e-05	1.61995477456049e-06
+small_unusual_2500	0.45	Equal independent	information_gain	0.524559076532503	0.00586541608210083
+small_unusual_2500	0.15	Equal	detections	11.332	0.153970665816134
+small_unusual_2500	0.15	Equal	detections_after_5	3.778	0.0876858575782803
+small_unusual_2500	0.15	Equal	customer_detections	3.606	0.0839739915838535
+small_unusual_2500	0.15	Equal	customer_inspections	180	0
+small_unusual_2500	0.15	Equal	false_indications	7.026	0.121161082926953
+small_unusual_2500	0.15	Equal	mean_squared_error	2.86886332601424e-05	7.50645362878646e-07
+small_unusual_2500	0.15	Equal	focus_mean_squared_error	6.47729323610214e-05	1.2939812740802e-06
+small_unusual_2500	0.15	Equal	mse_after_5	3.04612613312143e-05	9.09567150174585e-07
+small_unusual_2500	0.15	Equal	focus_mse_after_5	6.81339417920481e-05	1.51960707672482e-06
+small_unusual_2500	0.15	Equal	final_mse	2.21441197224133e-05	7.93245603718741e-07
+small_unusual_2500	0.15	Equal	focus_final_mse	5.13914901568756e-05	1.47207493947287e-06
+small_unusual_2500	0.15	Equal	information_gain	0.282494416608065	0.00462648658177923
+small_unusual_2500	0.15	Fully pooled	detections	11.332	0.153970665816134
+small_unusual_2500	0.15	Fully pooled	detections_after_5	3.778	0.0876858575782803
+small_unusual_2500	0.15	Fully pooled	customer_detections	3.606	0.0839739915838535
+small_unusual_2500	0.15	Fully pooled	customer_inspections	180	0
+small_unusual_2500	0.15	Fully pooled	false_indications	7.026	0.121161082926953
+small_unusual_2500	0.15	Fully pooled	mean_squared_error	2.85053988938801e-05	8.03368014025611e-07
+small_unusual_2500	0.15	Fully pooled	focus_mean_squared_error	6.41151666424468e-05	1.43172300282196e-06
+small_unusual_2500	0.15	Fully pooled	mse_after_5	3.03065306015074e-05	9.80518972364886e-07
+small_unusual_2500	0.15	Fully pooled	focus_mse_after_5	6.74667789817392e-05	1.67274254633824e-06
+small_unusual_2500	0.15	Fully pooled	final_mse	2.19792056175664e-05	8.32808132317465e-07
+small_unusual_2500	0.15	Fully pooled	focus_final_mse	5.09709084855032e-05	1.58908134758557e-06
+small_unusual_2500	0.15	Fully pooled	information_gain	0.258360035040675	0.00487806740649108
+small_unusual_2500	0.15	Separate risk	detections	10.868	0.141637828806778
+small_unusual_2500	0.15	Separate risk	detections_after_5	3.572	0.080240320400881
+small_unusual_2500	0.15	Separate risk	customer_detections	2.142	0.0719306613349284
+small_unusual_2500	0.15	Separate risk	customer_inspections	108.924	1.15460064667686
+small_unusual_2500	0.15	Separate risk	false_indications	6.936	0.117624312784032
+small_unusual_2500	0.15	Separate risk	mean_squared_error	3.64265852192764e-05	3.96240264345569e-07
+small_unusual_2500	0.15	Separate risk	focus_mean_squared_error	8.02512897575833e-05	6.55075136416184e-07
+small_unusual_2500	0.15	Separate risk	mse_after_5	3.71354669654018e-05	4.20799687335984e-07
+small_unusual_2500	0.15	Separate risk	focus_mse_after_5	8.17123996072352e-05	7.47822382111004e-07
+small_unusual_2500	0.15	Separate risk	final_mse	3.37442876961288e-05	4.56500181524854e-07
+small_unusual_2500	0.15	Separate risk	focus_final_mse	7.37677514368006e-05	1.08867282409167e-06
+small_unusual_2500	0.15	Separate risk	information_gain	0.325905609121474	0.00380370948916299
+small_unusual_2500	0.15	Hierarchical risk	detections	10.86	0.143142514855364
+small_unusual_2500	0.15	Hierarchical risk	detections_after_5	3.574	0.0803365166771853
+small_unusual_2500	0.15	Hierarchical risk	customer_detections	2.128	0.0723443114473944
+small_unusual_2500	0.15	Hierarchical risk	customer_inspections	108.66	1.14895125134007
+small_unusual_2500	0.15	Hierarchical risk	false_indications	6.948	0.117840420609649
+small_unusual_2500	0.15	Hierarchical risk	mean_squared_error	3.02973932747924e-05	7.77965918576929e-07
+small_unusual_2500	0.15	Hierarchical risk	focus_mean_squared_error	6.81416241984764e-05	1.32332431155657e-06
+small_unusual_2500	0.15	Hierarchical risk	mse_after_5	3.20485495115275e-05	9.11580287946881e-07
+small_unusual_2500	0.15	Hierarchical risk	focus_mse_after_5	7.12979322456274e-05	1.51487998361144e-06
+small_unusual_2500	0.15	Hierarchical risk	final_mse	2.39634743546417e-05	8.06629509589647e-07
+small_unusual_2500	0.15	Hierarchical risk	focus_final_mse	5.61136590261285e-05	1.47839766429592e-06
+small_unusual_2500	0.15	Hierarchical risk	information_gain	0.274092407213205	0.00445290900642444
+small_unusual_2500	0.15	Equal independent	detections	11.332	0.153970665816134
+small_unusual_2500	0.15	Equal independent	detections_after_5	3.778	0.0876858575782803
+small_unusual_2500	0.15	Equal independent	customer_detections	3.606	0.0839739915838535
+small_unusual_2500	0.15	Equal independent	customer_inspections	180	0
+small_unusual_2500	0.15	Equal independent	false_indications	7.026	0.121161082926953
+small_unusual_2500	0.15	Equal independent	mean_squared_error	3.47259452962912e-05	4.1624051048939e-07
+small_unusual_2500	0.15	Equal independent	focus_mean_squared_error	7.50733674458318e-05	7.76363971075911e-07
+small_unusual_2500	0.15	Equal independent	mse_after_5	3.57256467600745e-05	4.52554053335657e-07
+small_unusual_2500	0.15	Equal independent	focus_mse_after_5	7.75768487612032e-05	9.02778604985836e-07
+small_unusual_2500	0.15	Equal independent	final_mse	3.06818859548888e-05	5.09142617638746e-07
+small_unusual_2500	0.15	Equal independent	focus_final_mse	6.4116822784493e-05	1.23487494326393e-06
+small_unusual_2500	0.15	Equal independent	information_gain	0.364306614215567	0.00427589170379459
+small_unusual_3500	0.45	Equal	detections	8.82	0.13450421095836
+small_unusual_3500	0.45	Equal	detections_after_5	2.868	0.0747283121800738
+small_unusual_3500	0.45	Equal	customer_detections	3.464	0.0818707128786265
+small_unusual_3500	0.45	Equal	customer_inspections	180	0
+small_unusual_3500	0.45	Equal	false_indications	7.044	0.120237440442519
+small_unusual_3500	0.45	Equal	mean_squared_error	2.06271619882403e-05	3.23375600479333e-07
+small_unusual_3500	0.45	Equal	focus_mean_squared_error	5.82145504786037e-05	1.09461324209266e-06
+small_unusual_3500	0.45	Equal	mse_after_5	2.1197930962377e-05	3.79176410594227e-07
+small_unusual_3500	0.45	Equal	focus_mse_after_5	6.18656052081654e-05	1.28052133458341e-06
+small_unusual_3500	0.45	Equal	final_mse	1.94153310765405e-05	4.8487257997847e-07
+small_unusual_3500	0.45	Equal	focus_final_mse	4.80288730837021e-05	1.61179737444403e-06
+small_unusual_3500	0.45	Equal	information_gain	0.464785141773588	0.0056252666553869
+small_unusual_3500	0.45	Fully pooled	detections	8.82	0.13450421095836
+small_unusual_3500	0.45	Fully pooled	detections_after_5	2.868	0.0747283121800738
+small_unusual_3500	0.45	Fully pooled	customer_detections	3.464	0.0818707128786265
+small_unusual_3500	0.45	Fully pooled	customer_inspections	180	0
+small_unusual_3500	0.45	Fully pooled	false_indications	7.044	0.120237440442519
+small_unusual_3500	0.45	Fully pooled	mean_squared_error	2.61627675683575e-05	4.7479456952174e-07
+small_unusual_3500	0.45	Fully pooled	focus_mean_squared_error	6.61239162524459e-05	1.74223159544075e-06
+small_unusual_3500	0.45	Fully pooled	mse_after_5	2.66235761370783e-05	6.05092715553118e-07
+small_unusual_3500	0.45	Fully pooled	focus_mse_after_5	6.97519013457104e-05	2.04453397668716e-06
+small_unusual_3500	0.45	Fully pooled	final_mse	2.66708550447113e-05	6.22962142453597e-07
+small_unusual_3500	0.45	Fully pooled	focus_final_mse	6.01049483806676e-05	2.13563340791394e-06
+small_unusual_3500	0.45	Fully pooled	information_gain	0.344506275591949	0.00653773805779447
+small_unusual_3500	0.45	Separate risk	detections	8.43	0.140433768327184
+small_unusual_3500	0.45	Separate risk	detections_after_5	2.736	0.0738614854851713
+small_unusual_3500	0.45	Separate risk	customer_detections	2.278	0.0825533895382164
+small_unusual_3500	0.45	Separate risk	customer_inspections	119.04	1.36224970122845
+small_unusual_3500	0.45	Separate risk	false_indications	7.102	0.119615248255523
+small_unusual_3500	0.45	Separate risk	mean_squared_error	2.04271975356866e-05	2.78655773874015e-07
+small_unusual_3500	0.45	Separate risk	focus_mean_squared_error	6.01961656262728e-05	8.21792561324107e-07
+small_unusual_3500	0.45	Separate risk	mse_after_5	2.08282326324701e-05	3.00503501946126e-07
+small_unusual_3500	0.45	Separate risk	focus_mse_after_5	6.24961499928389e-05	8.91993460538191e-07
+small_unusual_3500	0.45	Separate risk	final_mse	1.98700924375039e-05	4.44530290050572e-07
+small_unusual_3500	0.45	Separate risk	focus_final_mse	5.34648667653571e-05	1.45220119788934e-06
+small_unusual_3500	0.45	Separate risk	information_gain	0.438811836799571	0.00524762004999836
+small_unusual_3500	0.45	Hierarchical risk	detections	8.418	0.139619264709983
+small_unusual_3500	0.45	Hierarchical risk	detections_after_5	2.712	0.0731903385106435
+small_unusual_3500	0.45	Hierarchical risk	customer_detections	2.27	0.0828971886602649
+small_unusual_3500	0.45	Hierarchical risk	customer_inspections	118.668	1.34740140012772
+small_unusual_3500	0.45	Hierarchical risk	false_indications	7.096	0.118294357896818
+small_unusual_3500	0.45	Hierarchical risk	mean_squared_error	2.14260524751433e-05	3.19044379373665e-07
+small_unusual_3500	0.45	Hierarchical risk	focus_mean_squared_error	6.20463305202814e-05	1.04568749328133e-06
+small_unusual_3500	0.45	Hierarchical risk	mse_after_5	2.19947992314295e-05	3.63431507434849e-07
+small_unusual_3500	0.45	Hierarchical risk	focus_mse_after_5	6.4863863604945e-05	1.17906437240912e-06
+small_unusual_3500	0.45	Hierarchical risk	final_mse	2.11557097301719e-05	4.82144978192488e-07
+small_unusual_3500	0.45	Hierarchical risk	focus_final_mse	5.60444538838786e-05	1.62888917670462e-06
+small_unusual_3500	0.45	Hierarchical risk	information_gain	0.427649884150821	0.00532073245718186
+small_unusual_3500	0.45	Equal independent	detections	8.82	0.13450421095836
+small_unusual_3500	0.45	Equal independent	detections_after_5	2.868	0.0747283121800738
+small_unusual_3500	0.45	Equal independent	customer_detections	3.464	0.0818707128786265
+small_unusual_3500	0.45	Equal independent	customer_inspections	180	0
+small_unusual_3500	0.45	Equal independent	false_indications	7.044	0.120237440442519
+small_unusual_3500	0.45	Equal independent	mean_squared_error	1.96139684508718e-05	3.01189035414877e-07
+small_unusual_3500	0.45	Equal independent	focus_mean_squared_error	5.66427455633553e-05	9.44961951257258e-07
+small_unusual_3500	0.45	Equal independent	mse_after_5	2.00838224956291e-05	3.33145664406536e-07
+small_unusual_3500	0.45	Equal independent	focus_mse_after_5	5.97840557002258e-05	1.08755762296075e-06
+small_unusual_3500	0.45	Equal independent	final_mse	1.81330544615756e-05	4.62287544531309e-07
+small_unusual_3500	0.45	Equal independent	focus_final_mse	4.58642695484176e-05	1.50590006590538e-06
+small_unusual_3500	0.45	Equal independent	information_gain	0.485474594517688	0.00571538599090062
+small_unusual_3500	0.15	Equal	detections	8.82	0.13450421095836
+small_unusual_3500	0.15	Equal	detections_after_5	2.868	0.0747283121800738
+small_unusual_3500	0.15	Equal	customer_detections	3.464	0.0818707128786265
+small_unusual_3500	0.15	Equal	customer_inspections	180	0
+small_unusual_3500	0.15	Equal	false_indications	7.044	0.120237440442519
+small_unusual_3500	0.15	Equal	mean_squared_error	2.20478733389545e-05	3.18738290183015e-07
+small_unusual_3500	0.15	Equal	focus_mean_squared_error	6.48375470425219e-05	1.17927363013831e-06
+small_unusual_3500	0.15	Equal	mse_after_5	2.24582959100167e-05	3.84393783307117e-07
+small_unusual_3500	0.15	Equal	focus_mse_after_5	6.7736024953113e-05	1.34775336292274e-06
+small_unusual_3500	0.15	Equal	final_mse	2.17637167101508e-05	4.27480634623063e-07
+small_unusual_3500	0.15	Equal	focus_final_mse	5.88185398875322e-05	1.55689604343315e-06
+small_unusual_3500	0.15	Equal	information_gain	0.274181012321185	0.00453885784207371
+small_unusual_3500	0.15	Fully pooled	detections	8.82	0.13450421095836
+small_unusual_3500	0.15	Fully pooled	detections_after_5	2.868	0.0747283121800738
+small_unusual_3500	0.15	Fully pooled	customer_detections	3.464	0.0818707128786265
+small_unusual_3500	0.15	Fully pooled	customer_inspections	180	0
+small_unusual_3500	0.15	Fully pooled	false_indications	7.044	0.120237440442519
+small_unusual_3500	0.15	Fully pooled	mean_squared_error	2.31027109842542e-05	3.47271273718515e-07
+small_unusual_3500	0.15	Fully pooled	focus_mean_squared_error	6.63247537710245e-05	1.3073621093426e-06
+small_unusual_3500	0.15	Fully pooled	mse_after_5	2.3415053057049e-05	4.24302872635042e-07
+small_unusual_3500	0.15	Fully pooled	focus_mse_after_5	6.90962433772166e-05	1.49512808938745e-06
+small_unusual_3500	0.15	Fully pooled	final_mse	2.33695884810035e-05	4.55722176987672e-07
+small_unusual_3500	0.15	Fully pooled	focus_final_mse	6.14295895961693e-05	1.68188956855179e-06
+small_unusual_3500	0.15	Fully pooled	information_gain	0.252849709853441	0.00476083054787419
+small_unusual_3500	0.15	Separate risk	detections	8.424	0.13936748038613
+small_unusual_3500	0.15	Separate risk	detections_after_5	2.736	0.0737528777333326
+small_unusual_3500	0.15	Separate risk	customer_detections	2.276	0.0821043863659003
+small_unusual_3500	0.15	Separate risk	customer_inspections	119.124	1.36125062149078
+small_unusual_3500	0.15	Separate risk	false_indications	7.128	0.119347054588196
+small_unusual_3500	0.15	Separate risk	mean_squared_error	1.97868956446069e-05	2.03833054100134e-07
+small_unusual_3500	0.15	Separate risk	focus_mean_squared_error	6.339140302041e-05	5.89220164886639e-07
+small_unusual_3500	0.15	Separate risk	mse_after_5	2.02169527370368e-05	2.1326677618648e-07
+small_unusual_3500	0.15	Separate risk	focus_mse_after_5	6.53104414398485e-05	6.20826415658758e-07
+small_unusual_3500	0.15	Separate risk	final_mse	1.88494885082095e-05	3.23720052197307e-07
+small_unusual_3500	0.15	Separate risk	focus_final_mse	5.75466574215825e-05	1.07141671272782e-06
+small_unusual_3500	0.15	Separate risk	information_gain	0.306190753286942	0.00386673710599741
+small_unusual_3500	0.15	Hierarchical risk	detections	8.416	0.139989578770452
+small_unusual_3500	0.15	Hierarchical risk	detections_after_5	2.716	0.073385686055495
+small_unusual_3500	0.15	Hierarchical risk	customer_detections	2.268	0.0827408247975349
+small_unusual_3500	0.15	Hierarchical risk	customer_inspections	118.344	1.34222743115834
+small_unusual_3500	0.15	Hierarchical risk	false_indications	7.08	0.118892686662737
+small_unusual_3500	0.15	Hierarchical risk	mean_squared_error	2.24739879681569e-05	3.35145480445262e-07
+small_unusual_3500	0.15	Hierarchical risk	focus_mean_squared_error	6.72020090567156e-05	1.21756349280202e-06
+small_unusual_3500	0.15	Hierarchical risk	mse_after_5	2.28950755718519e-05	3.89381390353811e-07
+small_unusual_3500	0.15	Hierarchical risk	focus_mse_after_5	6.95208655375095e-05	1.36288644953938e-06
+small_unusual_3500	0.15	Hierarchical risk	final_mse	2.26294793999842e-05	4.43616220395537e-07
+small_unusual_3500	0.15	Hierarchical risk	focus_final_mse	6.31427374776829e-05	1.62026720453312e-06
+small_unusual_3500	0.15	Hierarchical risk	information_gain	0.264977362690579	0.00440672940665508
+small_unusual_3500	0.15	Equal independent	detections	8.82	0.13450421095836
+small_unusual_3500	0.15	Equal independent	detections_after_5	2.868	0.0747283121800738
+small_unusual_3500	0.15	Equal independent	customer_detections	3.464	0.0818707128786265
+small_unusual_3500	0.15	Equal independent	customer_inspections	180	0
+small_unusual_3500	0.15	Equal independent	false_indications	7.044	0.120237440442519
+small_unusual_3500	0.15	Equal independent	mean_squared_error	1.90800340071657e-05	2.2078769071476e-07
+small_unusual_3500	0.15	Equal independent	focus_mean_squared_error	6.05607691717515e-05	6.86781732212985e-07
+small_unusual_3500	0.15	Equal independent	mse_after_5	1.95935289426493e-05	2.36788646196873e-07
+small_unusual_3500	0.15	Equal independent	focus_mse_after_5	6.31765143720003e-05	7.6440685486476e-07
+small_unusual_3500	0.15	Equal independent	final_mse	1.73856392138876e-05	3.40210674872452e-07
+small_unusual_3500	0.15	Equal independent	focus_final_mse	5.16493615324684e-05	1.13536914937037e-06
+small_unusual_3500	0.15	Equal independent	information_gain	0.331633980885718	0.00410940891724475
+small_unusual_5000	0.45	Equal	detections	5.724	0.106876063671769
+small_unusual_5000	0.45	Equal	detections_after_5	1.94	0.061321453352661
+small_unusual_5000	0.45	Equal	customer_detections	2.548	0.0698652582376766
+small_unusual_5000	0.45	Equal	customer_inspections	180	0
+small_unusual_5000	0.45	Equal	false_indications	7.206	0.119212210373788
+small_unusual_5000	0.45	Equal	mean_squared_error	2.05098030868281e-05	3.85884278130996e-07
+small_unusual_5000	0.45	Equal	focus_mean_squared_error	2.58048447793659e-05	7.01270477594142e-07
+small_unusual_5000	0.45	Equal	mse_after_5	2.07858216178979e-05	4.25096656717044e-07
+small_unusual_5000	0.45	Equal	focus_mse_after_5	2.59257965732465e-05	7.74744986621366e-07
+small_unusual_5000	0.45	Equal	final_mse	1.90347305340506e-05	4.4409159216551e-07
+small_unusual_5000	0.45	Equal	focus_final_mse	2.63983068934918e-05	1.06347044088062e-06
+small_unusual_5000	0.45	Equal	information_gain	0.40261906928247	0.0051311336994633
+small_unusual_5000	0.45	Fully pooled	detections	5.724	0.106876063671769
+small_unusual_5000	0.45	Fully pooled	detections_after_5	1.94	0.061321453352661
+small_unusual_5000	0.45	Fully pooled	customer_detections	2.548	0.0698652582376766
+small_unusual_5000	0.45	Fully pooled	customer_inspections	180	0
+small_unusual_5000	0.45	Fully pooled	false_indications	7.206	0.119212210373788
+small_unusual_5000	0.45	Fully pooled	mean_squared_error	2.60088289173751e-05	5.01351461582416e-07
+small_unusual_5000	0.45	Fully pooled	focus_mean_squared_error	4.18261626133717e-05	1.23347397359545e-06
+small_unusual_5000	0.45	Fully pooled	mse_after_5	2.61101415228468e-05	5.89582194342754e-07
+small_unusual_5000	0.45	Fully pooled	focus_mse_after_5	4.12579399085665e-05	1.36437645029356e-06
+small_unusual_5000	0.45	Fully pooled	final_mse	2.59770991549178e-05	5.55348361297626e-07
+small_unusual_5000	0.45	Fully pooled	focus_final_mse	4.67739500949834e-05	1.57813296437652e-06
+small_unusual_5000	0.45	Fully pooled	information_gain	0.303690147026476	0.00589741085093125
+small_unusual_5000	0.45	Separate risk	detections	5.398	0.107323009913596
+small_unusual_5000	0.45	Separate risk	detections_after_5	1.828	0.061354386326023
+small_unusual_5000	0.45	Separate risk	customer_detections	1.838	0.069000246870111
+small_unusual_5000	0.45	Separate risk	customer_inspections	129.528	1.38888892893342
+small_unusual_5000	0.45	Separate risk	false_indications	7.334	0.127205544301347
+small_unusual_5000	0.45	Separate risk	mean_squared_error	1.92314769140982e-05	3.53324016121116e-07
+small_unusual_5000	0.45	Separate risk	focus_mean_squared_error	1.97825326083128e-05	4.34702076955116e-07
+small_unusual_5000	0.45	Separate risk	mse_after_5	1.96293766926862e-05	3.86461543461211e-07
+small_unusual_5000	0.45	Separate risk	focus_mse_after_5	1.99676677429601e-05	4.88655123349877e-07
+small_unusual_5000	0.45	Separate risk	final_mse	1.70887665242838e-05	4.29906645552777e-07
+small_unusual_5000	0.45	Separate risk	focus_final_mse	1.96000317582906e-05	7.46513471129987e-07
+small_unusual_5000	0.45	Separate risk	information_gain	0.389891820005727	0.00469645516938895
+small_unusual_5000	0.45	Hierarchical risk	detections	5.406	0.107598712659269
+small_unusual_5000	0.45	Hierarchical risk	detections_after_5	1.826	0.0611795216370272
+small_unusual_5000	0.45	Hierarchical risk	customer_detections	1.828	0.0693863165317463
+small_unusual_5000	0.45	Hierarchical risk	customer_inspections	128.388	1.39751960060249
+small_unusual_5000	0.45	Hierarchical risk	false_indications	7.332	0.125933595760155
+small_unusual_5000	0.45	Hierarchical risk	mean_squared_error	1.99268083825156e-05	3.63621804105965e-07
+small_unusual_5000	0.45	Hierarchical risk	focus_mean_squared_error	2.6861245359547e-05	6.54132967336813e-07
+small_unusual_5000	0.45	Hierarchical risk	mse_after_5	2.00959797081143e-05	4.00749971586925e-07
+small_unusual_5000	0.45	Hierarchical risk	focus_mse_after_5	2.65891608961977e-05	7.12357006203724e-07
+small_unusual_5000	0.45	Hierarchical risk	final_mse	1.84427688353294e-05	4.1491503441895e-07
+small_unusual_5000	0.45	Hierarchical risk	focus_final_mse	2.89000583736568e-05	1.01419733804932e-06
+small_unusual_5000	0.45	Hierarchical risk	information_gain	0.38573140294291	0.00495817244039506
+small_unusual_5000	0.45	Equal independent	detections	5.724	0.106876063671769
+small_unusual_5000	0.45	Equal independent	detections_after_5	1.94	0.061321453352661
+small_unusual_5000	0.45	Equal independent	customer_detections	2.548	0.0698652582376766
+small_unusual_5000	0.45	Equal independent	customer_inspections	180	0
+small_unusual_5000	0.45	Equal independent	false_indications	7.206	0.119212210373788
+small_unusual_5000	0.45	Equal independent	mean_squared_error	1.98521927757287e-05	3.6541764002355e-07
+small_unusual_5000	0.45	Equal independent	focus_mean_squared_error	1.91892943581832e-05	5.00091150690233e-07
+small_unusual_5000	0.45	Equal independent	mse_after_5	2.0220337771444e-05	3.96927506246808e-07
+small_unusual_5000	0.45	Equal independent	focus_mse_after_5	1.95639842284959e-05	5.68169505965674e-07
+small_unusual_5000	0.45	Equal independent	final_mse	1.80886991868027e-05	4.43202443934885e-07
+small_unusual_5000	0.45	Equal independent	focus_final_mse	1.83803241806963e-05	8.33719927264609e-07
+small_unusual_5000	0.45	Equal independent	information_gain	0.411815144624949	0.00490821910558813
+small_unusual_5000	0.15	Equal	detections	5.724	0.106876063671769
+small_unusual_5000	0.15	Equal	detections_after_5	1.94	0.061321453352661
+small_unusual_5000	0.15	Equal	customer_detections	2.548	0.0698652582376766
+small_unusual_5000	0.15	Equal	customer_inspections	180	0
+small_unusual_5000	0.15	Equal	false_indications	7.206	0.119212210373788
+small_unusual_5000	0.15	Equal	mean_squared_error	2.17968255874182e-05	3.37860154002729e-07
+small_unusual_5000	0.15	Equal	focus_mean_squared_error	3.24787574680992e-05	7.72709076202967e-07
+small_unusual_5000	0.15	Equal	mse_after_5	2.18631052318361e-05	3.79715706148382e-07
+small_unusual_5000	0.15	Equal	focus_mse_after_5	3.19605539380948e-05	8.3520361750122e-07
+small_unusual_5000	0.15	Equal	final_mse	2.1311007545302e-05	3.66553772289082e-07
+small_unusual_5000	0.15	Equal	focus_final_mse	3.5833413365479e-05	1.04643350007673e-06
+small_unusual_5000	0.15	Equal	information_gain	0.235047274352242	0.00397562677644706
+small_unusual_5000	0.15	Fully pooled	detections	5.724	0.106876063671769
+small_unusual_5000	0.15	Fully pooled	detections_after_5	1.94	0.061321453352661
+small_unusual_5000	0.15	Fully pooled	customer_detections	2.548	0.0698652582376766
+small_unusual_5000	0.15	Fully pooled	customer_inspections	180	0
+small_unusual_5000	0.15	Fully pooled	false_indications	7.206	0.119212210373788
+small_unusual_5000	0.15	Fully pooled	mean_squared_error	2.27955078633833e-05	3.60279378519849e-07
+small_unusual_5000	0.15	Fully pooled	focus_mean_squared_error	3.52574343742287e-05	8.70858881770705e-07
+small_unusual_5000	0.15	Fully pooled	mse_after_5	2.27593519465669e-05	4.10347621318505e-07
+small_unusual_5000	0.15	Fully pooled	focus_mse_after_5	3.44986246883034e-05	9.40453364781168e-07
+small_unusual_5000	0.15	Fully pooled	final_mse	2.27642661041716e-05	3.95449976587478e-07
+small_unusual_5000	0.15	Fully pooled	focus_final_mse	3.97569400255091e-05	1.15501330918908e-06
+small_unusual_5000	0.15	Fully pooled	information_gain	0.217444776988212	0.00411744940666983
+small_unusual_5000	0.15	Separate risk	detections	5.408	0.107191660609436
+small_unusual_5000	0.15	Separate risk	detections_after_5	1.828	0.0611580953370075
+small_unusual_5000	0.15	Separate risk	customer_detections	1.85	0.0689384146178315
+small_unusual_5000	0.15	Separate risk	customer_inspections	129.828	1.38901099170242
+small_unusual_5000	0.15	Separate risk	false_indications	7.334	0.127488802604696
+small_unusual_5000	0.15	Separate risk	mean_squared_error	1.91271050649126e-05	2.83999436275875e-07
+small_unusual_5000	0.15	Separate risk	focus_mean_squared_error	2.02576308282197e-05	3.1600830486428e-07
+small_unusual_5000	0.15	Separate risk	mse_after_5	1.94945352779493e-05	3.01682387440412e-07
+small_unusual_5000	0.15	Separate risk	focus_mse_after_5	2.05088545776957e-05	3.48871977515331e-07
+small_unusual_5000	0.15	Separate risk	final_mse	1.72411811441622e-05	3.30869797630406e-07
+small_unusual_5000	0.15	Separate risk	focus_final_mse	1.94921645648331e-05	5.44236054092803e-07
+small_unusual_5000	0.15	Separate risk	information_gain	0.264326287278141	0.00335437986442523
+small_unusual_5000	0.15	Hierarchical risk	detections	5.392	0.106787072990675
+small_unusual_5000	0.15	Hierarchical risk	detections_after_5	1.822	0.0608278888679222
+small_unusual_5000	0.15	Hierarchical risk	customer_detections	1.814	0.068645702450553
+small_unusual_5000	0.15	Hierarchical risk	customer_inspections	127.464	1.38457629295826
+small_unusual_5000	0.15	Hierarchical risk	false_indications	7.302	0.126100732708336
+small_unusual_5000	0.15	Hierarchical risk	mean_squared_error	2.13711034820162e-05	3.1967044054235e-07
+small_unusual_5000	0.15	Hierarchical risk	focus_mean_squared_error	3.3250796626939e-05	7.40397474331789e-07
+small_unusual_5000	0.15	Hierarchical risk	mse_after_5	2.13273227825462e-05	3.53360751590091e-07
+small_unusual_5000	0.15	Hierarchical risk	focus_mse_after_5	3.24749291099419e-05	8.04084559830415e-07
+small_unusual_5000	0.15	Hierarchical risk	final_mse	2.09896005675713e-05	3.42997713968908e-07
+small_unusual_5000	0.15	Hierarchical risk	focus_final_mse	3.76946968447495e-05	1.02964087092737e-06
+small_unusual_5000	0.15	Hierarchical risk	information_gain	0.230477804975389	0.00389270583416306
+small_unusual_5000	0.15	Equal independent	detections	5.724	0.106876063671769
+small_unusual_5000	0.15	Equal independent	detections_after_5	1.94	0.061321453352661
+small_unusual_5000	0.15	Equal independent	customer_detections	2.548	0.0698652582376766
+small_unusual_5000	0.15	Equal independent	customer_inspections	180	0
+small_unusual_5000	0.15	Equal independent	false_indications	7.206	0.119212210373788
+small_unusual_5000	0.15	Equal independent	mean_squared_error	1.93165223372956e-05	2.89530970656491e-07
+small_unusual_5000	0.15	Equal independent	focus_mean_squared_error	1.9651800828522e-05	3.60608932831194e-07
+small_unusual_5000	0.15	Equal independent	mse_after_5	1.97172005520255e-05	3.0567183460933e-07
+small_unusual_5000	0.15	Equal independent	focus_mse_after_5	2.00985992549276e-05	4.02484203923908e-07
+small_unusual_5000	0.15	Equal independent	final_mse	1.75258922611762e-05	3.36603037536484e-07
+small_unusual_5000	0.15	Equal independent	focus_final_mse	1.8370349278026e-05	6.05986617367577e-07
+small_unusual_5000	0.15	Equal independent	information_gain	0.276540441457886	0.00340359114664372
+lower_sensitivity	0.45	Equal	detections	6.904	0.128773962690187
+lower_sensitivity	0.45	Equal	detections_after_5	2.346	0.0704734063459686
+lower_sensitivity	0.45	Equal	customer_detections	1.674	0.0650531461471873
+lower_sensitivity	0.45	Equal	customer_inspections	180	0
+lower_sensitivity	0.45	Equal	false_indications	7.034	0.115292118312963
+lower_sensitivity	0.45	Equal	mean_squared_error	1.50277133300609e-05	3.61699266987312e-07
+lower_sensitivity	0.45	Equal	focus_mean_squared_error	1.52458863073936e-05	7.2661760450136e-07
+lower_sensitivity	0.45	Equal	mse_after_5	1.52333892317987e-05	4.09979469271374e-07
+lower_sensitivity	0.45	Equal	focus_mse_after_5	1.55151029054809e-05	8.10668242982318e-07
+lower_sensitivity	0.45	Equal	final_mse	1.5319974014166e-05	4.33491194215423e-07
+lower_sensitivity	0.45	Equal	focus_final_mse	1.58914638775626e-05	9.05921030626313e-07
+lower_sensitivity	0.45	Equal	information_gain	0.44962379088956	0.00505655692027543
+lower_sensitivity	0.45	Fully pooled	detections	6.904	0.128773962690187
+lower_sensitivity	0.45	Fully pooled	detections_after_5	2.346	0.0704734063459686
+lower_sensitivity	0.45	Fully pooled	customer_detections	1.674	0.0650531461471873
+lower_sensitivity	0.45	Fully pooled	customer_inspections	180	0
+lower_sensitivity	0.45	Fully pooled	false_indications	7.034	0.115292118312963
+lower_sensitivity	0.45	Fully pooled	mean_squared_error	1.86961066272466e-05	4.41963894733707e-07
+lower_sensitivity	0.45	Fully pooled	focus_mean_squared_error	1.91048179808853e-05	9.20078851831426e-07
+lower_sensitivity	0.45	Fully pooled	mse_after_5	1.8983917407946e-05	5.47229375072235e-07
+lower_sensitivity	0.45	Fully pooled	focus_mse_after_5	1.94122640607665e-05	1.10089826960613e-06
+lower_sensitivity	0.45	Fully pooled	final_mse	2.08214944561304e-05	6.03379108681052e-07
+lower_sensitivity	0.45	Fully pooled	focus_final_mse	2.16582322621899e-05	1.1828363456349e-06
+lower_sensitivity	0.45	Fully pooled	information_gain	0.36394812997362	0.00578045522688001
+lower_sensitivity	0.45	Separate risk	detections	7.106	0.137649638015112
+lower_sensitivity	0.45	Separate risk	detections_after_5	2.312	0.070705803306677
+lower_sensitivity	0.45	Separate risk	customer_detections	1.644	0.0938303590131949
+lower_sensitivity	0.45	Separate risk	customer_inspections	173.924	4.4163193046247
+lower_sensitivity	0.45	Separate risk	false_indications	7.01	0.118117328986113
+lower_sensitivity	0.45	Separate risk	mean_squared_error	1.41723092809139e-05	3.57841461971962e-07
+lower_sensitivity	0.45	Separate risk	focus_mean_squared_error	1.4391536215654e-05	7.01645900001568e-07
+lower_sensitivity	0.45	Separate risk	mse_after_5	1.44534671693487e-05	3.92684438575876e-07
+lower_sensitivity	0.45	Separate risk	focus_mse_after_5	1.4766864311576e-05	7.5966565566217e-07
+lower_sensitivity	0.45	Separate risk	final_mse	1.39418711942763e-05	3.98449345619613e-07
+lower_sensitivity	0.45	Separate risk	focus_final_mse	1.40231519780884e-05	7.87452822815528e-07
+lower_sensitivity	0.45	Separate risk	information_gain	0.434058663042592	0.00490817955039091
+lower_sensitivity	0.45	Hierarchical risk	detections	7.11	0.138282479324665
+lower_sensitivity	0.45	Hierarchical risk	detections_after_5	2.316	0.0707835335175808
+lower_sensitivity	0.45	Hierarchical risk	customer_detections	1.636	0.0933404138930801
+lower_sensitivity	0.45	Hierarchical risk	customer_inspections	173.888	4.42728003734326
+lower_sensitivity	0.45	Hierarchical risk	false_indications	7.02	0.116043665335636
+lower_sensitivity	0.45	Hierarchical risk	mean_squared_error	1.46820383322132e-05	3.61911855104165e-07
+lower_sensitivity	0.45	Hierarchical risk	focus_mean_squared_error	1.50155519494707e-05	7.28552492660716e-07
+lower_sensitivity	0.45	Hierarchical risk	mse_after_5	1.48801444320739e-05	3.96048903307721e-07
+lower_sensitivity	0.45	Hierarchical risk	focus_mse_after_5	1.54202085964195e-05	7.97268991705989e-07
+lower_sensitivity	0.45	Hierarchical risk	final_mse	1.49630883851527e-05	4.33110588997836e-07
+lower_sensitivity	0.45	Hierarchical risk	focus_final_mse	1.52222784457266e-05	8.45016371780791e-07
+lower_sensitivity	0.45	Hierarchical risk	information_gain	0.431695622420032	0.00527324445279133
+lower_sensitivity	0.45	Equal independent	detections	6.904	0.128773962690187
+lower_sensitivity	0.45	Equal independent	detections_after_5	2.346	0.0704734063459686
+lower_sensitivity	0.45	Equal independent	customer_detections	1.674	0.0650531461471873
+lower_sensitivity	0.45	Equal independent	customer_inspections	180	0
+lower_sensitivity	0.45	Equal independent	false_indications	7.034	0.115292118312963
+lower_sensitivity	0.45	Equal independent	mean_squared_error	1.46003129734663e-05	3.64343837112426e-07
+lower_sensitivity	0.45	Equal independent	focus_mean_squared_error	1.47404239900708e-05	7.12038007650939e-07
+lower_sensitivity	0.45	Equal independent	mse_after_5	1.47288984494405e-05	4.03037044419045e-07
+lower_sensitivity	0.45	Equal independent	focus_mse_after_5	1.48932242598831e-05	7.70277829829525e-07
+lower_sensitivity	0.45	Equal independent	final_mse	1.45525970867215e-05	4.22849996174234e-07
+lower_sensitivity	0.45	Equal independent	focus_final_mse	1.48868022713392e-05	8.66513212458329e-07
+lower_sensitivity	0.45	Equal independent	information_gain	0.461090218613215	0.00530861842283545
+lower_sensitivity	0.3	Equal	detections	6.904	0.128773962690187
+lower_sensitivity	0.3	Equal	detections_after_5	2.346	0.0704734063459686
+lower_sensitivity	0.3	Equal	customer_detections	1.674	0.0650531461471873
+lower_sensitivity	0.3	Equal	customer_inspections	180	0
+lower_sensitivity	0.3	Equal	false_indications	7.034	0.115292118312963
+lower_sensitivity	0.3	Equal	mean_squared_error	1.50647095548307e-05	3.60054615446963e-07
+lower_sensitivity	0.3	Equal	focus_mean_squared_error	1.53616652485067e-05	7.42217077719356e-07
+lower_sensitivity	0.3	Equal	mse_after_5	1.52962641916542e-05	4.04520833712305e-07
+lower_sensitivity	0.3	Equal	focus_mse_after_5	1.56379593469261e-05	8.23725393312554e-07
+lower_sensitivity	0.3	Equal	final_mse	1.54078995389436e-05	4.22766091764873e-07
+lower_sensitivity	0.3	Equal	focus_final_mse	1.60571830552102e-05	8.86738879445555e-07
+lower_sensitivity	0.3	Equal	information_gain	0.358277000735289	0.00441632537237012
+lower_sensitivity	0.3	Fully pooled	detections	6.904	0.128773962690187
+lower_sensitivity	0.3	Fully pooled	detections_after_5	2.346	0.0704734063459686
+lower_sensitivity	0.3	Fully pooled	customer_detections	1.674	0.0650531461471873
+lower_sensitivity	0.3	Fully pooled	customer_inspections	180	0
+lower_sensitivity	0.3	Fully pooled	false_indications	7.034	0.115292118312963
+lower_sensitivity	0.3	Fully pooled	mean_squared_error	1.71832284058044e-05	4.05548556850213e-07
+lower_sensitivity	0.3	Fully pooled	focus_mean_squared_error	1.75669538210222e-05	8.54829873016866e-07
+lower_sensitivity	0.3	Fully pooled	mse_after_5	1.73637436782315e-05	4.78014077362552e-07
+lower_sensitivity	0.3	Fully pooled	focus_mse_after_5	1.77661499785872e-05	9.87517968086374e-07
+lower_sensitivity	0.3	Fully pooled	final_mse	1.88160432657376e-05	5.26577062535318e-07
+lower_sensitivity	0.3	Fully pooled	focus_final_mse	1.95606071712322e-05	1.06590259178373e-06
+lower_sensitivity	0.3	Fully pooled	information_gain	0.308893348544195	0.00494904767698924
+lower_sensitivity	0.3	Separate risk	detections	7.106	0.137358154199341
+lower_sensitivity	0.3	Separate risk	detections_after_5	2.318	0.0707938948716781
+lower_sensitivity	0.3	Separate risk	customer_detections	1.638	0.0938057088990011
+lower_sensitivity	0.3	Separate risk	customer_inspections	173.852	4.43024088064307
+lower_sensitivity	0.3	Separate risk	false_indications	7.014	0.118014672502413
+lower_sensitivity	0.3	Separate risk	mean_squared_error	1.38353645889294e-05	3.52070275536751e-07
+lower_sensitivity	0.3	Separate risk	focus_mean_squared_error	1.40993030897714e-05	6.93012077375712e-07
+lower_sensitivity	0.3	Separate risk	mse_after_5	1.41059014052201e-05	3.77255594851843e-07
+lower_sensitivity	0.3	Separate risk	focus_mse_after_5	1.44413269222906e-05	7.36390556161415e-07
+lower_sensitivity	0.3	Separate risk	final_mse	1.33469003464172e-05	3.71533460170872e-07
+lower_sensitivity	0.3	Separate risk	focus_final_mse	1.35388112199213e-05	7.38718803307553e-07
+lower_sensitivity	0.3	Separate risk	information_gain	0.363792389729582	0.00437484743211256
+lower_sensitivity	0.3	Hierarchical risk	detections	7.084	0.137052744991918
+lower_sensitivity	0.3	Hierarchical risk	detections_after_5	2.308	0.0704570819776236
+lower_sensitivity	0.3	Hierarchical risk	customer_detections	1.64	0.0935430414365621
+lower_sensitivity	0.3	Hierarchical risk	customer_inspections	174.164	4.4485635483026
+lower_sensitivity	0.3	Hierarchical risk	false_indications	7.026	0.115885749831582
+lower_sensitivity	0.3	Hierarchical risk	mean_squared_error	1.48315322494772e-05	3.65706617238575e-07
+lower_sensitivity	0.3	Hierarchical risk	focus_mean_squared_error	1.53060525129513e-05	7.55940623550737e-07
+lower_sensitivity	0.3	Hierarchical risk	mse_after_5	1.49725708966154e-05	3.93766685403851e-07
+lower_sensitivity	0.3	Hierarchical risk	focus_mse_after_5	1.55747466060698e-05	8.17195817931648e-07
+lower_sensitivity	0.3	Hierarchical risk	final_mse	1.51976300505612e-05	4.38076796709299e-07
+lower_sensitivity	0.3	Hierarchical risk	focus_final_mse	1.57000508340345e-05	8.72463672383688e-07
+lower_sensitivity	0.3	Hierarchical risk	information_gain	0.353378884833713	0.00495759807594536
+lower_sensitivity	0.3	Equal independent	detections	6.904	0.128773962690187
+lower_sensitivity	0.3	Equal independent	detections_after_5	2.346	0.0704734063459686
+lower_sensitivity	0.3	Equal independent	customer_detections	1.674	0.0650531461471873
+lower_sensitivity	0.3	Equal independent	customer_inspections	180	0
+lower_sensitivity	0.3	Equal independent	false_indications	7.034	0.115292118312963
+lower_sensitivity	0.3	Equal independent	mean_squared_error	1.41182189523916e-05	3.53693819124832e-07
+lower_sensitivity	0.3	Equal independent	focus_mean_squared_error	1.43270335544277e-05	6.9970659786171e-07
+lower_sensitivity	0.3	Equal independent	mse_after_5	1.43150352559096e-05	3.8289309388788e-07
+lower_sensitivity	0.3	Equal independent	focus_mse_after_5	1.45391579686243e-05	7.42210026026679e-07
+lower_sensitivity	0.3	Equal independent	final_mse	1.37178222337518e-05	3.88568670728808e-07
+lower_sensitivity	0.3	Equal independent	focus_final_mse	1.41070732829823e-05	8.01398016750234e-07
+lower_sensitivity	0.3	Equal independent	information_gain	0.38186042588796	0.00453152941136367
+higher_susceptibility	0.45	Equal	detections	10.948	0.173316673573772
+higher_susceptibility	0.45	Equal	detections_after_5	3.546	0.0856881141454964
+higher_susceptibility	0.45	Equal	customer_detections	2.818	0.0881890390764434
+higher_susceptibility	0.45	Equal	customer_inspections	180	0
+higher_susceptibility	0.45	Equal	false_indications	7.178	0.118865006539179
+higher_susceptibility	0.45	Equal	mean_squared_error	4.9516403510355e-05	1.26883787793623e-06
+higher_susceptibility	0.45	Equal	focus_mean_squared_error	5.16085803162879e-05	2.56593917062143e-06
+higher_susceptibility	0.45	Equal	mse_after_5	5.15543618191355e-05	1.42374869065138e-06
+higher_susceptibility	0.45	Equal	focus_mse_after_5	5.40310665804562e-05	2.83301224601274e-06
+higher_susceptibility	0.45	Equal	final_mse	3.97405294474923e-05	1.14770645301363e-06
+higher_susceptibility	0.45	Equal	focus_final_mse	4.14471036928187e-05	2.24619522225154e-06
+higher_susceptibility	0.45	Equal	information_gain	0.528350748784674	0.00574452563959801
+higher_susceptibility	0.45	Fully pooled	detections	10.948	0.173316673573772
+higher_susceptibility	0.45	Fully pooled	detections_after_5	3.546	0.0856881141454964
+higher_susceptibility	0.45	Fully pooled	customer_detections	2.818	0.0881890390764434
+higher_susceptibility	0.45	Fully pooled	customer_inspections	180	0
+higher_susceptibility	0.45	Fully pooled	false_indications	7.178	0.118865006539179
+higher_susceptibility	0.45	Fully pooled	mean_squared_error	5.00633465895736e-05	1.26806507491161e-06
+higher_susceptibility	0.45	Fully pooled	focus_mean_squared_error	5.1779842724567e-05	2.55169088070442e-06
+higher_susceptibility	0.45	Fully pooled	mse_after_5	5.18531584818811e-05	1.54843341422705e-06
+higher_susceptibility	0.45	Fully pooled	focus_mse_after_5	5.39861203547588e-05	2.95707781756265e-06
+higher_susceptibility	0.45	Fully pooled	final_mse	4.154895771049e-05	1.26634799328647e-06
+higher_susceptibility	0.45	Fully pooled	focus_final_mse	4.12114122407715e-05	2.26253313844586e-06
+higher_susceptibility	0.45	Fully pooled	information_gain	0.409045959767148	0.00654334676448922
+higher_susceptibility	0.45	Separate risk	detections	11.264	0.178987936360877
+higher_susceptibility	0.45	Separate risk	detections_after_5	3.618	0.0909102929415885
+higher_susceptibility	0.45	Separate risk	customer_detections	3.03	0.157898904772188
+higher_susceptibility	0.45	Separate risk	customer_inspections	185.984	5.22870444645486
+higher_susceptibility	0.45	Separate risk	false_indications	7.214	0.120388516020338
+higher_susceptibility	0.45	Separate risk	mean_squared_error	5.37805791442381e-05	1.41683071262902e-06
+higher_susceptibility	0.45	Separate risk	focus_mean_squared_error	5.53727737751285e-05	2.77875478463973e-06
+higher_susceptibility	0.45	Separate risk	mse_after_5	5.52902678330448e-05	1.48883450162352e-06
+higher_susceptibility	0.45	Separate risk	focus_mse_after_5	5.72314042334857e-05	2.94060021467159e-06
+higher_susceptibility	0.45	Separate risk	final_mse	4.72436283149965e-05	1.35051326292278e-06
+higher_susceptibility	0.45	Separate risk	focus_final_mse	4.8567413622566e-05	2.6939522455585e-06
+higher_susceptibility	0.45	Separate risk	information_gain	0.497727183375478	0.00556707119009994
+higher_susceptibility	0.45	Hierarchical risk	detections	11.222	0.179872566781489
+higher_susceptibility	0.45	Hierarchical risk	detections_after_5	3.616	0.0907389393271732
+higher_susceptibility	0.45	Hierarchical risk	customer_detections	3.048	0.158535987455963
+higher_susceptibility	0.45	Hierarchical risk	customer_inspections	186.824	5.22261020589565
+higher_susceptibility	0.45	Hierarchical risk	false_indications	7.228	0.119652268389117
+higher_susceptibility	0.45	Hierarchical risk	mean_squared_error	5.06998427021481e-05	1.33409251276409e-06
+higher_susceptibility	0.45	Hierarchical risk	focus_mean_squared_error	5.25784713765589e-05	2.66025930579894e-06
+higher_susceptibility	0.45	Hierarchical risk	mse_after_5	5.27678522773615e-05	1.49061759451032e-06
+higher_susceptibility	0.45	Hierarchical risk	focus_mse_after_5	5.47064459041916e-05	2.88579189868962e-06
+higher_susceptibility	0.45	Hierarchical risk	final_mse	4.20199126931584e-05	1.26752329195616e-06
+higher_susceptibility	0.45	Hierarchical risk	focus_final_mse	4.32100892522704e-05	2.37564762134182e-06
+higher_susceptibility	0.45	Hierarchical risk	information_gain	0.483258124196013	0.00527534755578723
+higher_susceptibility	0.45	Equal independent	detections	10.948	0.173316673573772
+higher_susceptibility	0.45	Equal independent	detections_after_5	3.546	0.0856881141454964
+higher_susceptibility	0.45	Equal independent	customer_detections	2.818	0.0881890390764434
+higher_susceptibility	0.45	Equal independent	customer_inspections	180	0
+higher_susceptibility	0.45	Equal independent	false_indications	7.178	0.118865006539179
+higher_susceptibility	0.45	Equal independent	mean_squared_error	5.22624831327164e-05	1.34952943739329e-06
+higher_susceptibility	0.45	Equal independent	focus_mean_squared_error	5.45065803692714e-05	2.70297398423176e-06
+higher_susceptibility	0.45	Equal independent	mse_after_5	5.39566125424252e-05	1.4423846284668e-06
+higher_susceptibility	0.45	Equal independent	focus_mse_after_5	5.68195751081885e-05	2.93244710992625e-06
+higher_susceptibility	0.45	Equal independent	final_mse	4.40485860960345e-05	1.22045274658865e-06
+higher_susceptibility	0.45	Equal independent	focus_final_mse	4.65664894175331e-05	2.53929942028371e-06
+higher_susceptibility	0.45	Equal independent	information_gain	0.559561699937504	0.00642458088701327
+higher_susceptibility	0.3	Equal	detections	10.948	0.173316673573772
+higher_susceptibility	0.3	Equal	detections_after_5	3.546	0.0856881141454964
+higher_susceptibility	0.3	Equal	customer_detections	2.818	0.0881890390764434
+higher_susceptibility	0.3	Equal	customer_inspections	180	0
+higher_susceptibility	0.3	Equal	false_indications	7.178	0.118865006539179
+higher_susceptibility	0.3	Equal	mean_squared_error	5.03962287069308e-05	1.27339120049028e-06
+higher_susceptibility	0.3	Equal	focus_mean_squared_error	5.26288922835699e-05	2.60149103842172e-06
+higher_susceptibility	0.3	Equal	mse_after_5	5.2432195767538e-05	1.43465396401193e-06
+higher_susceptibility	0.3	Equal	focus_mse_after_5	5.5034161361292e-05	2.86648191120803e-06
+higher_susceptibility	0.3	Equal	final_mse	4.08876550106341e-05	1.15787654253109e-06
+higher_susceptibility	0.3	Equal	focus_final_mse	4.22254299485933e-05	2.23094810265959e-06
+higher_susceptibility	0.3	Equal	information_gain	0.421925828980348	0.00508421409769035
+higher_susceptibility	0.3	Fully pooled	detections	10.948	0.173316673573772
+higher_susceptibility	0.3	Fully pooled	detections_after_5	3.546	0.0856881141454964
+higher_susceptibility	0.3	Fully pooled	customer_detections	2.818	0.0881890390764434
+higher_susceptibility	0.3	Fully pooled	customer_inspections	180	0
+higher_susceptibility	0.3	Fully pooled	false_indications	7.178	0.118865006539179
+higher_susceptibility	0.3	Fully pooled	mean_squared_error	5.07767469667134e-05	1.26882477804214e-06
+higher_susceptibility	0.3	Fully pooled	focus_mean_squared_error	5.28074749368436e-05	2.60264375050226e-06
+higher_susceptibility	0.3	Fully pooled	mse_after_5	5.25774964662333e-05	1.49725932070471e-06
+higher_susceptibility	0.3	Fully pooled	focus_mse_after_5	5.49787900670055e-05	2.9436874239976e-06
+higher_susceptibility	0.3	Fully pooled	final_mse	4.22697358771413e-05	1.22922111548322e-06
+higher_susceptibility	0.3	Fully pooled	focus_final_mse	4.24542615543658e-05	2.2799594317882e-06
+higher_susceptibility	0.3	Fully pooled	information_gain	0.356017762866437	0.00572641726392463
+higher_susceptibility	0.3	Separate risk	detections	11.238	0.179295861670101
+higher_susceptibility	0.3	Separate risk	detections_after_5	3.624	0.0908060541977126
+higher_susceptibility	0.3	Separate risk	customer_detections	3.022	0.158003044033486
+higher_susceptibility	0.3	Separate risk	customer_inspections	186.288	5.24850757602112
+higher_susceptibility	0.3	Separate risk	false_indications	7.186	0.120015062514923
+higher_susceptibility	0.3	Separate risk	mean_squared_error	5.48307413263157e-05	1.43230237731695e-06
+higher_susceptibility	0.3	Separate risk	focus_mean_squared_error	5.67106346525101e-05	2.81643590476631e-06
+higher_susceptibility	0.3	Separate risk	mse_after_5	5.63030474534473e-05	1.49384276468448e-06
+higher_susceptibility	0.3	Separate risk	focus_mse_after_5	5.85134114886897e-05	2.95526834148034e-06
+higher_susceptibility	0.3	Separate risk	final_mse	4.86212203512852e-05	1.35505821981901e-06
+higher_susceptibility	0.3	Separate risk	focus_final_mse	5.02727401265978e-05	2.70775914437518e-06
+higher_susceptibility	0.3	Separate risk	information_gain	0.423663923703552	0.00482112875784856
+higher_susceptibility	0.3	Hierarchical risk	detections	11.216	0.179139246787182
+higher_susceptibility	0.3	Hierarchical risk	detections_after_5	3.626	0.0918974334600979
+higher_susceptibility	0.3	Hierarchical risk	customer_detections	3.06	0.158300087920605
+higher_susceptibility	0.3	Hierarchical risk	customer_inspections	188.248	5.22436148230533
+higher_susceptibility	0.3	Hierarchical risk	false_indications	7.242	0.119948519351383
+higher_susceptibility	0.3	Hierarchical risk	mean_squared_error	5.09652790751709e-05	1.31891638432851e-06
+higher_susceptibility	0.3	Hierarchical risk	focus_mean_squared_error	5.31983360137406e-05	2.66532428921604e-06
+higher_susceptibility	0.3	Hierarchical risk	mse_after_5	5.32094126418999e-05	1.4975829251107e-06
+higher_susceptibility	0.3	Hierarchical risk	focus_mse_after_5	5.53801299245205e-05	2.8890140922816e-06
+higher_susceptibility	0.3	Hierarchical risk	final_mse	4.18448262930439e-05	1.24056529751117e-06
+higher_susceptibility	0.3	Hierarchical risk	focus_final_mse	4.3144932749717e-05	2.32242571238629e-06
+higher_susceptibility	0.3	Hierarchical risk	information_gain	0.400380489686471	0.00474728684438004
+higher_susceptibility	0.3	Equal independent	detections	10.948	0.173316673573772
+higher_susceptibility	0.3	Equal independent	detections_after_5	3.546	0.0856881141454964
+higher_susceptibility	0.3	Equal independent	customer_detections	2.818	0.0881890390764434
+higher_susceptibility	0.3	Equal independent	customer_inspections	180	0
+higher_susceptibility	0.3	Equal independent	false_indications	7.178	0.118865006539179
+higher_susceptibility	0.3	Equal independent	mean_squared_error	5.36781593462937e-05	1.37924452652886e-06
+higher_susceptibility	0.3	Equal independent	focus_mean_squared_error	5.61428481153189e-05	2.75838787722451e-06
+higher_susceptibility	0.3	Equal independent	mse_after_5	5.53018612840184e-05	1.4557060535709e-06
+higher_susceptibility	0.3	Equal independent	focus_mse_after_5	5.83685046104584e-05	2.95664522358522e-06
+higher_susceptibility	0.3	Equal independent	final_mse	4.60082107089778e-05	1.24516118946709e-06
+higher_susceptibility	0.3	Equal independent	focus_final_mse	4.8601416702099e-05	2.55780768740419e-06
+higher_susceptibility	0.3	Equal independent	information_gain	0.469163730947789	0.00558894507488905
