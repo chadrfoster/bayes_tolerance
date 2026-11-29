@@ -5,32 +5,42 @@
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Dhada et~al.(2025)Dhada, Bull, Girolami, and Parlikad]{dhada2025prognosis}
+\bibitem[Dhada et~al.(2025)Dhada, Bull, Girolami, and
+  Parlikad]{dhada2025prognosis}
 Maharshi Dhada, Lawrence Bull, Mark Girolami, and Ajith Parlikad.
-\newblock Collaborative prognosis using a weibull statistical hierarchical model.
+\newblock Collaborative prognosis using a weibull statistical hierarchical
+  model.
 \newblock \emph{Reliability Engineering \& System Safety}, page 111110, 2025.
 \newblock \doi{10.1016/j.ress.2025.111110}.
 
-\bibitem[Di~Francesco et~al.(2021)Di~Francesco, Chryssanthopoulos, Faber, and Bharadwaj]{difrancesco2021inspection}
-Domenic Di~Francesco, Marios Chryssanthopoulos, Michael~Havbro Faber, and Ujjwal Bharadwaj.
-\newblock Decision-theoretic inspection planning using imperfect and incomplete data.
+\bibitem[Di~Francesco et~al.(2021)Di~Francesco, Chryssanthopoulos, Faber, and
+  Bharadwaj]{difrancesco2021inspection}
+Domenic Di~Francesco, Marios Chryssanthopoulos, Michael~Havbro Faber, and
+  Ujjwal Bharadwaj.
+\newblock Decision-theoretic inspection planning using imperfect and incomplete
+  data.
 \newblock \emph{Data-Centric Engineering}, 2:\penalty0 e18, 2021.
 \newblock \doi{10.1017/dce.2021.18}.
 
-\bibitem[K{\i}z{\i}laslan et~al.(2024)K{\i}z{\i}laslan, Swanson, and Vitelli]{kizilaslan2024weibull}
+\bibitem[K{\i}z{\i}laslan et~al.(2024)K{\i}z{\i}laslan, Swanson, and
+  Vitelli]{kizilaslan2024weibull}
 Fatih K{\i}z{\i}laslan, David~Michael Swanson, and Valeria Vitelli.
-\newblock A weibull mixture cure frailty model for high-dimensional covariates, 2024.
+\newblock A weibull mixture cure frailty model for high-dimensional covariates,
+  2024.
 \newblock arXiv:2401.06575; published 2025, doi:10.1177/09622802251327687.
 
 \bibitem[Koshti(2017)]{koshti2017detection}
 Ajay~M. Koshti.
-\newblock Optimizing probability of detection point estimate demonstration, 2017.
+\newblock Optimizing probability of detection point estimate demonstration,
+  2017.
 \newblock NASA Technical Reports Server, document 20170002582.
 
 \bibitem[Koutsellis and Mourelatos(2020)]{koutsellis2020population}
 Themistoklis Koutsellis and Zissimos~P. Mourelatos.
-\newblock Parameter estimation of limited failure population model with a weibull underlying distribution.
-\newblock \emph{ASME Journal of Risk and Uncertainty in Engineering Systems, Part B: Mechanical Engineering}, 6\penalty0 (2):\penalty0 021007, 2020.
+\newblock Parameter estimation of limited failure population model with a
+  weibull underlying distribution.
+\newblock \emph{ASME Journal of Risk and Uncertainty in Engineering Systems,
+  Part B: Mechanical Engineering}, 6\penalty0 (2):\penalty0 021007, 2020.
 \newblock \doi{10.1115/1.4044715}.
 
 \end{thebibliography}

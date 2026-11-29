@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex paper"] 1795972810 "paper.aux" "paper.bbl" "paper" 1795972811 0
+["bibtex paper"] 1795990317 "paper.aux" "paper.bbl" "paper" 1795990317 0
   "./bib.bib" 1795621459 5299 045e5083e0ea9bf8234b877903e1655f ""
   "/usr/local/texlive/2023/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "paper.aux" 1795972811 3057 1c2de396b1d4697b532187b584a2c88d "pdflatex"
+  "paper.aux" 1795990317 2643 9a516b18334839a074bb31fe893b45e3 "pdflatex"
   (generated)
   "paper.bbl"
   "paper.blg"
   (rewritten before read)
-["pdflatex"] 1795972810 "paper.tex" "paper.pdf" "paper" 1795972811 0
+["pdflatex"] 1795990317 "paper.tex" "paper.pdf" "paper" 1795990317 0
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/jknappen/ec/tcrm0600.tfm" 1136768653 1536 12e8c510d3e158fdd0e9a42e75118bd9 ""
@@ -80,11 +80,10 @@
   "/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1694994724 4623355 b8cad38412faebe1ce5b780a45db67bd ""
   "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1694994652 7883454 a3a11065dccbdf29f127f6b6d83b6828 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
-  "inspection_results/additional_table.tex" 1795972286 692 bcc480caffa8f61bee8da8c9047fac1c ""
-  "inspection_results/summary_table.tex" 1795972286 932 498a9dc1bf2855db302eb8b301be7091 ""
-  "paper.aux" 1795972811 3057 1c2de396b1d4697b532187b584a2c88d "pdflatex"
-  "paper.bbl" 1795972810 1997 51f4e53b100dd39fa1b2d731b2a7bb13 "bibtex paper"
-  "paper.tex" 1795972464 23913 1e79d285a017f89983158a3776e5fd97 ""
+  "inspection_results/summary_table.tex" 1795974127 1175 4ade9ecb203197b55f77bdeca3168d4d ""
+  "paper.aux" 1795990317 2643 9a516b18334839a074bb31fe893b45e3 "pdflatex"
+  "paper.bbl" 1795990317 1997 51f4e53b100dd39fa1b2d731b2a7bb13 "bibtex paper"
+  "paper.tex" 1795990308 19258 5e339a119d84319a368e7176967076ad ""
   (generated)
   "paper.aux"
   "paper.log"

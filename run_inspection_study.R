@@ -140,6 +140,15 @@ value <- function(scenario, policy, metric) {
   if (nrow(row) != 1L) stop("Missing or duplicate summary value")
   row$mean
 }
+format_best <- function(values, best = c("max", "min")) {
+  best <- match.arg(best)
+  labels <- sprintf("%.2f", values)
+  displayed <- as.numeric(labels)
+  extreme <- if (best == "max") max(displayed) else min(displayed)
+  selected <- displayed == extreme
+  labels[selected] <- sprintf("\\textbf{%s}", labels[selected])
+  labels
+}
 table_lines <- c(
   "\\begin{tabular}{llrrrrrr}",
   "\\hline",
@@ -154,14 +163,16 @@ for (i in seq_len(nrow(main))) {
                          higher_susceptibility = "$3500^{b}$",
                          identical_customers = "$3500^{c}$", as.character(row$center))
   variation_label <- if (row$customer == "identical") "--" else sprintf("%.2f", row$true_sd)
+  detections <- format_best(c(value(row$scenario, "Equal", "detections"),
+                              value(row$scenario, "Separate risk", "detections"),
+                              value(row$scenario, "Hierarchical risk", "detections")))
+  mse <- format_best(1e5 * c(value(row$scenario, "Fully pooled", "final_mse"),
+                             value(row$scenario, "Equal independent", "final_mse"),
+                             value(row$scenario, "Equal", "final_mse")), "min")
   table_lines <- c(table_lines, sprintf(
-    "%s & %s & %.2f & %.2f & %.2f & %.2f & %.2f & %.2f \\\\",
-    center_label, variation_label, value(row$scenario, "Equal", "detections"),
-    value(row$scenario, "Separate risk", "detections"),
-    value(row$scenario, "Hierarchical risk", "detections"),
-    1e5 * value(row$scenario, "Fully pooled", "final_mse"),
-    1e5 * value(row$scenario, "Equal independent", "final_mse"),
-    1e5 * value(row$scenario, "Equal", "final_mse")))
+    "%s & %s & %s & %s & %s & %s & %s & %s \\\\",
+    center_label, variation_label, detections[1], detections[2], detections[3],
+    mse[1], mse[2], mse[3]))
 }
 table_lines <- c(table_lines, "\\hline", "\\end{tabular}")
 writeLines(table_lines, file.path(output_dir, "summary_table.tex"))
@@ -177,15 +188,17 @@ small_scenarios <- scenarios[scenarios$customer %in% c("small_typical", "small_u
 for (i in seq_len(nrow(small_scenarios))) {
   row <- small_scenarios[i, ]
   label <- if (row$customer == "small_typical") "Typical" else "Unusual"
+  detections <- format_best(c(value(row$scenario, "Equal", "detections"),
+                              value(row$scenario, "Separate risk", "detections"),
+                              value(row$scenario, "Hierarchical risk", "detections")))
+  focus_detections <- format_best(c(value(row$scenario, "Equal", "customer_detections"),
+                                    value(row$scenario, "Hierarchical risk", "customer_detections")))
+  focus_mse <- format_best(1e5 * c(value(row$scenario, "Equal independent", "focus_final_mse"),
+                                   value(row$scenario, "Equal", "focus_final_mse")), "min")
   table_lines <- c(table_lines, sprintf(
-    "%s & %d & %.2f & %.2f & %.2f & %.2f & %.2f & %.2f & %.2f \\\\",
-    label, row$center, value(row$scenario, "Equal", "detections"),
-    value(row$scenario, "Separate risk", "detections"),
-    value(row$scenario, "Hierarchical risk", "detections"),
-    value(row$scenario, "Equal", "customer_detections"),
-    value(row$scenario, "Hierarchical risk", "customer_detections"),
-    1e5 * value(row$scenario, "Equal independent", "focus_final_mse"),
-    1e5 * value(row$scenario, "Equal", "focus_final_mse")))
+    "%s & %d & %s & %s & %s & %s & %s & %s & %s \\\\",
+    label, row$center, detections[1], detections[2], detections[3],
+    focus_detections[1], focus_detections[2], focus_mse[1], focus_mse[2]))
 }
 table_lines <- c(table_lines, "\\hline", "\\end{tabular}")
 writeLines(table_lines, file.path(output_dir, "additional_table.tex"))
