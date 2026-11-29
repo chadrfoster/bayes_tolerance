@@ -4,8 +4,7 @@
 *.xls
 *.tmp
 .DS_Store
-previous_obsolete/feedback/
-previous_obsolete/resources/
+previous_obsolete/
 previous_obsolete/revision_outline.fdb_latexmk
 previous_obsolete/revision_outline.out
 
